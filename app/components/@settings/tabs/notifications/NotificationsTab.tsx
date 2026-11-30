@@ -32,7 +32,7 @@ const NotificationsTab = () => {
 
   const handleClearNotifications = () => {
     const count = Object.keys(logs).length;
-    logStore.logInfo('Cleared notifications', {
+    logStore.logInfo('Notifications effacées', {
       type: 'notification_clear',
       message: `Cleared ${count} notifications`,
       clearedCount: count,
@@ -42,9 +42,9 @@ const NotificationsTab = () => {
   };
 
   const handleUpdateAction = (updateUrl: string) => {
-    logStore.logInfo('Update link clicked', {
+    logStore.logInfo('Lien de mise à jour cliqué', {
       type: 'update_click',
-      message: 'User clicked update link',
+      message: 'Utilisateur a cliqué sur le lien de mise à jour',
       updateUrl,
       component: 'notifications',
     });
@@ -149,7 +149,7 @@ const NotificationsTab = () => {
             )}
           >
             <span className="i-ph:git-branch text-lg" />
-            View Changes
+            Voir les modifications
           </button>
         </div>
       );
@@ -233,7 +233,7 @@ const NotificationsTab = () => {
           )}
         >
           <span className="i-ph:trash text-lg text-gray-500 dark:text-gray-400 group-hover:text-purple-500 transition-colors" />
-          Clear All
+          Tout effacer
         </button>
       </div>
 
@@ -251,8 +251,8 @@ const NotificationsTab = () => {
           >
             <span className="i-ph:bell-slash text-4xl text-gray-400 dark:text-gray-600" />
             <div className="flex flex-col gap-1">
-              <h3 className="text-sm font-medium text-bolt-elements-textPrimary">No Notifications</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">You're all caught up!</p>
+              <h3 className="text-sm font-medium text-bolt-elements-textPrimary">Aucune notification</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Vous êtes à jour !</p>
             </div>
           </motion.div>
         ) : (

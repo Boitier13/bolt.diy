@@ -54,9 +54,9 @@ const PROVIDER_ICONS: Record<ProviderName, IconType> = {
 
 // Update PROVIDER_DESCRIPTIONS to use the same type
 const PROVIDER_DESCRIPTIONS: Partial<Record<ProviderName, string>> = {
-  Anthropic: 'Access Claude and other Anthropic models',
-  Github: 'Use OpenAI models hosted through GitHub infrastructure',
-  OpenAI: 'Use GPT-4, GPT-3.5, and other OpenAI models',
+  Anthropic: 'Accédez à Claude et aux autres modèles Anthropic',
+  Github: 'Utilisez les modèles OpenAI hébergés sur l’infrastructure GitHub',
+  OpenAI: 'Utilisez GPT-4, GPT-3.5 et d’autres modèles OpenAI',
 };
 
 const CloudProvidersTab = () => {
@@ -95,7 +95,7 @@ const CloudProvidersTab = () => {
       });
 
       setCategoryEnabled(enabled);
-      toast.success(enabled ? 'All cloud providers enabled' : 'All cloud providers disabled');
+      toast.success(enabled ? 'Tous les fournisseurs cloud activés' : 'Tous les fournisseurs cloud désactivés');
     },
     [filteredProviders, settings],
   );
@@ -153,13 +153,15 @@ const CloudProvidersTab = () => {
               <TbCloudComputing className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-md font-medium text-bolt-elements-textPrimary">Cloud Providers</h4>
-              <p className="text-sm text-bolt-elements-textSecondary">Connect to cloud-based AI models and services</p>
+              <h4 className="text-md font-medium text-bolt-elements-textPrimary">Fournisseurs cloud</h4>
+              <p className="text-sm text-bolt-elements-textSecondary">
+                Se connecter aux modèles et services d’IA dans le cloud
+              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-sm text-bolt-elements-textSecondary">Enable All Cloud</span>
+            <span className="text-sm text-bolt-elements-textSecondary">Tout activer (cloud)</span>
             <Switch checked={categoryEnabled} onCheckedChange={handleToggleCategory} />
           </div>
         </div>
@@ -220,7 +222,7 @@ const CloudProvidersTab = () => {
                         {PROVIDER_DESCRIPTIONS[provider.name as keyof typeof PROVIDER_DESCRIPTIONS] ||
                           (URL_CONFIGURABLE_PROVIDERS.includes(provider.name)
                             ? 'Configure custom endpoint for this provider'
-                            : 'Standard AI provider integration')}
+                            : 'Intégration de fournisseur d’IA standard')}
                       </p>
                     </div>
                     <Switch
@@ -267,7 +269,7 @@ const CloudProvidersTab = () => {
                             <div className="flex items-center gap-2 text-bolt-elements-textSecondary">
                               <div className="i-ph:link text-sm" />
                               <span className="group-hover/url:text-purple-500 transition-colors">
-                                {provider.settings.baseUrl || 'Click to set base URL'}
+                                {provider.settings.baseUrl || 'Cliquez pour définir l’URL de base'}
                               </span>
                             </div>
                           </div>
@@ -278,7 +280,7 @@ const CloudProvidersTab = () => {
                         <div className="mt-2 text-xs text-green-500">
                           <div className="flex items-center gap-1">
                             <div className="i-ph:info" />
-                            <span>Environment URL set in .env file</span>
+                            <span>URL d’environnement définie dans le fichier .env</span>
                           </div>
                         </div>
                       )}

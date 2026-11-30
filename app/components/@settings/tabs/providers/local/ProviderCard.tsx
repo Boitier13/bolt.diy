@@ -71,7 +71,7 @@ function ProviderCard({
 
             {provider.settings.enabled && (
               <div className="space-y-2">
-                <label className="text-sm font-medium text-bolt-elements-textPrimary">API Endpoint</label>
+                <label className="text-sm font-medium text-bolt-elements-textPrimary">Point d’accès API</label>
                 {isEditing ? (
                   <input
                     type="text"
@@ -100,7 +100,7 @@ function ProviderCard({
                     <div className="flex items-center gap-3 text-bolt-elements-textSecondary group-hover:text-bolt-elements-textPrimary">
                       <Link className="w-4 h-4 group-hover:text-purple-500 transition-colors" />
                       <span className="break-all font-mono text-xs">
-                        {provider.settings.baseUrl || 'Click to set base URL'}
+                        {provider.settings.baseUrl || 'Cliquez pour définir l’URL de base'}
                       </span>
                     </div>
                   </button>

@@ -34,9 +34,9 @@ export function ConnectorActionPermissions({ connector, actions }: ConnectorActi
   return (
     <section className="rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
       <div className="mb-4">
-        <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Action permissions</h3>
+        <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Autorisations d’actions</h3>
         <p className="mt-1 text-xs text-bolt-elements-textSecondary">
-          Choose which {connector[0].toUpperCase() + connector.slice(1)} actions Bolt can access.
+          Choisissez les actions {connector[0].toUpperCase() + connector.slice(1)} que Boitier Code peut utiliser.
         </p>
       </div>
       <div className="space-y-2">

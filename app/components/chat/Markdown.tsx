@@ -217,7 +217,7 @@ export const Markdown = memo(
           }
 
           if (className?.includes('__boltThought__')) {
-            return <ThoughtBox title="Thought process">{children}</ThoughtBox>;
+            return <ThoughtBox title="Processus de réflexion">{children}</ThoughtBox>;
           }
 
           if (className?.includes('__boltQuickAction__') || dataProps?.dataBoltQuickAction) {

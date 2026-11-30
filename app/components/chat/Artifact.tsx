@@ -129,7 +129,7 @@ export const Artifact = memo(({ artifactId }: ArtifactProps) => {
                 {dynamicTitle}
               </div>
               <div className="w-full w-full text-bolt-elements-textSecondary text-xs mt-0.5">
-                Click to open Workbench
+                Cliquez pour ouvrir l’espace de travail
               </div>
             </div>
           </button>
@@ -274,7 +274,7 @@ const ActionList = memo(({ actions }: ActionListProps) => {
                   </div>
                 ) : type === 'shell' ? (
                   <div className="flex items-center w-full min-h-[28px]">
-                    <span className="flex-1">Run command</span>
+                    <span className="flex-1">Exécuter la commande</span>
                   </div>
                 ) : type === 'start' ? (
                   <a
@@ -284,7 +284,7 @@ const ActionList = memo(({ actions }: ActionListProps) => {
                     }}
                     className="flex items-center w-full min-h-[28px]"
                   >
-                    <span className="flex-1">Start Application</span>
+                    <span className="flex-1">Démarrer l’application</span>
                   </a>
                 ) : null}
               </div>

@@ -32,7 +32,7 @@ type PluginStore = {
 };
 
 function safeError(error: unknown): string {
-  return error instanceof Error ? error.message.slice(0, 240) : 'Plugin operation failed.';
+  return error instanceof Error ? error.message.slice(0, 240) : 'Échec de l’opération du plugin.';
 }
 
 function validateInstalled(record: InstalledPlugin): InstalledPlugin | undefined {
@@ -110,7 +110,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
       const manifest = pluginManifestSchema.parse(input.manifest);
 
       if (!isSupportedAdapter(manifest)) {
-        throw new Error('This plugin requires an adapter that is not supported by this version of Bolt.');
+        throw new Error('Ce plugin nécessite un adaptateur non pris en charge par cette version de Boitier Code.');
       }
 
       const existing = await pluginDatabase.get(manifest.id);
@@ -119,7 +119,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
         existing?.manifest && pluginManifestSchema.safeParse(existing.manifest).data?.version === manifest.version;
 
       if (sameVersion && existing?.packageSha256 === input.packageSha256) {
-        throw new Error('This plugin version is already installed.');
+        throw new Error('Cette version du plugin est déjà installée.');
       }
 
       const record: InstalledPlugin = {
@@ -162,7 +162,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
       const plugin = await pluginDatabase.get(id);
 
       if (!plugin || !validateInstalled(plugin)) {
-        throw new Error('The installed plugin is unavailable or invalid.');
+        throw new Error('Le plugin installé est indisponible ou invalide.');
       }
 
       await pluginDatabase.putWithLog(
@@ -187,7 +187,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
     const plugin = await pluginDatabase.get(id);
 
     if (!plugin || !validateInstalled(plugin)) {
-      throw new Error('The installed plugin is unavailable or invalid.');
+      throw new Error('Le plugin installé est indisponible ou invalide.');
     }
 
     await pluginDatabase.putWithLog(
@@ -231,7 +231,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
     const plugin = await pluginDatabase.get(id);
 
     if (!plugin?.previous) {
-      throw new Error('There is no previous plugin version to restore.');
+      throw new Error('Aucune version précédente de plugin à restaurer.');
     }
 
     const previous = plugin.previous;

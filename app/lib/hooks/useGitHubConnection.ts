@@ -57,7 +57,7 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
       setIsLoading(false);
     } catch (error) {
       console.error('Error loading saved connection:', error);
-      setError('Failed to load saved connection');
+      setError('Impossible de charger la connexion enregistrée');
       setIsLoading(false);
 
       // Clean up corrupted data
@@ -76,7 +76,7 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `${connection.metadata?.tokenType === 'classic' ? 'token' : 'Bearer'} ${connection.token}`,
-          'User-Agent': 'Bolt.diy',
+          'User-Agent': 'BoitierCode',
         },
       });
 
@@ -101,8 +101,8 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
     console.log('useGitHubConnection.connect called with tokenType:', tokenType);
 
     if (!token.trim()) {
-      console.log('Token validation failed - empty token');
-      setError('Token is required');
+      console.log('Échec de validation du jeton — jeton vide');
+      setError('Jeton requis');
 
       return;
     }
@@ -119,7 +119,7 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `${tokenType === 'classic' ? 'token' : 'Bearer'} ${token}`,
-          'User-Agent': 'Bolt.diy',
+          'User-Agent': 'BoitierCode',
         },
       });
 
@@ -158,7 +158,7 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
     } catch (error) {
       console.error('Failed to connect to GitHub:', error);
 
-      const errorMessage = error instanceof Error ? error.message : 'Failed to connect to GitHub';
+      const errorMessage = error instanceof Error ? error.message : 'Impossible de se connecter à GitHub';
 
       setError(errorMessage);
       toast.error(`Failed to connect: ${errorMessage}`);
@@ -187,12 +187,12 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
     });
 
     setError(null);
-    toast.success('Disconnected from GitHub');
+    toast.success('Déconnecté de GitHub');
   }, []);
 
   const refreshConnection = useCallback(async () => {
     if (!connection?.token) {
-      throw new Error('No connection to refresh');
+      throw new Error('Aucune connexion à actualiser');
     }
 
     setIsLoading(true);
@@ -202,7 +202,7 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
       await refreshConnectionData(connection);
     } catch (error) {
       console.error('Error refreshing connection:', error);
-      setError('Failed to refresh connection');
+      setError('Impossible d’actualiser la connexion');
       throw error;
     } finally {
       setIsLoading(false);
@@ -228,7 +228,7 @@ export function useGitHubConnection(): UseGitHubConnectionReturn {
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `${connection.metadata?.tokenType === 'classic' ? 'token' : 'Bearer'} ${connection.token}`,
-          'User-Agent': 'Bolt.diy',
+          'User-Agent': 'BoitierCode',
         },
       });
 

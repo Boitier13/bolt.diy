@@ -4,7 +4,7 @@ export function formatBuildFailureOutput(output?: string) {
   const trimmed = output?.trim();
 
   if (!trimmed) {
-    return 'Build failed with no output captured.';
+    return 'Échec du build sans aucune sortie capturée.';
   }
 
   if (trimmed.length <= MAX_BUILD_OUTPUT_CHARS) {

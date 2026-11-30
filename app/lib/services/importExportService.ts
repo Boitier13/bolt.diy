@@ -20,7 +20,7 @@ export class ImportExportService {
    */
   static async exportAllChats(db: IDBDatabase): Promise<{ chats: any[]; exportDate: string }> {
     if (!db) {
-      throw new Error('Database not initialized');
+      throw new Error('Base de données non initialisée');
     }
 
     try {
@@ -49,7 +49,7 @@ export class ImportExportService {
       };
     } catch (error) {
       console.error('Error exporting chats:', error);
-      throw new Error(`Failed to export chats: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      throw new Error(`Failed to export chats: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
     }
   }
 
@@ -348,7 +348,7 @@ export class ImportExportService {
 
     // Clear chats from IndexedDB
     if (!db) {
-      throw new Error('Database not initialized');
+      throw new Error('Base de données non initialisée');
     }
 
     // Get all chats and delete them one by one

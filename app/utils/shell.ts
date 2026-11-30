@@ -348,7 +348,7 @@ export class BoltShell {
       }
 
       recordTerminalCommand({
-        terminalName: 'Bolt Terminal',
+        terminalName: 'Terminal Boitier Code',
         command,
         output: resp.output,
         exitCode: resp.exitCode,

@@ -22,7 +22,7 @@ export function useGitLabDeploy() {
     }
 
     if (!currentChatId) {
-      toast.error('No active chat found');
+      toast.error('Aucune conversation active trouvée');
       return false;
     }
 
@@ -32,7 +32,7 @@ export function useGitLabDeploy() {
       const artifact = workbenchStore.firstArtifact;
 
       if (!artifact) {
-        throw new Error('No active project found');
+        throw new Error('Aucun projet actif trouvé');
       }
 
       // Create a deployment artifact for visual feedback
@@ -75,7 +75,7 @@ export function useGitLabDeploy() {
           error: formatBuildFailureOutput(buildOutput?.output),
           source: 'gitlab',
         });
-        throw new Error('Build failed');
+        throw new Error('Échec du build');
       }
 
       // Notify that build succeeded and deployment preparation is starting

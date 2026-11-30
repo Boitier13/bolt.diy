@@ -14,20 +14,20 @@ async function supabaseUserLoader({ request, context }: { request: Request; cont
       process.env.VITE_SUPABASE_ACCESS_TOKEN;
 
     if (!supabaseToken) {
-      return Response.json({ error: 'Supabase token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton Supabase introuvable' }, { status: 401 });
     }
 
     // Make server-side request to Supabase API
     const response = await fetch('https://api.supabase.com/v1/projects', {
       headers: {
         Authorization: `Bearer ${supabaseToken}`,
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
     if (!response.ok) {
       if (response.status === 401) {
-        return Response.json({ error: 'Invalid Supabase token' }, { status: 401 });
+        return Response.json({ error: 'Jeton Supabase invalide' }, { status: 401 });
       }
 
       throw new Error(`Supabase API error: ${response.status}`);
@@ -96,7 +96,7 @@ async function supabaseUserAction({ request, context }: { request: Request; cont
       process.env.VITE_SUPABASE_ACCESS_TOKEN;
 
     if (!supabaseToken) {
-      return Response.json({ error: 'Supabase token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton Supabase introuvable' }, { status: 401 });
     }
 
     if (action === 'get_projects') {
@@ -104,7 +104,7 @@ async function supabaseUserAction({ request, context }: { request: Request; cont
       const response = await fetch('https://api.supabase.com/v1/projects', {
         headers: {
           Authorization: `Bearer ${supabaseToken}`,
-          'User-Agent': 'bolt.diy-app',
+          'User-Agent': 'boitier-code-app',
         },
       });
 
@@ -158,7 +158,7 @@ async function supabaseUserAction({ request, context }: { request: Request; cont
       const response = await fetch(`https://api.supabase.com/v1/projects/${projectId}/api-keys`, {
         headers: {
           Authorization: `Bearer ${supabaseToken}`,
-          'User-Agent': 'bolt.diy-app',
+          'User-Agent': 'boitier-code-app',
         },
       });
 
@@ -179,7 +179,7 @@ async function supabaseUserAction({ request, context }: { request: Request; cont
       });
     }
 
-    return Response.json({ error: 'Invalid action' }, { status: 400 });
+    return Response.json({ error: 'Action invalide' }, { status: 400 });
   } catch (error) {
     console.error('Error in Supabase user action:', error);
     return Response.json(

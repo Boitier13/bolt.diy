@@ -17,7 +17,7 @@ async function githubUserLoader({ request, context }: { request: Request; contex
       process.env.VITE_GITHUB_ACCESS_TOKEN;
 
     if (!githubToken) {
-      return Response.json({ error: 'GitHub token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton GitHub introuvable' }, { status: 401 });
     }
 
     // Make server-side request to GitHub API
@@ -25,13 +25,13 @@ async function githubUserLoader({ request, context }: { request: Request; contex
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
     if (!response.ok) {
       if (response.status === 401) {
-        return Response.json({ error: 'Invalid GitHub token' }, { status: 401 });
+        return Response.json({ error: 'Jeton GitHub invalide' }, { status: 401 });
       }
 
       throw new Error(`GitHub API error: ${response.status}`);
@@ -107,7 +107,7 @@ async function githubUserAction({ request, context }: { request: Request; contex
       process.env.VITE_GITHUB_ACCESS_TOKEN;
 
     if (!githubToken) {
-      return Response.json({ error: 'GitHub token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton GitHub introuvable' }, { status: 401 });
     }
 
     if (action === 'get_repos') {
@@ -116,7 +116,7 @@ async function githubUserAction({ request, context }: { request: Request; contex
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `Bearer ${githubToken}`,
-          'User-Agent': 'bolt.diy-app',
+          'User-Agent': 'boitier-code-app',
         },
       });
 
@@ -157,7 +157,7 @@ async function githubUserAction({ request, context }: { request: Request; contex
 
     if (action === 'get_branches') {
       if (!repoFullName) {
-        return Response.json({ error: 'Repository name is required' }, { status: 400 });
+        return Response.json({ error: 'Le nom du dépôt est requis' }, { status: 400 });
       }
 
       // Fetch repository branches
@@ -165,7 +165,7 @@ async function githubUserAction({ request, context }: { request: Request; contex
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `Bearer ${githubToken}`,
-          'User-Agent': 'bolt.diy-app',
+          'User-Agent': 'boitier-code-app',
         },
       });
 
@@ -203,7 +203,7 @@ async function githubUserAction({ request, context }: { request: Request; contex
 
     if (action === 'search_repos') {
       if (!searchQuery) {
-        return Response.json({ error: 'Search query is required' }, { status: 400 });
+        return Response.json({ error: 'La requête de recherche est requise' }, { status: 400 });
       }
 
       // Search repositories using GitHub API
@@ -213,7 +213,7 @@ async function githubUserAction({ request, context }: { request: Request; contex
           headers: {
             Accept: 'application/vnd.github.v3+json',
             Authorization: `Bearer ${githubToken}`,
-            'User-Agent': 'bolt.diy-app',
+            'User-Agent': 'boitier-code-app',
           },
         },
       );
@@ -267,7 +267,7 @@ async function githubUserAction({ request, context }: { request: Request; contex
       });
     }
 
-    return Response.json({ error: 'Invalid action' }, { status: 400 });
+    return Response.json({ error: 'Action invalide' }, { status: 400 });
   } catch (error) {
     console.error('Error in GitHub user action:', error);
     return Response.json(

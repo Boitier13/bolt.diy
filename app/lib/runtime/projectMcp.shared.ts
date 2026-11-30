@@ -4,7 +4,7 @@ export const MAX_LIST_RESULTS = 500;
 
 const projectPath = z.string().min(1).describe('Path relative to the active project root.');
 const optionalSearchPath = z.string().describe('Project-relative path. Omit it or use "." for the root.').optional();
-const processId = z.string().min(1).describe('Use the processId returned by project_run_command.');
+const processId = z.string().min(1).describe('Utilisez le processId renvoyé par project_run_command.');
 const revision = z.string().regex(/^[a-f0-9]{64}$/);
 const lineNumber = z.number().int().min(1);
 
@@ -15,7 +15,9 @@ export const projectToolDefinitions = {
       path: projectPath,
       numbered: z
         .boolean()
-        .describe('Set true before editing to return 1-based line numbers and the last valid line number as lineCount.')
+        .describe(
+          'Définissez true avant d’éditer pour obtenir des numéros de ligne à partir de 1 et le dernier numéro de ligne valide comme lineCount.',
+        )
         .optional(),
     }),
   },
@@ -26,9 +28,9 @@ export const projectToolDefinitions = {
       content: z
         .string()
         .describe(
-          'Complete file contents in one call. Use real line breaks between source statements. For large features, write smaller complete modules as separate files.',
+          'Contenu complet du fichier en un seul appel. Utilisez de vrais sauts de ligne. Pour les grandes fonctionnalités, écrivez des modules complets plus petits dans des fichiers séparés.',
         ),
-      overwrite: z.boolean().describe('Set false to require a new path.').optional(),
+      overwrite: z.boolean().describe('Définissez false pour exiger un nouveau chemin.').optional(),
       replacementReason: z.string().trim().max(500).describe('Optional reason for a full-file replacement.').optional(),
     }),
   },
@@ -42,7 +44,7 @@ export const projectToolDefinitions = {
       newText: z
         .string()
         .describe(
-          'Complete replacement lines without number prefixes. Use an empty string to delete the selected lines.',
+          'Lignes de remplacement complètes sans préfixe de numéro. Utilisez une chaîne vide pour supprimer les lignes sélectionnées.',
         ),
     }),
   },
@@ -76,7 +78,7 @@ export const projectToolDefinitions = {
           ),
       })
       .refine(({ oldText, lineRange }) => (oldText === undefined) !== (lineRange === undefined), {
-        message: 'Supply exactly one of oldText or lineRange.',
+        message: 'Fournissez soit oldText, soit lineRange (un seul).',
       })
       .refine(({ expectedRevision, lineRange }) => !lineRange || expectedRevision !== undefined, {
         path: ['expectedRevision'],
@@ -87,7 +89,7 @@ export const projectToolDefinitions = {
     description: 'Delete a file or an explicitly selected directory in the active project.',
     inputSchema: z.strictObject({
       path: projectPath,
-      recursive: z.boolean().describe('Set true to delete a directory and its contents.').optional(),
+      recursive: z.boolean().describe('Définissez true pour supprimer un dossier et son contenu.').optional(),
     }),
   },
   project_create_directory: {
@@ -103,7 +105,7 @@ export const projectToolDefinitions = {
     }),
   },
   project_search_content: {
-    description: 'Search project file contents using ripgrep.',
+    description: 'Rechercher dans le contenu des fichiers du projet avec ripgrep.',
     inputSchema: z.strictObject({
       query: z.string().min(1),
       path: optionalSearchPath,
@@ -116,12 +118,14 @@ export const projectToolDefinitions = {
   },
   project_run_command: {
     description:
-      'Run a shell command in the project and stream its output to Bolt Terminal. Run dependency installs separately and poll them to exit code 0 before starting the app or checks. Commands require approval.',
+      'Run a shell command in the project and stream its output to Boitier Code Terminal. Run dependency installs separately and poll them to exit code 0 before starting the app or checks. Commands require approval.',
     inputSchema: z.strictObject({
       command: z.string().min(1).max(4000),
       purpose: z
         .enum(['run', 'test', 'install', 'other'])
-        .describe('Use run for dev servers, test for checks, and install for dependencies. Defaults to other.')
+        .describe(
+          'Utilisez run pour les serveurs de dev, test pour les vérifications et install pour les dépendances. Valeur : other.',
+        )
         .optional(),
     }),
   },
@@ -131,11 +135,11 @@ export const projectToolDefinitions = {
     inputSchema: z.strictObject({ processId }),
   },
   project_stop_process: {
-    description: 'Stop a running project command.',
+    description: 'Arrêter une commande de projet en cours d’exécution.',
     inputSchema: z.strictObject({ processId }),
   },
   web_search: {
-    description: 'Search the public web and return sourced result snippets.',
+    description: 'Rechercher sur le web public et renvoyer des extraits de résultats sourcés.',
     inputSchema: z.strictObject({
       query: z.string().min(1).max(1000),
       limit: z.number().int().min(1).max(10).optional(),

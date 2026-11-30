@@ -103,7 +103,7 @@ export function createCommandsMessage(commands: ProjectCommands): UIMessage | nu
     id: generateId(),
     text: `
 ${commands.followupMessage ? `\n\n${commands.followupMessage}` : ''}
-<boltArtifact id="project-setup" title="Project Setup">
+<boltArtifact id="project-setup" title="Configuration du projet">
 ${commandString}
 </boltArtifact>`,
   }) as UIMessage;

@@ -61,7 +61,7 @@ export const getDebugStatus = async (): Promise<DebugStatus> => {
       if (usageRatio > 0.9) {
         issues.warnings.push({
           id: 'storage-quota-warning',
-          message: 'Storage quota nearly reached',
+          message: 'Quota de stockage presque atteint',
           type: 'warning',
           timestamp: new Date().toISOString(),
           details: {

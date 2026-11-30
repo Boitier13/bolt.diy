@@ -19,7 +19,7 @@ interface SelectOption {
 const logLevelOptions: SelectOption[] = [
   {
     value: 'all',
-    label: 'All Types',
+    label: 'Tous les types',
     icon: 'i-ph:funnel',
     color: '#9333ea',
   },
@@ -144,7 +144,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
           </div>
           {details.prompt && (
             <div className="flex flex-col gap-1">
-              <div className="text-xs font-medium text-bolt-elements-textPrimary">Prompt:</div>
+              <div className="text-xs font-medium text-bolt-elements-textPrimary">Prompt :</div>
               <pre className="text-xs text-bolt-elements-textSecondary bg-bolt-elements-background-depth-2 rounded p-2 whitespace-pre-wrap">
                 {details.prompt}
               </pre>
@@ -152,7 +152,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
           )}
           {details.response && (
             <div className="flex flex-col gap-1">
-              <div className="text-xs font-medium text-bolt-elements-textPrimary">Response:</div>
+              <div className="text-xs font-medium text-bolt-elements-textPrimary">Réponse :</div>
               <pre className="text-xs text-bolt-elements-textSecondary bg-bolt-elements-background-depth-2 rounded p-2 whitespace-pre-wrap">
                 {details.response}
               </pre>
@@ -175,7 +175,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
           <div className="text-xs text-bolt-elements-textSecondary break-all">{details.url}</div>
           {details.request && (
             <div className="flex flex-col gap-1">
-              <div className="text-xs font-medium text-bolt-elements-textPrimary">Request:</div>
+              <div className="text-xs font-medium text-bolt-elements-textPrimary">Requête :</div>
               <pre className="text-xs text-bolt-elements-textSecondary bg-bolt-elements-background-depth-2 rounded p-2 whitespace-pre-wrap">
                 {JSON.stringify(details.request, null, 2)}
               </pre>
@@ -183,7 +183,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
           )}
           {details.response && (
             <div className="flex flex-col gap-1">
-              <div className="text-xs font-medium text-bolt-elements-textPrimary">Response:</div>
+              <div className="text-xs font-medium text-bolt-elements-textPrimary">Réponse :</div>
               <pre className="text-xs text-bolt-elements-textSecondary bg-bolt-elements-background-depth-2 rounded p-2 whitespace-pre-wrap">
                 {JSON.stringify(details.response, null, 2)}
               </pre>
@@ -191,7 +191,7 @@ const LogEntryItem = ({ log, isExpanded: forceExpanded, use24Hour, showTimestamp
           )}
           {details.error && (
             <div className="flex flex-col gap-1">
-              <div className="text-xs font-medium text-red-500">Error:</div>
+              <div className="text-xs font-medium text-red-500">Erreur :</div>
               <pre className="text-xs text-red-400 bg-red-50 dark:bg-red-500/10 rounded p-2 whitespace-pre-wrap">
                 {JSON.stringify(details.error, null, 2)}
               </pre>
@@ -359,9 +359,9 @@ export function EventLogsTab() {
         logsCount: Object.keys(logs).length,
       });
     } catch (error) {
-      logStore.logError('Failed to refresh logs', error, {
+      logStore.logError('Impossible d’actualiser les journaux', error, {
         type: 'refresh_error',
-        message: 'Failed to refresh logs',
+        message: 'Impossible d’actualiser les journaux',
         component: 'EventLogsTab',
       });
     } finally {
@@ -515,10 +515,10 @@ export function EventLogsTab() {
       doc.setFont('helvetica', 'bold');
       doc.text('Event Logs Report', margin, 35);
 
-      // Add subtitle with bolt.diy
+      // Ajoute le sous-titre Boitier Code
       doc.setFontSize(12);
       doc.setFont('helvetica', 'normal');
-      doc.text('bolt.diy - AI Development Platform', margin, 45);
+      doc.text('Boitier Code - Plateforme de développement IA', margin, 45);
       yPos = 70;
 
       // Add report summary section
@@ -530,9 +530,9 @@ export function EventLogsTab() {
 
       const summaryItems = [
         { label: 'Generated', value: new Date().toLocaleString() },
-        { label: 'Total Logs', value: filteredLogs.length.toString() },
-        { label: 'Filter Applied', value: selectedLevel === 'all' ? 'All Types' : selectedLevel },
-        { label: 'Search Query', value: searchQuery || 'None' },
+        { label: 'Total des journaux', value: filteredLogs.length.toString() },
+        { label: 'Filter Applied', value: selectedLevel === 'all' ? 'Tous les types' : selectedLevel },
+        { label: 'Requête de recherche', value: searchQuery || 'None' },
         { label: 'Time Format', value: use24Hour ? '24-hour' : '12-hour' },
       ];
 
@@ -562,14 +562,14 @@ export function EventLogsTab() {
       // Create two columns for statistics
       const leftStats = [
         { label: 'Error Logs', value: stats.error, color: '#DC2626' },
-        { label: 'Warning Logs', value: stats.warning, color: '#F59E0B' },
+        { label: 'Journaux d’avertissement', value: stats.warning, color: '#F59E0B' },
         { label: 'Info Logs', value: stats.info, color: '#3B82F6' },
       ];
 
       const rightStats = [
         { label: 'Debug Logs', value: stats.debug, color: '#6B7280' },
         { label: 'LLM Logs', value: stats.provider, color: '#10B981' },
-        { label: 'API Logs', value: stats.api, color: '#3B82F6' },
+        { label: 'Journaux d’API', value: stats.api, color: '#3B82F6' },
       ];
 
       const colWidth = (pageWidth - 2 * margin) / 2;
@@ -598,7 +598,7 @@ export function EventLogsTab() {
       yPos += lineHeight * 2;
 
       // Add logs section
-      addSectionHeader('Event Logs');
+      addSectionHeader('Journaux d’événements');
 
       // Helper function to add a log entry with improved formatting
       const addLogEntry = (log: LogEntry) => {
@@ -715,7 +715,7 @@ export function EventLogsTab() {
         });
 
         // Add footer text
-        doc.text('Generated by bolt.diy', margin, doc.internal.pageSize.getHeight() - 10);
+        doc.text('Généré par Boitier Code', margin, doc.internal.pageSize.getHeight() - 10);
 
         const dateStr = new Date().toLocaleDateString();
         doc.text(dateStr, pageWidth - margin, doc.internal.pageSize.getHeight() - 10, { align: 'right' });
@@ -820,14 +820,14 @@ export function EventLogsTab() {
           )}
         >
           <span className="i-ph:download text-lg text-gray-500 dark:text-gray-400 group-hover:text-purple-500 transition-colors" />
-          Export
+          Exporter
         </button>
 
         <Dialog showCloseButton>
           <div className="p-6">
             <DialogTitle className="flex items-center gap-2">
               <div className="i-ph:download w-5 h-5" />
-              Export Event Logs
+              Exporter les journaux d’événements
             </DialogTitle>
 
             <div className="mt-4 flex flex-col gap-2">
@@ -883,7 +883,7 @@ export function EventLogsTab() {
                 className={classNames('text-lg', selectedLevelOption?.icon || 'i-ph:funnel')}
                 style={{ color: selectedLevelOption?.color }}
               />
-              {selectedLevelOption?.label || 'All Types'}
+              {selectedLevelOption?.label || 'Tous les types'}
               <span className="i-ph:caret-down text-lg text-gray-500 dark:text-gray-400" />
             </button>
           </DropdownMenu.Trigger>
@@ -921,7 +921,7 @@ export function EventLogsTab() {
               onCheckedChange={(value) => handlePreferenceChange('timestamps', value)}
               className="data-[state=checked]:bg-purple-500"
             />
-            <span className="text-sm text-gray-500 dark:text-gray-400">Show Timestamps</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Afficher les horodatages</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -930,7 +930,7 @@ export function EventLogsTab() {
               onCheckedChange={(value) => handlePreferenceChange('24hour', value)}
               className="data-[state=checked]:bg-purple-500"
             />
-            <span className="text-sm text-gray-500 dark:text-gray-400">24h Time</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Heure 24h</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -939,7 +939,7 @@ export function EventLogsTab() {
               onCheckedChange={(value) => handlePreferenceChange('autoExpand', value)}
               className="data-[state=checked]:bg-purple-500"
             />
-            <span className="text-sm text-gray-500 dark:text-gray-400">Auto Expand</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Extension automatique</span>
           </div>
 
           <div className="w-px h-4 bg-gray-200 dark:bg-gray-700" />
@@ -958,7 +958,7 @@ export function EventLogsTab() {
             )}
           >
             <span className="i-ph:arrows-clockwise text-lg text-gray-500 dark:text-gray-400 group-hover:text-purple-500 transition-colors" />
-            Refresh
+            Actualiser
           </button>
 
           <ExportButton />
@@ -969,7 +969,7 @@ export function EventLogsTab() {
         <div className="relative">
           <input
             type="text"
-            placeholder="Search logs..."
+            placeholder="Rechercher dans les journaux…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={classNames(
@@ -999,8 +999,10 @@ export function EventLogsTab() {
           >
             <span className="i-ph:clipboard-text text-4xl text-gray-400 dark:text-gray-600" />
             <div className="flex flex-col gap-1">
-              <h3 className="text-sm font-medium text-bolt-elements-textPrimary">No Logs Found</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Try adjusting your search or filters</p>
+              <h3 className="text-sm font-medium text-bolt-elements-textPrimary">Aucun journal trouvé</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Essayez d’ajuster votre recherche ou vos filtres
+              </p>
             </div>
           </motion.div>
         ) : (

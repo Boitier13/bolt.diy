@@ -100,7 +100,7 @@ export function createFilesContext(files: FileMap, useRelativePath?: boolean) {
       return `<boltAction type="file" filePath="${filePath}">${codeWithLinesNumbers}</boltAction>`;
     });
 
-  return `<boltArtifact id="code-content" title="Code Content" >\n${fileContexts.join('\n')}\n</boltArtifact>`;
+  return `<boltArtifact id="code-content" title="Contenu du code" >\n${fileContexts.join('\n')}\n</boltArtifact>`;
 }
 
 export function extractCurrentContext(

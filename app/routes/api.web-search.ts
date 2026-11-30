@@ -32,7 +32,7 @@ async function readJsonBody(request: Request): Promise<unknown> {
   const declaredLength = Number(request.headers.get('content-length'));
 
   if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
-    throw bodyError('Request body exceeds the 4 KB limit', 413);
+    throw bodyError('Le corps de la requête dépasse la limite de 4 Ko', 413);
   }
 
   if (!request.body) {
@@ -56,7 +56,7 @@ async function readJsonBody(request: Request): Promise<unknown> {
 
       if (size > MAX_BODY_BYTES) {
         await reader.cancel();
-        throw bodyError('Request body exceeds the 4 KB limit', 413);
+        throw bodyError('Le corps de la requête dépasse la limite de 4 Ko', 413);
       }
 
       chunks.push(value);
@@ -116,7 +116,7 @@ function errorResponse(error: unknown): Response {
     return error;
   }
 
-  const message = error instanceof Error ? error.message : 'Web operation failed';
+  const message = error instanceof Error ? error.message : 'Échec de l’opération web';
   const status = /timed out/i.test(message) ? 504 : 502;
   console.error('Web tool error:', message);
 
@@ -125,7 +125,7 @@ function errorResponse(error: unknown): Response {
 
 export async function action({ request, context }: ActionFunctionArgs) {
   if (request.method !== 'POST') {
-    return Response.json({ error: 'Method not allowed' }, { status: 405, headers: { Allow: 'POST' } });
+    return Response.json({ error: 'Méthode non autorisée' }, { status: 405, headers: { Allow: 'POST' } });
   }
 
   try {
@@ -152,13 +152,13 @@ export async function action({ request, context }: ActionFunctionArgs) {
     const parsed = fetchRequestSchema.safeParse(body);
 
     if (!parsed.success) {
-      return Response.json({ error: parsed.error.issues[0]?.message ?? 'URL is required' }, { status: 400 });
+      return Response.json({ error: parsed.error.issues[0]?.message ?? 'URL requise' }, { status: 400 });
     }
 
     try {
       validatePublicHttpUrl(parsed.data.url);
     } catch (error) {
-      return Response.json({ error: error instanceof Error ? error.message : 'URL is not allowed' }, { status: 400 });
+      return Response.json({ error: error instanceof Error ? error.message : 'URL non autorisée' }, { status: 400 });
     }
 
     const rateLimitResponse = applyRateLimit(request, context, 'fetch');

@@ -49,11 +49,11 @@ const FeatureCard = memo(
             <div className="flex items-center gap-2">
               <h4 className="font-medium text-bolt-elements-textPrimary">{feature.title}</h4>
               {feature.beta && (
-                <span className="px-2 py-0.5 text-xs rounded-full bg-blue-500/10 text-blue-500 font-medium">Beta</span>
+                <span className="px-2 py-0.5 text-xs rounded-full bg-blue-500/10 text-blue-500 font-medium">Bêta</span>
               )}
               {feature.experimental && (
                 <span className="px-2 py-0.5 text-xs rounded-full bg-orange-500/10 text-orange-500 font-medium">
-                  Experimental
+                  Expérimental
                 </span>
               )}
             </div>
@@ -189,8 +189,8 @@ export default function FeaturesTab() {
       },
       {
         id: 'autoSelectTemplate',
-        title: 'Auto Select Template',
-        description: 'Automatically select starter template',
+        title: 'Sélection automatique du modèle',
+        description: 'Sélectionner automatiquement le modèle de démarrage',
         icon: 'i-ph:selection',
         enabled: autoSelectTemplate,
         tooltip: 'Enabled by default to automatically select the most appropriate starter template',
@@ -218,19 +218,19 @@ export default function FeaturesTab() {
   return (
     <div className="flex flex-col gap-8">
       <FeatureSection
-        title="Core Features"
+        title="Fonctionnalités principales"
         features={features.stable}
         icon="i-ph:check-circle"
-        description="Essential features that are enabled by default for optimal performance"
+        description="Fonctionnalités essentielles activées par défaut pour une performance optimale"
         onToggleFeature={handleToggleFeature}
       />
 
       {features.beta.length > 0 && (
         <FeatureSection
-          title="Beta Features"
+          title="Fonctionnalités bêta"
           features={features.beta}
           icon="i-ph:test-tube"
-          description="New features that are ready for testing but may have some rough edges"
+          description="Nouvelles fonctionnalités prêtes à tester, mais encore perfectibles"
           onToggleFeature={handleToggleFeature}
         />
       )}
@@ -261,10 +261,10 @@ export default function FeaturesTab() {
           </div>
           <div className="flex-1">
             <h4 className="text-sm font-medium text-bolt-elements-textPrimary group-hover:text-purple-500 transition-colors">
-              Prompt Library
+              Bibliothèque de prompts
             </h4>
             <p className="text-xs text-bolt-elements-textSecondary mt-0.5">
-              Choose a prompt from the library to use as the system prompt
+              Choisissez un prompt dans la bibliothèque pour l’utiliser comme prompt système
             </p>
           </div>
           <select

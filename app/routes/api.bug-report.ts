@@ -8,12 +8,15 @@ const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
 
 // Input validation schema
 const bugReportSchema = z.object({
-  title: z.string().min(1, 'Title is required').max(100, 'Title must be 100 characters or less'),
+  title: z.string().min(1, 'Le titre est requis').max(100, 'Le titre doit contenir 100 caractères maximum'),
   description: z
     .string()
     .min(10, 'Description must be at least 10 characters')
     .max(2000, 'Description must be 2000 characters or less'),
-  stepsToReproduce: z.string().max(1000, 'Steps to reproduce must be 1000 characters or less').optional(),
+  stepsToReproduce: z
+    .string()
+    .max(1000, 'Les étapes de reproduction doivent contenir 1000 caractères maximum')
+    .optional(),
   expectedBehavior: z.string().max(1000, 'Expected behavior must be 1000 characters or less').optional(),
   contactEmail: z.string().email('Invalid email address').optional().or(z.literal('')),
   includeEnvironmentInfo: z.boolean().default(false),
@@ -106,7 +109,7 @@ function formatIssueBody(data: z.infer<typeof bugReportSchema>): string {
     }
 
     if (data.environmentInfo.boltVersion) {
-      body += `- bolt.diy: ${data.environmentInfo.boltVersion}\n`;
+      body += `- Boitier Code: ${data.environmentInfo.boltVersion}\n`;
     }
 
     if (data.environmentInfo.aiProviders) {
@@ -128,7 +131,7 @@ function formatIssueBody(data: z.infer<typeof bugReportSchema>): string {
     body += `**Contact:** ${data.contactEmail}\n\n`;
   }
 
-  body += '---\n*Submitted via bolt.diy bug report feature*';
+  body += '---\n*Envoyé via la fonctionnalité de rapport de bug de Boitier Code*';
 
   return body;
 }
@@ -136,7 +139,7 @@ function formatIssueBody(data: z.infer<typeof bugReportSchema>): string {
 export async function action({ request, context }: ActionFunctionArgs) {
   // Only allow POST requests
   if (request.method !== 'POST') {
-    return Response.json({ error: 'Method not allowed' }, { status: 405 });
+    return Response.json({ error: 'Méthode non autorisée' }, { status: 405 });
   }
 
   try {
@@ -145,7 +148,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
 
     if (!clientIP) {
       return Response.json(
-        { error: 'Bug reporting is unavailable because trusted client IP forwarding is not configured.' },
+        {
+          error:
+            'L’envoi de rapports de bug est indisponible car le transfert d’IP client de confiance n’est pas configuré.',
+        },
         { status: 503 },
       );
     }
@@ -187,7 +193,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
     // Spam detection
     if (isSpam(sanitizedData.title, sanitizedData.description)) {
       return Response.json(
-        { error: 'Your report was flagged as potential spam. Please contact support if this is an error.' },
+        { error: 'Votre rapport a été signalé comme spam potentiel. Contactez le support s’il s’agit d’une erreur.' },
         { status: 400 },
       );
     }
@@ -196,12 +202,12 @@ export async function action({ request, context }: ActionFunctionArgs) {
     const githubToken =
       (context?.cloudflare?.env as any)?.GITHUB_BUG_REPORT_TOKEN || process.env.GITHUB_BUG_REPORT_TOKEN;
     const targetRepo =
-      (context?.cloudflare?.env as any)?.BUG_REPORT_REPO || process.env.BUG_REPORT_REPO || 'stackblitz-labs/bolt.diy';
+      (context?.cloudflare?.env as any)?.BUG_REPORT_REPO || process.env.BUG_REPORT_REPO || 'Boitier13/bolt.diy';
 
     if (!githubToken) {
       console.error('GitHub bug report token not configured');
       return Response.json(
-        { error: 'Bug reporting is not properly configured. Please contact the administrators.' },
+        { error: 'L’envoi de rapports de bug n’est pas correctement configuré. Contactez les administrateurs.' },
         { status: 500 },
       );
     }
@@ -209,7 +215,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
     // Initialize GitHub client
     const octokit = new Octokit({
       auth: githubToken,
-      userAgent: 'bolt.diy-bug-reporter',
+      userAgent: 'boitier-code-bug-reporter',
     });
 
     // Create GitHub issue
@@ -227,7 +233,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
       success: true,
       issueNumber: issue.data.number,
       issueUrl: issue.data.html_url,
-      message: 'Bug report submitted successfully!',
+      message: 'Rapport de bug envoyé avec succès !',
     });
   } catch (error) {
     console.error('Error creating bug report:', error);
@@ -251,7 +257,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
       }
 
       if (error.status === 404) {
-        return Response.json({ error: 'Target repository not found. Please contact administrators.' }, { status: 500 });
+        return Response.json(
+          { error: 'Dépôt cible introuvable. Veuillez contacter les administrateurs.' },
+          { status: 500 },
+        );
       }
     }
 

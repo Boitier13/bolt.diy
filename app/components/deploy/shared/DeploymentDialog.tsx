@@ -76,7 +76,7 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                   <div className="flex items-center gap-3">
                     {serviceIcon}
                     <div>
-                      <p className="text-sm text-bolt-elements-textSecondary">Repository</p>
+                      <p className="text-sm text-bolt-elements-textSecondary">Dépôt</p>
                       <a
                         href={state.createdRepoUrl}
                         target="_blank"
@@ -93,7 +93,7 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-bolt-elements-button-primary-background hover:bg-bolt-elements-button-primary-backgroundHover text-bolt-elements-button-primary-text rounded-lg transition-colors"
                   >
-                    <span>View Repository</span>
+                    <span>Voir le dépôt</span>
                     <div className="i-ph:arrow-square-out" />
                   </a>
                 </div>
@@ -127,7 +127,7 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                   onClick={onClose}
                   className="px-6 py-2 bg-bolt-elements-button-primary-background hover:bg-bolt-elements-button-primary-backgroundHover text-bolt-elements-button-primary-text rounded-lg transition-colors"
                 >
-                  Close
+                  Fermer
                 </button>
               </div>
             </motion.div>
@@ -172,7 +172,7 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                   {/* Repository Name Input */}
                   <div>
                     <label className="block text-sm font-medium text-bolt-elements-textPrimary mb-2">
-                      Repository Name
+                      Nom du dépôt
                     </label>
                     <input
                       type="text"
@@ -187,9 +187,9 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                   {/* Privacy Toggle */}
                   <div className="flex items-center justify-between p-4 bg-bolt-elements-background-depth-2 rounded-lg">
                     <div>
-                      <p className="text-sm font-medium text-bolt-elements-textPrimary">Private Repository</p>
+                      <p className="text-sm font-medium text-bolt-elements-textPrimary">Dépôt privé</p>
                       <p className="text-xs text-bolt-elements-textSecondary mt-1">
-                        Make this repository visible only to you
+                        Rendre ce dépôt visible uniquement par vous
                       </p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -213,7 +213,7 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                         <SearchInput
                           value={state.repoSearchQuery}
                           onChange={(e) => onStateChange({ repoSearchQuery: e.target.value })}
-                          placeholder="Search repositories..."
+                          placeholder="Rechercher des dépôts…"
                           className="w-64"
                         />
                       </div>
@@ -254,7 +254,7 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                       onClick={onClose}
                       className="px-4 py-2 text-bolt-elements-textSecondary hover:text-bolt-elements-textPrimary transition-colors"
                     >
-                      Cancel
+                      Annuler
                     </button>
                     <button
                       type="submit"
@@ -264,7 +264,7 @@ export function DeploymentDialog<TRepo extends BaseRepository>({
                       {state.isLoading ? (
                         <>
                           <div className="i-ph:spinner animate-spin" />
-                          <span>Deploying...</span>
+                          <span>Déploiement…</span>
                         </>
                       ) : (
                         <>

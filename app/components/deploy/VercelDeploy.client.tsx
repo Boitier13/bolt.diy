@@ -21,7 +21,7 @@ export function useVercelDeploy() {
     }
 
     if (!currentChatId) {
-      toast.error('No active chat found');
+      toast.error('Aucune conversation active trouvée');
       return false;
     }
 
@@ -31,7 +31,7 @@ export function useVercelDeploy() {
       const artifact = workbenchStore.firstArtifact;
 
       if (!artifact) {
-        throw new Error('No active project found');
+        throw new Error('Aucun projet actif trouvé');
       }
 
       // Create a deployment artifact for visual feedback
@@ -74,7 +74,7 @@ export function useVercelDeploy() {
           error: formatBuildFailureOutput(buildOutput?.output),
           source: 'vercel',
         });
-        throw new Error('Build failed');
+        throw new Error('Échec du build');
       }
 
       // Notify that build succeeded and deployment is starting
@@ -108,7 +108,7 @@ export function useVercelDeploy() {
       }
 
       if (!buildPathExists) {
-        throw new Error('Could not find build output directory. Please check your build configuration.');
+        throw new Error('Impossible de trouver le dossier de sortie du build. Vérifiez votre configuration de build.');
       }
 
       // Get all files recursively
@@ -201,10 +201,10 @@ export function useVercelDeploy() {
 
         // Notify that deployment failed
         deployArtifact.runner.handleDeployAction('deploying', 'failed', {
-          error: data.error || 'Invalid deployment response',
+          error: data.error || 'Réponse de déploiement invalide',
           source: 'vercel',
         });
-        throw new Error(data.error || 'Invalid deployment response');
+        throw new Error(data.error || 'Réponse de déploiement invalide');
       }
 
       if (data.project) {

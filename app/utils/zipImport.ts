@@ -70,7 +70,7 @@ export const createChatFromZip = async (zipFile: File): Promise<ZipImportResult>
   const allEntries = Object.entries(contents.files).filter(([, entry]) => !entry.dir);
 
   if (allEntries.length === 0) {
-    throw new Error('The ZIP file contains no files.');
+    throw new Error('Le fichier ZIP ne contient aucun fichier.');
   }
 
   // Strip common root prefix (e.g. "my-project/" from macOS Compress)
@@ -179,7 +179,7 @@ export const createChatFromZip = async (zipFile: File): Promise<ZipImportResult>
     id: generateId(),
     text: `I've imported the contents of the "${folderName}" ZIP archive.${binaryFilesMessage}
 
-<boltArtifact id="imported-files" title="Imported Files" type="bundled">
+<boltArtifact id="imported-files" title="Fichiers importés" type="bundled">
 ${fileArtifacts
   .map(
     (file) => `<boltAction type="file" filePath="${file.path}">

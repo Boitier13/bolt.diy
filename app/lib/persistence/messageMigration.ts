@@ -694,7 +694,7 @@ export function getFileMediaType(part: unknown): string | undefined {
 }
 
 /**
- * Bolt's per-message string sentinels. v4 kept `'no-store'` and `'hidden'` as
+ * Boitier Code's per-message string sentinels. v4 kept `'no-store'` and `'hidden'` as
  * string entries in `annotations`; v5 removed `annotations`, so they move to
  * `metadata.flags`.
  */
@@ -721,7 +721,7 @@ export function hasMessageFlag(message: AnyMessage, flag: string): boolean {
 }
 
 /**
- * Bolt's annotation objects, read from v5 `data-${name}` parts or v4 object
+ * Boitier Code's annotation objects, read from v5 `data-${name}` parts or v4 object
  * entries in `annotations`. Returned as `{ type, ...payload }` so callers can
  * keep matching on `.type` regardless of which shape is on disk.
  */

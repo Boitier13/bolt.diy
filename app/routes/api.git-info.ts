@@ -60,7 +60,7 @@ export async function loader() {
         branch: 'error',
         commit: 'error',
         isDirty: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Erreur inconnue',
       },
       { status: 500 },
     );

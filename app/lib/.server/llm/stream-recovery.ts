@@ -43,7 +43,7 @@ export class StreamRecoveryManager {
 
     this._timeoutHandle = setTimeout(() => {
       if (this._isActive) {
-        logger.warn('Stream timeout detected');
+        logger.warn('Délai du flux expiré');
         this._handleTimeout();
       }
     }, this._options.timeout);

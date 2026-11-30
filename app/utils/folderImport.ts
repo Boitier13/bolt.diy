@@ -40,7 +40,7 @@ export const createChatFromFolder = async (
     id: generateId(),
     text: `I've imported the contents of the "${folderName}" folder.${binaryFilesMessage}
 
-<boltArtifact id="imported-files" title="Imported Files" type="bundled" >
+<boltArtifact id="imported-files" title="Fichiers importés" type="bundled" >
 ${fileArtifacts
   .map(
     (file) => `<boltAction type="file" filePath="${file.path}">
@@ -64,7 +64,7 @@ ${escapeBoltTags(file.content)}
       createMessage({
         role: 'user',
         id: generateId(),
-        text: 'Setup the codebase and Start the application',
+        text: 'Configurer le codebase et démarrer l’application',
       }) as UIMessage,
     );
     messages.push(commandsMessage);

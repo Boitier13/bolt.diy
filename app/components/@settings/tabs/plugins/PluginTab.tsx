@@ -103,7 +103,7 @@ function PluginCard({
       <div className="mt-4 flex items-center justify-between gap-2">
         <CategoryPill>{manifest.category}</CategoryPill>
         <span className="text-xs text-bolt-elements-textTertiary">
-          {updateAvailable ? 'Update available' : installed ? 'Installed' : ''}
+          {updateAvailable ? 'Mise à jour disponible' : installed ? 'Installed' : ''}
         </span>
         <button type="button" onClick={onOpen} className={buttonClass}>
           {installed ? 'Manage' : 'Details'}
@@ -130,7 +130,7 @@ export default function PluginTab() {
   const [loadingCatalog, setLoadingCatalog] = useState(false);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('All categories');
+  const [category, setCategory] = useState('Toutes les catégories');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<DetailTab>('overview');
 
@@ -151,7 +151,7 @@ export default function PluginTab() {
     id: 'boltdiy.text-utilities',
     name: 'Text Utilities',
     description: 'Count and transform text with deterministic tools.',
-    publisher: 'Bolt.diy',
+    publisher: 'boitiercode',
     license: 'MIT',
     category: 'Productivity',
     version: '1.0.0',
@@ -197,7 +197,7 @@ export default function PluginTab() {
           value.toLowerCase().includes(normalizedSearch),
         );
 
-      const matchesCategory = category === 'All categories' || plugin.manifest.category === category;
+      const matchesCategory = category === 'Toutes les catégories' || plugin.manifest.category === category;
       const matchesUpdates = view !== 'updates' || updates.some((update) => update.pluginId === plugin.id);
 
       return matchesSearch && matchesCategory && matchesUpdates;
@@ -221,7 +221,7 @@ export default function PluginTab() {
     try {
       await operation();
     } catch (error) {
-      setOperationError(error instanceof Error ? error.message : 'Plugin operation failed.');
+      setOperationError(error instanceof Error ? error.message : 'Échec de l’opération du plugin.');
     }
   }
 
@@ -295,7 +295,7 @@ export default function PluginTab() {
         type="file"
         accept=".zip,application/zip,application/x-zip-compressed"
         className="sr-only"
-        aria-label="Select a plugin ZIP package"
+        aria-label="Sélectionnez un paquet ZIP de plugin"
         onChange={(event) => {
           void handleImport(event.target.files?.[0]);
           event.currentTarget.value = '';
@@ -371,9 +371,11 @@ export default function PluginTab() {
           <header className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-400">Extensions</p>
-              <h2 className="mt-1 text-2xl font-semibold text-bolt-elements-textPrimary">Plugin Marketplace</h2>
+              <h2 className="mt-1 text-2xl font-semibold text-bolt-elements-textPrimary">
+                Place de marché des plugins
+              </h2>
               <p className="mt-1 max-w-2xl text-sm text-bolt-elements-textSecondary">
-                Discover and manage reviewed plugins from the Bolt marketplace.
+                Découvrez et gérez les plugins vérifiés de la place de marché.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -384,7 +386,7 @@ export default function PluginTab() {
                 className={buttonClass}
               >
                 {loadingCatalog ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}{' '}
-                Check for Updates
+                Rechercher des mises à jour
               </button>
               <button type="button" onClick={() => importInput.current?.click()} className={buttonClass}>
                 <Upload className="h-4 w-4" /> Install Plugin
@@ -397,12 +399,13 @@ export default function PluginTab() {
                 }}
                 className={primaryButtonClass}
               >
-                <Plus className="h-4 w-4" /> Develop Plugin
+                <Plus className="h-4 w-4" />
+                Développer un plugin
               </button>
             </div>
           </header>
 
-          <nav aria-label="Plugin views" className="flex flex-wrap gap-1 border-b border-bolt-elements-borderColor">
+          <nav aria-label="Vues du plugin" className="flex flex-wrap gap-1 border-b border-bolt-elements-borderColor">
             {(
               [
                 ['marketplace', 'Marketplace'],
@@ -444,12 +447,12 @@ export default function PluginTab() {
                 className={`${inputClass} pl-9`}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search plugins..."
-                aria-label="Search plugins"
+                placeholder="Rechercher des plugins…"
+                aria-label="Rechercher des plugins"
               />
             </label>
             <label className="sr-only" htmlFor="plugin-category">
-              Filter by category
+              Filtrer par catégorie
             </label>
             <select
               id="plugin-category"
@@ -457,7 +460,7 @@ export default function PluginTab() {
               value={category}
               onChange={(event) => setCategory(event.target.value)}
             >
-              <option>All categories</option>
+              <option>Toutes les catégories</option>
               {CATEGORIES.map((item) => (
                 <option key={item}>{item}</option>
               ))}
@@ -468,11 +471,11 @@ export default function PluginTab() {
 
           {catalogError && !snapshot ? (
             <div className="space-y-3 rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-6 text-center">
-              <h3 className="font-medium text-bolt-elements-textPrimary">Marketplace unavailable</h3>
+              <h3 className="font-medium text-bolt-elements-textPrimary">Place de marché indisponible</h3>
               <p className="text-sm text-bolt-elements-textSecondary">{catalogError}</p>
               <div className="flex flex-wrap justify-center gap-2">
                 <button type="button" className={buttonClass} onClick={() => void refreshCatalog()}>
-                  Try again
+                  Réessayer
                 </button>
                 <a className={buttonClass} href={MARKETPLACE_URL} target="_blank" rel="noreferrer">
                   <ExternalLink className="h-4 w-4" /> Open repository
@@ -497,10 +500,10 @@ export default function PluginTab() {
           {snapshot && !catalogError && catalogPlugins.length === 0 && view === 'marketplace' ? (
             <div className="rounded-xl border border-dashed border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 px-6 py-12 text-center">
               <Blocks className="mx-auto h-9 w-9 text-bolt-elements-textTertiary" />
-              <h3 className="mt-3 font-medium text-bolt-elements-textPrimary">No plugins published yet</h3>
+              <h3 className="mt-3 font-medium text-bolt-elements-textPrimary">Aucun plugin publié pour l’instant</h3>
               <p className="mx-auto mt-1 max-w-md text-sm text-bolt-elements-textSecondary">
-                The marketplace repository is connected. Import a reviewed ZIP package or create a plugin draft to get
-                started.
+                Le dépôt de la place de marché est connecté. Importez un paquet ZIP vérifié ou créez un brouillon de
+                plugin pour commencer.
               </p>
               <button type="button" onClick={() => importInput.current?.click()} className={`${buttonClass} mt-4`}>
                 <Upload className="h-4 w-4" /> Install from ZIP
@@ -513,7 +516,7 @@ export default function PluginTab() {
               {view === 'installed' && plugins.length === 0
                 ? 'No plugins installed yet.'
                 : view === 'updates' && updates.length === 0
-                  ? 'All installed plugins are up to date.'
+                  ? 'Tous les plugins installés sont à jour.'
                   : 'No plugins match these filters.'}
             </p>
           )}
@@ -621,7 +624,7 @@ function InstallConfirmation({
           </RadixDialog.Description>
           <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-300">
             <ShieldCheck className="h-4 w-4 shrink-0" /> This plugin requests no extra capabilities.{' '}
-            {installed?.enabled ? 'Its current enabled state will be preserved.' : 'The installation starts disabled.'}
+            {installed?.enabled ? 'Its current enabled state will be preserved.' : 'L’installation démarre désactivée.'}
           </div>
           {installed &&
             plugin.manifest.tools.some((tool) => {
@@ -629,7 +632,8 @@ function InstallConfirmation({
               return !currentManifest.success || !currentManifest.data.tools.includes(tool);
             }) && (
               <p className="rounded-lg bg-amber-500/10 p-3 text-sm text-amber-300">
-                Newly added tools will stay disabled after the update. Review them in Settings before enabling.
+                Les outils récemment ajoutés resteront désactivés après la mise à jour. Examinez-les dans Paramètres
+                avant de les activer.
               </p>
             )}
           {changelogLoading && (
@@ -640,7 +644,7 @@ function InstallConfirmation({
           {changelogError && <ErrorMessage message={changelogError} />}
           {changelog && (
             <section className="max-h-48 overflow-auto rounded-lg border border-bolt-elements-borderColor p-3">
-              <h3 className="mb-2 text-sm font-medium text-bolt-elements-textPrimary">Release notes</h3>
+              <h3 className="mb-2 text-sm font-medium text-bolt-elements-textPrimary">Notes de version</h3>
               <pre className="whitespace-pre-wrap break-words text-xs text-bolt-elements-textSecondary">
                 {changelog}
               </pre>
@@ -648,7 +652,7 @@ function InstallConfirmation({
           )}
           <div className="flex justify-end gap-2">
             <button type="button" className={buttonClass} onClick={onCancel} disabled={busy}>
-              Cancel
+              Annuler
             </button>
             <button
               type="button"
@@ -745,7 +749,7 @@ function PluginDetails({
         )}
       </header>
       <nav
-        aria-label="Plugin details"
+        aria-label="Détails du plugin"
         className="flex gap-2 overflow-x-auto border-b border-bolt-elements-borderColor pb-2"
       >
         {(['overview', 'settings', 'permissions', 'logs'] as const).map((tab) => (
@@ -769,7 +773,7 @@ function PluginDetails({
       {detailTab === 'overview' && (
         <section className="grid gap-4 md:grid-cols-[1fr_280px]">
           <div className="space-y-4 rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
-            <h3 className="font-semibold text-bolt-elements-textPrimary">About</h3>
+            <h3 className="font-semibold text-bolt-elements-textPrimary">À propos</h3>
             <p className="text-sm leading-6 text-bolt-elements-textSecondary">{manifest.description}</p>
             <div className="flex flex-wrap gap-2">
               <CategoryPill>{manifest.category}</CategoryPill>
@@ -784,7 +788,7 @@ function PluginDetails({
             )}
           </div>
           <div className="space-y-3 rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
-            <h3 className="font-semibold text-bolt-elements-textPrimary">Plugin status</h3>
+            <h3 className="font-semibold text-bolt-elements-textPrimary">État du plugin</h3>
             <p className="text-sm text-bolt-elements-textSecondary">
               {installed
                 ? installed.enabled
@@ -797,7 +801,8 @@ function PluginDetails({
             </p>
             {onUpdate && (
               <button type="button" onClick={onUpdate} className={buttonClass}>
-                <RefreshCw className="h-4 w-4" /> Update available
+                <RefreshCw className="h-4 w-4" />
+                Mise à jour disponible
               </button>
             )}
             {onInstall && (
@@ -848,10 +853,12 @@ function PluginDetails({
                 </label>
               ))
             ) : (
-              <p className="text-sm text-bolt-elements-textSecondary">This plugin has no additional settings.</p>
+              <p className="text-sm text-bolt-elements-textSecondary">
+                Ce plugin n’a pas de paramètres supplémentaires.
+              </p>
             )
           ) : (
-            <p className="text-sm text-bolt-elements-textSecondary">Install this plugin to configure it.</p>
+            <p className="text-sm text-bolt-elements-textSecondary">Installe ce plugin pour le configurer.</p>
           )}
           {installed &&
             manifest.tools.map((tool) => {
@@ -886,20 +893,20 @@ function PluginDetails({
         <section className="rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
           <div className="flex items-center gap-2 text-emerald-400">
             <ShieldCheck className="h-5 w-5" />
-            <h3 className="font-semibold">Permissions</h3>
+            <h3 className="font-semibold">Autorisations</h3>
           </div>
           <p className="mt-3 text-sm text-bolt-elements-textSecondary">
-            This reviewed adapter requests no network, project-file, credential, or storage access. Its tools only
-            process text arguments supplied by the model.
+            Cet adaptateur vérifié ne demande aucun accès au réseau, aux fichiers du projet, aux identifiants ni au
+            stockage. Ses outils ne traitent que les arguments texte fournis par le modèle.
           </p>
-          <p className="mt-3 text-xs text-bolt-elements-textTertiary">Declared capabilities: none</p>
+          <p className="mt-3 text-xs text-bolt-elements-textTertiary">Capacités déclarées : aucune</p>
         </section>
       )}
       {detailTab === 'logs' && (
         <section className="space-y-3 rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
-          <h3 className="font-semibold text-bolt-elements-textPrimary">Activity</h3>
+          <h3 className="font-semibold text-bolt-elements-textPrimary">Activité</h3>
           {!installed ? (
-            <p className="text-sm text-bolt-elements-textSecondary">Install the plugin to see activity.</p>
+            <p className="text-sm text-bolt-elements-textSecondary">Installe le plugin pour voir l’activité.</p>
           ) : logs?.length ? (
             logs.map((log) => (
               <div
@@ -913,7 +920,7 @@ function PluginDetails({
               </div>
             ))
           ) : (
-            <p className="text-sm text-bolt-elements-textSecondary">No activity recorded yet.</p>
+            <p className="text-sm text-bolt-elements-textSecondary">Aucune activité enregistrée pour l’instant.</p>
           )}
         </section>
       )}
@@ -952,16 +959,16 @@ function DeveloperWizard({
       <header className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-400">Extensions</p>
-          <h2 className="mt-1 text-2xl font-semibold text-bolt-elements-textPrimary">Develop Plugin</h2>
+          <h2 className="mt-1 text-2xl font-semibold text-bolt-elements-textPrimary">Développer un plugin</h2>
           <p className="mt-1 text-sm text-bolt-elements-textSecondary">
-            Create a validated draft for a supported Bolt adapter.
+            Créez un brouillon validé pour un adaptateur Boitier Code pris en charge.
           </p>
         </div>
         <button type="button" onClick={onCancel} className={buttonClass}>
-          Cancel
+          Annuler
         </button>
       </header>
-      <ol aria-label="Plugin draft steps" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <ol aria-label="Étapes du brouillon de plugin" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {steps.map((label, index) => (
           <li
             key={label}
@@ -984,15 +991,15 @@ function DeveloperWizard({
       <section className="space-y-4 rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
         {step === 0 && (
           <>
-            <h3 className="font-semibold text-bolt-elements-textPrimary">Basic Information</h3>
+            <h3 className="font-semibold text-bolt-elements-textPrimary">Informations de base</h3>
             <div className="grid gap-4 md:grid-cols-2">
               <label className="space-y-1 text-sm text-bolt-elements-textSecondary">
-                Plugin ID
+                ID du plugin
                 <input className={inputClass} value={draft.id} onChange={(event) => update('id', event.target.value)} />
-                <span className="block text-xs">Use publisher.slug, lowercase letters and hyphens.</span>
+                <span className="block text-xs">Utilisez publisher.slug, lettres minuscules et tirets.</span>
               </label>
               <label className="space-y-1 text-sm text-bolt-elements-textSecondary">
-                Plugin Name
+                Nom du plugin
                 <input
                   className={inputClass}
                   maxLength={80}
@@ -1001,7 +1008,7 @@ function DeveloperWizard({
                 />
               </label>
               <label className="space-y-1 text-sm text-bolt-elements-textSecondary">
-                Publisher
+                Éditeur
                 <input
                   className={inputClass}
                   maxLength={80}
@@ -1010,7 +1017,7 @@ function DeveloperWizard({
                 />
               </label>
               <label className="space-y-1 text-sm text-bolt-elements-textSecondary">
-                License
+                Licence
                 <input
                   className={inputClass}
                   maxLength={40}
@@ -1027,7 +1034,7 @@ function DeveloperWizard({
                 />
               </label>
               <label className="space-y-1 text-sm text-bolt-elements-textSecondary">
-                Category
+                Catégorie
                 <select
                   className={inputClass}
                   value={draft.category}
@@ -1052,14 +1059,14 @@ function DeveloperWizard({
         )}
         {step === 1 && (
           <>
-            <h3 className="font-semibold text-bolt-elements-textPrimary">Capabilities</h3>
+            <h3 className="font-semibold text-bolt-elements-textPrimary">Capacités</h3>
             <div className="flex items-start gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-4">
               <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-400" />
               <div>
-                <p className="text-sm font-medium text-bolt-elements-textPrimary">No additional access requested</p>
+                <p className="text-sm font-medium text-bolt-elements-textPrimary">Aucun accès supplémentaire demandé</p>
                 <p className="mt-1 text-sm text-bolt-elements-textSecondary">
-                  Version 1 supports the reviewed Text Utilities host adapter. It cannot access the network, project
-                  files, credentials, or plugin storage.
+                  La version 1 prend en charge l’adaptateur Text Utilities vérifié. Elle ne peut accéder ni au réseau,
+                  ni aux fichiers du projet, ni aux identifiants, ni au stockage du plugin.
                 </p>
               </div>
             </div>
@@ -1069,7 +1076,8 @@ function DeveloperWizard({
           <>
             <h3 className="font-semibold text-bolt-elements-textPrimary">Configuration</h3>
             <p className="text-sm text-bolt-elements-textSecondary">
-              Choose which deterministic tools this package contributes. These tools only process text you provide.
+              Choisissez les outils déterministes fournis par ce paquet. Ces outils ne traitent que le texte que vous
+              fournissez.
             </p>
             {(['count', 'transform'] as const).map((tool) => (
               <label
@@ -1089,20 +1097,20 @@ function DeveloperWizard({
                 />{' '}
                 <Wrench className="h-4 w-4 text-purple-400" />
                 <span className="capitalize">
-                  {tool === 'count' ? 'Count words, characters, and lines' : 'Transform text'}
+                  {tool === 'count' ? 'Count words, characters, and lines' : 'Transformer le texte'}
                 </span>
               </label>
             ))}
             {tools.length === 0 && (
               <p role="alert" className="text-sm text-amber-300">
-                Choose at least one tool.
+                Choisissez au moins un outil.
               </p>
             )}
           </>
         )}
         {step === 3 && (
           <>
-            <h3 className="font-semibold text-bolt-elements-textPrimary">Review</h3>
+            <h3 className="font-semibold text-bolt-elements-textPrimary">Revue</h3>
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               {Object.entries({
                 Name: draft.name,
@@ -1125,8 +1133,8 @@ function DeveloperWizard({
               Tools: {tools.join(', ') || 'none'} · Extra capabilities: none
             </p>
             <p className="text-xs text-bolt-elements-textTertiary">
-              The ZIP contains a declarative manifest only. Publishing requires a reviewed change to the marketplace
-              repository.
+              Le ZIP ne contient qu’un manifeste déclaratif. La publication requiert une modification validée du dépôt
+              de la place de marché.
             </p>
           </>
         )}
@@ -1137,7 +1145,7 @@ function DeveloperWizard({
             disabled={step === 0}
             className={buttonClass}
           >
-            Back
+            Retour
           </button>
           {step < 3 ? (
             <button
@@ -1146,7 +1154,8 @@ function DeveloperWizard({
               disabled={step === 2 && tools.length === 0}
               className={primaryButtonClass}
             >
-              Next <ChevronLeft className="h-4 w-4 rotate-180" />
+              Suivant
+              <ChevronLeft className="h-4 w-4 rotate-180" />
             </button>
           ) : (
             <button type="button" onClick={onExport} disabled={busy} className={primaryButtonClass}>

@@ -72,7 +72,7 @@ const MessagesWithRef = forwardRef<HTMLDivElement, MessagesProps>(
       async (messageId: string) => {
         try {
           if (!db || !chatId.get()) {
-            toast.error('Chat persistence is not available');
+            toast.error('La persistance des conversations n’est pas disponible');
             return;
           }
 

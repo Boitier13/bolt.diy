@@ -151,7 +151,7 @@ export class WorkbenchStore {
 
       if (pending.generation === this.#actionGeneration) {
         void this.#trackAction(pending.data, true, pending.generation).catch((error) => {
-          logger.error('Streamed action failed', error);
+          logger.error('Échec de l’action diffusée', error);
         });
       }
     }
@@ -748,7 +748,7 @@ export class WorkbenchStore {
     const artifact = this.#getArtifact(artifactId);
 
     if (!artifact) {
-      unreachable('Artifact not found');
+      unreachable('Artefact introuvable');
     }
 
     return artifact.runner.addAction(data);
@@ -770,7 +770,7 @@ export class WorkbenchStore {
 
         if (generation === this.#actionGeneration) {
           void this.#trackAction(data, true, generation).catch((error) => {
-            logger.error('Streamed action failed', error);
+            logger.error('Échec de l’action diffusée', error);
           });
         }
       }, 100);
@@ -809,7 +809,7 @@ export class WorkbenchStore {
     const artifact = this.#getArtifact(artifactId);
 
     if (!artifact) {
-      unreachable('Artifact not found');
+      unreachable('Artefact introuvable');
     }
 
     const action = artifact.runner.actions.get()[data.actionId];
@@ -1034,7 +1034,7 @@ export class WorkbenchStore {
               visibilityJustChanged = true;
 
               // Add a delay after changing visibility to allow GitHub to fully process the change
-              console.log('Waiting for visibility change to propagate...');
+              console.log('En attente de la propagation du changement de visibilité…');
               await new Promise((resolve) => setTimeout(resolve, 3000)); // 3 second delay
             } catch (visibilityError) {
               console.error('Failed to update repository visibility:', visibilityError);
@@ -1062,7 +1062,7 @@ export class WorkbenchStore {
             repo = newRepo;
 
             // Add a small delay after creating a repository to allow GitHub to fully initialize it
-            console.log('Waiting for repository to initialize...');
+            console.log('En attente de l’initialisation du dépôt…');
             await new Promise((resolve) => setTimeout(resolve, 2000)); // 2 second delay
           } else {
             console.error('Cannot create repo:', error);
@@ -1224,7 +1224,7 @@ export class WorkbenchStore {
         // Commit all files
         await gitLabApiService.commitFiles(repo.id, {
           branch: branchName,
-          commit_message: commitMessage || 'Commit multiple files',
+          commit_message: commitMessage || 'Valider plusieurs fichiers',
           actions,
         });
 

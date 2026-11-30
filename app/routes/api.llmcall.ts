@@ -248,7 +248,7 @@ async function llmCallAction({ context, request }: ActionFunctionArgs) {
       /*
        * Token-limit failures are the user's call to make, not a server fault, so
        * they get an actionable 400 rather than falling through to a 500 whose
-       * message says only "An unexpected error occurred".
+       * message says only "Une erreur inattendue est survenue".
        */
       if (isTokenLimitFailure(error)) {
         return toApiErrorResponse(toTokenLimitError(providerName));

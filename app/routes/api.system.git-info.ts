@@ -102,9 +102,9 @@ export const loader: LoaderFunction = async ({ request, context }: LoaderFunctio
     );
 
     if (!token) {
-      console.error('No GitHub token available');
+      console.error('Aucun jeton GitHub disponible');
       return Response.json(
-        { error: 'No GitHub token available' },
+        { error: 'Aucun jeton GitHub disponible' },
         {
           status: 401,
           headers: {
@@ -260,9 +260,9 @@ export const loader: LoaderFunction = async ({ request, context }: LoaderFunctio
           ?.split('=')[1];
 
         if (!username) {
-          console.error('GitHub username not found in cookies');
+          console.error('Nom d’utilisateur GitHub introuvable dans les cookies');
           return Response.json(
-            { error: 'GitHub username not found in cookies' },
+            { error: 'Nom d’utilisateur GitHub introuvable dans les cookies' },
             {
               status: 400,
               headers: {
@@ -300,7 +300,7 @@ export const loader: LoaderFunction = async ({ request, context }: LoaderFunctio
     } catch (error) {
       console.error('GitHub API error:', error);
       return Response.json(
-        { error: error instanceof Error ? error.message : 'Unknown error' },
+        { error: error instanceof Error ? error.message : 'Erreur inconnue' },
         {
           status: 500,
           headers: {
@@ -320,7 +320,7 @@ export const loader: LoaderFunction = async ({ request, context }: LoaderFunctio
       author: typeof __GIT_AUTHOR !== 'undefined' ? __GIT_AUTHOR : 'development',
       email: typeof __GIT_EMAIL !== 'undefined' ? __GIT_EMAIL : 'development@local',
       remoteUrl: typeof __GIT_REMOTE_URL !== 'undefined' ? __GIT_REMOTE_URL : 'local',
-      repoName: typeof __GIT_REPO_NAME !== 'undefined' ? __GIT_REPO_NAME : 'bolt.diy',
+      repoName: typeof __GIT_REPO_NAME !== 'undefined' ? __GIT_REPO_NAME : 'boitier-code',
     },
     timestamp: new Date().toISOString(),
   };

@@ -13,7 +13,7 @@ export function useConnectionTest({ testEndpoint, serviceName, getUserIdentifier
   const testConnection = useCallback(async () => {
     setTestResult({
       status: 'testing',
-      message: 'Testing connection...',
+      message: 'Test de la connexion…',
     });
 
     try {
@@ -44,7 +44,7 @@ export function useConnectionTest({ testEndpoint, serviceName, getUserIdentifier
     } catch (error) {
       setTestResult({
         status: 'error',
-        message: `Connection failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        message: `Connection failed: ${error instanceof Error ? error.message : 'Erreur inconnue'}`,
         timestamp: Date.now(),
       });
     }

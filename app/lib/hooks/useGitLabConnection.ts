@@ -74,7 +74,7 @@ export function useGitLabConnection(options: { fetchStatsOnConnect?: boolean } =
       setIsLoading(false);
     } catch (error) {
       console.error('Error loading saved connection:', error);
-      setError('Failed to load saved connection');
+      setError('Impossible de charger la connexion enregistrée');
       setIsLoading(false);
 
       // Clean up corrupted data
@@ -123,7 +123,7 @@ export function useGitLabConnection(options: { fetchStatsOnConnect?: boolean } =
   const connect = useCallback(
     async (token: string, gitlabUrl = 'https://gitlab.com') => {
       if (!token.trim()) {
-        setError('Token is required');
+        setError('Jeton requis');
         return;
       }
 
@@ -137,7 +137,7 @@ export function useGitLabConnection(options: { fetchStatsOnConnect?: boolean } =
         const result = await gitlabConnectionStore.connect(token, gitlabUrl);
 
         if (!result.success) {
-          throw new Error(result.error || 'Connection failed');
+          throw new Error(result.error || 'Échec de la connexion');
         }
 
         if (fetchStatsOnConnect) {
@@ -159,11 +159,11 @@ export function useGitLabConnection(options: { fetchStatsOnConnect?: boolean } =
           }
         }
 
-        toast.success('Connected to GitLab successfully!');
+        toast.success('Connecté à GitLab avec succès !');
       } catch (error) {
         console.error('Failed to connect to GitLab:', error);
 
-        const errorMessage = error instanceof Error ? error.message : 'Failed to connect to GitLab';
+        const errorMessage = error instanceof Error ? error.message : 'Impossible de se connecter à GitLab';
 
         setError(errorMessage);
         toast.error(`Failed to connect: ${errorMessage}`);
@@ -188,12 +188,12 @@ export function useGitLabConnection(options: { fetchStatsOnConnect?: boolean } =
     gitlabConnectionStore.disconnect();
 
     setError(null);
-    toast.success('Disconnected from GitLab');
+    toast.success('Déconnecté de GitLab');
   }, []);
 
   const refreshConnection = useCallback(async () => {
     if (!connection?.token) {
-      throw new Error('No connection to refresh');
+      throw new Error('Aucune connexion à actualiser');
     }
 
     setIsLoading(true);
@@ -203,7 +203,7 @@ export function useGitLabConnection(options: { fetchStatsOnConnect?: boolean } =
       await refreshConnectionData(connection);
     } catch (error) {
       console.error('Error refreshing connection:', error);
-      setError('Failed to refresh connection');
+      setError('Impossible d’actualiser la connexion');
       throw error;
     } finally {
       setIsLoading(false);
@@ -241,7 +241,7 @@ export function useGitLabConnection(options: { fetchStatsOnConnect?: boolean } =
       const statsResult = await gitlabConnectionStore.fetchStats(true);
 
       if (!statsResult.success) {
-        throw new Error(statsResult.error || 'Failed to refresh stats');
+        throw new Error(statsResult.error || 'Impossible d’actualiser les statistiques');
       }
     } catch (error) {
       console.error('Error refreshing GitLab stats:', error);

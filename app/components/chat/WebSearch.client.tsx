@@ -85,15 +85,15 @@ export function WebSearch({ onSearchResult, disabled = false }: WebSearchProps) 
       const result = (await response.json()) as WebSearchResponse;
 
       if (!response.ok || !result.success || !result.data) {
-        throw new Error(result.error || 'Failed to fetch URL content');
+        throw new Error(result.error || 'Impossible de récupérer le contenu de l’URL');
       }
 
       onSearchResult(formatSearchResult(result.data));
-      toast.success('URL content fetched');
+      toast.success('Contenu de l’URL récupéré');
       setUrl('');
       setIsOpen(false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to fetch URL');
+      toast.error(error instanceof Error ? error.message : 'Impossible de récupérer l’URL');
     } finally {
       setIsSearching(false);
     }
@@ -102,7 +102,7 @@ export function WebSearch({ onSearchResult, disabled = false }: WebSearchProps) 
   return (
     <div ref={containerRef} className="relative">
       <IconButton
-        title="Fetch URL content"
+        title="Récupérer le contenu de l’URL"
         disabled={disabled || isSearching}
         onClick={() => setIsOpen(!isOpen)}
         className="transition-all"

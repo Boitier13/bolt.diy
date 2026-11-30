@@ -86,7 +86,7 @@ export default function SupabaseTab() {
       toast.success(`Connected to Supabase as ${data.user.email}`);
       setTokenInput(''); // Clear input after successful connection
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Failed to connect to Supabase';
+      const errorMessage = error instanceof Error ? error.message : 'Impossible de se connecter à Supabase';
       toast.error(errorMessage);
       throw error;
     }
@@ -108,12 +108,12 @@ export default function SupabaseTab() {
       localStorage.removeItem('supabaseCredentials');
     }
 
-    toast.success('Disconnected from Supabase');
+    toast.success('Déconnecté de Supabase');
   };
 
   const handleRefreshStats = async (): Promise<void> => {
     if (!connection.token) {
-      throw new Error('No connection available');
+      throw new Error('Aucune connexion disponible');
     }
 
     await fetchSupabaseStats(connection.token);
@@ -124,7 +124,7 @@ export default function SupabaseTab() {
     if (!connection.token) {
       setConnectionTest({
         status: 'error',
-        message: 'No token available',
+        message: 'Aucun jeton disponible',
         timestamp: Date.now(),
       });
       return;
@@ -132,7 +132,7 @@ export default function SupabaseTab() {
 
     setConnectionTest({
       status: 'testing',
-      message: 'Testing connection...',
+      message: 'Test de la connexion…',
     });
 
     try {
@@ -147,7 +147,7 @@ export default function SupabaseTab() {
       if (response.ok) {
         setConnectionTest({
           status: 'success',
-          message: 'Connection successful',
+          message: 'Connexion réussie',
           timestamp: Date.now(),
         });
       } else {
@@ -160,7 +160,7 @@ export default function SupabaseTab() {
     } catch {
       setConnectionTest({
         status: 'error',
-        message: 'Connection test failed',
+        message: 'Le test de connexion a échoué',
         timestamp: Date.now(),
       });
     }
@@ -204,7 +204,7 @@ export default function SupabaseTab() {
 
     return [
       {
-        label: 'Total Projects',
+        label: 'Total des projets',
         value: connection.stats.totalProjects || 0,
         icon: 'i-ph:database',
       },
@@ -245,7 +245,7 @@ export default function SupabaseTab() {
         },
       },
       {
-        name: 'View Dashboard',
+        name: 'Voir le tableau de bord',
         icon: 'i-ph:eye',
         permissionId: 'view_dashboard',
         action: async (resource: (typeof projectResources)[0]) => {
@@ -265,7 +265,7 @@ export default function SupabaseTab() {
         className="flex items-center justify-between"
       >
         <div>
-          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Supabase Integration</h2>
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Intégration Supabase</h2>
         </div>
         <div className="flex items-center gap-2">
           <SupabaseLogo />
@@ -273,7 +273,7 @@ export default function SupabaseTab() {
       </motion.div>
 
       <p className="text-sm text-bolt-elements-textSecondary">
-        Connect your Supabase account to manage your projects and databases directly from bolt.diy
+        Connectez votre compte Supabase pour gérer vos projets et vos bases de données directement depuis Boitier Code
       </p>
 
       {/* Connection Card */}
@@ -296,25 +296,25 @@ export default function SupabaseTab() {
         onTestConnection={handleTestConnection}
         connectionTest={connectionTest}
         tokenPlaceholder="Enter your Supabase Access Token"
-        description="Generate a token from your Supabase account settings"
+        description="Générez un jeton depuis les paramètres de votre compte Supabase"
       />
 
       {/* Selected Project Credentials */}
       {connection.user && connection.credentials && connection.selectedProjectId && (
         <div className="border border-bolt-elements-borderColor rounded-lg p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-medium text-bolt-elements-textPrimary">Project Credentials</h3>
-            <Badge variant="success">Connected</Badge>
+            <h3 className="text-sm font-medium text-bolt-elements-textPrimary">Identifiants du projet</h3>
+            <Badge variant="success">Connecté</Badge>
           </div>
 
           <div className="space-y-2 text-sm">
             <div>
-              <label className="text-bolt-elements-textSecondary">Project ID:</label>
+              <label className="text-bolt-elements-textSecondary">ID du projet :</label>
               <p className="text-bolt-elements-textPrimary font-mono">{connection.selectedProjectId}</p>
             </div>
             {connection.credentials.supabaseUrl && (
               <div>
-                <label className="text-bolt-elements-textSecondary">Supabase URL:</label>
+                <label className="text-bolt-elements-textSecondary">URL Supabase :</label>
                 <p className="text-bolt-elements-textPrimary font-mono text-xs break-all">
                   {connection.credentials.supabaseUrl}
                 </p>
@@ -322,7 +322,7 @@ export default function SupabaseTab() {
             )}
             {connection.credentials.anonKey && (
               <div>
-                <label className="text-bolt-elements-textSecondary">Anon Key:</label>
+                <label className="text-bolt-elements-textSecondary">Clé anonyme :</label>
                 <p className="text-bolt-elements-textPrimary font-mono text-xs break-all">
                   {connection.credentials.anonKey.substring(0, 20)}...
                 </p>
@@ -341,7 +341,7 @@ export default function SupabaseTab() {
               toast.success('Project deselected');
             }}
           >
-            Deselect Project
+            Désélectionner le projet
           </Button>
         </div>
       )}
@@ -349,7 +349,7 @@ export default function SupabaseTab() {
       {/* Stats Panel */}
       {connection.user && connection.stats && (
         <ServiceStatsPanel
-          title="Statistics"
+          title="Statistiques"
           stats={stats}
           lastUpdated={connection.stats.lastUpdated}
           isExpanded={isStatsExpanded}
@@ -361,7 +361,7 @@ export default function SupabaseTab() {
       {/* Projects List */}
       {connection.user && projectResources.length > 0 && (
         <ServiceResourceList
-          title="Projects"
+          title="Projets"
           resources={projectResources}
           actions={projectActions}
           isExpanded={isProjectsExpanded}
@@ -375,9 +375,9 @@ export default function SupabaseTab() {
       {connection.user && (!connection.stats || projectResources.length === 0) && !isLoadingStats && (
         <div className="text-center py-12">
           <div className="i-ph:database w-12 h-12 mx-auto mb-4 text-bolt-elements-textTertiary" />
-          <p className="text-bolt-elements-textSecondary">No projects found in your Supabase account</p>
+          <p className="text-bolt-elements-textSecondary">Aucun projet trouvé dans votre compte Supabase</p>
           <Button variant="secondary" onClick={handleRefreshStats} className="mt-4">
-            Refresh Stats
+            Actualiser les stats
           </Button>
         </div>
       )}

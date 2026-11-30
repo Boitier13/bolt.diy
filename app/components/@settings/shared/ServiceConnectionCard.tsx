@@ -64,7 +64,7 @@ export function ServiceConnectionCard({
               {isConnected && (
                 <Badge variant="success">
                   <span className="i-ph:check-circle mr-1" />
-                  Connected
+                  Connecté
                 </Badge>
               )}
             </h2>
@@ -104,7 +104,7 @@ export function ServiceConnectionCard({
       {!isConnected && (
         <div className="mb-6">
           <label htmlFor={tokenInputId} className="block text-sm font-medium text-bolt-elements-textPrimary mb-2">
-            Access Token
+            Jeton d’accès
           </label>
           <div className="relative">
             <input
@@ -181,12 +181,12 @@ export function ServiceConnectionCard({
               {isConnecting ? (
                 <>
                   <span className="i-ph:spinner animate-spin mr-2" />
-                  Connecting...
+                  Connexion…
                 </>
               ) : (
                 <>
                   <span className="i-ph:plug mr-2" />
-                  Connect
+                  Se connecter
                 </>
               )}
             </Button>
@@ -203,19 +203,19 @@ export function ServiceConnectionCard({
                 {connectionTest?.status === 'testing' ? (
                   <>
                     <span className="i-ph:spinner animate-spin mr-2" />
-                    Testing...
+                    Test en cours…
                   </>
                 ) : (
                   <>
                     <span className="i-ph:heartbeat mr-2" />
-                    Test Connection
+                    Tester la connexion
                   </>
                 )}
               </Button>
             )}
             <Button variant="destructive" onClick={onDisconnect} className="flex-1">
               <span className="i-ph:x-circle mr-2" />
-              Disconnect
+              Se déconnecter
             </Button>
           </>
         )}

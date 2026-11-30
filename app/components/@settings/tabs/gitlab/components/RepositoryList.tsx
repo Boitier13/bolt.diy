@@ -65,7 +65,7 @@ export function RepositoryList({ repositories, onClone, onRefresh, isRefreshing 
             ) : (
               <div className="i-ph:arrows-clockwise w-4 h-4" />
             )}
-            Refresh
+            Actualiser
           </Button>
         )}
       </div>
@@ -74,7 +74,7 @@ export function RepositoryList({ repositories, onClone, onRefresh, isRefreshing 
       <div className="relative">
         <input
           type="text"
-          placeholder="Search repositories..."
+          placeholder="Rechercher des dépôts…"
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           className="w-full px-4 py-2 pl-10 rounded-lg bg-bolt-elements-background-depth-2 border border-bolt-elements-borderColor text-bolt-elements-textPrimary placeholder-bolt-elements-textTertiary focus:outline-none focus:ring-1 focus:ring-bolt-elements-borderColorActive"
@@ -117,7 +117,7 @@ export function RepositoryList({ repositories, onClone, onRefresh, isRefreshing 
                     size="sm"
                   >
                     <div className="i-ph:caret-left w-4 h-4" />
-                    Previous
+                    Précédent
                   </Button>
                   <span className="text-sm text-bolt-elements-textSecondary px-3">
                     {currentPage} of {totalPages}
@@ -128,7 +128,7 @@ export function RepositoryList({ repositories, onClone, onRefresh, isRefreshing 
                     variant="outline"
                     size="sm"
                   >
-                    Next
+                    Suivant
                     <div className="i-ph:caret-right w-4 h-4" />
                   </Button>
                 </div>

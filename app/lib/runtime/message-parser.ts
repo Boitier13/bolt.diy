@@ -137,7 +137,7 @@ export class StreamingMessageParser {
         const currentArtifact = state.currentArtifact;
 
         if (currentArtifact === undefined) {
-          unreachable('Artifact not initialized');
+          unreachable('Artefact non initialisé');
         }
 
         if (state.insideAction) {
@@ -278,11 +278,11 @@ export class StreamingMessageParser {
               const artifactId = `${messageId}-${state.artifactCounter++}`;
 
               if (!artifactTitle) {
-                logger.warn('Artifact title missing');
+                logger.warn('Titre d’artefact manquant');
               }
 
               if (!artifactId) {
-                logger.warn('Artifact id missing');
+                logger.warn('ID d’artefact manquant');
               }
 
               state.insideArtifact = true;

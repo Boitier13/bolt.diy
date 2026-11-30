@@ -73,7 +73,7 @@ describe('homepage starter project import', () => {
     await screen.findByRole('alert');
     expect(screen.getByRole('alert').textContent).toBe('Template fetch failed');
     expect(mocks.createChatFromMessages).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalled());
     expect(mocks.createChatFromMessages).toHaveBeenCalledTimes(1);
   });
@@ -97,8 +97,8 @@ describe('homepage starter project import', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000);
     });
-    expect(screen.getByRole('alert').textContent).toContain('timed out');
-    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+    expect(screen.getByRole('alert').textContent).toContain('expiré');
+    expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy();
     expect(mocks.createChatFromMessages).not.toHaveBeenCalled();
   });
 
@@ -122,7 +122,7 @@ describe('homepage starter project import', () => {
   it('rejects an unknown starter without fetching or creating a project', async () => {
     mocks.searchParams = new URLSearchParams('template=unknown');
     render(<StarterTemplateImport />);
-    expect((await screen.findByRole('alert')).textContent).toContain('Choose a starter template');
+    expect((await screen.findByRole('alert')).textContent).toContain('Choisissez un modèle de démarrage');
     expect(mocks.getTemplates).not.toHaveBeenCalled();
     expect(mocks.createChatFromMessages).not.toHaveBeenCalled();
   });

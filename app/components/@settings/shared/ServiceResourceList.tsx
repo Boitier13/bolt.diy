@@ -85,7 +85,7 @@ export function ServiceResourceList<T extends ResourceItem = ResourceItem>({
       await action.action(resource);
     } catch (error) {
       toast.error(
-        `Failed to ${action.name.toLowerCase()}: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        `Failed to ${action.name.toLowerCase()}: ${error instanceof Error ? error.message : 'Erreur inconnue'}`,
       );
     } finally {
       setLoadingActions((prev) => {

@@ -385,8 +385,8 @@ export const ChatImpl = memo(
           })();
         }
 
-        console.log('Chat response completed');
-        logStore.logProvider('Chat response completed', {
+        console.log('Réponse terminée');
+        logStore.logProvider('Réponse terminée', {
           component: 'Chat',
           action: 'response',
           model,
@@ -501,7 +501,7 @@ export const ChatImpl = memo(
               addToolOutput({
                 tool,
                 toolCallId,
-                output: { isError: true, error: 'This plugin tool is no longer installed, enabled, or permitted.' },
+                output: { isError: true, error: 'Cet outil du plugin n’est plus installé, activé ou autorisé.' },
               });
             })
             .catch((error) => {
@@ -530,7 +530,7 @@ export const ChatImpl = memo(
           addToolOutput(
             PROJECT_TOOL_NAMES.includes(tool as (typeof PROJECT_TOOL_NAMES)[number]) &&
               output === TOOL_EXECUTION_APPROVAL.REJECT
-              ? { ...options, output: { isError: true, denied: true, error: 'Tool execution was rejected.' } }
+              ? { ...options, output: { isError: true, denied: true, error: 'L’exécution de l’outil a été rejetée.' } }
               : options,
           );
           return;
@@ -556,7 +556,7 @@ export const ChatImpl = memo(
           addToolOutput({
             tool,
             toolCallId,
-            output: { isError: true, error: 'Approved tool input was not available.' },
+            output: { isError: true, error: 'L’entrée de l’outil approuvé n’était pas disponible.' },
           });
           return;
         }
@@ -573,7 +573,7 @@ export const ChatImpl = memo(
           addToolOutput({
             tool,
             toolCallId,
-            output: { isError: true, error: 'The active project changed before this approval.' },
+            output: { isError: true, error: 'Le projet actif a changé avant cette approbation.' },
           });
           return;
         }
@@ -741,7 +741,7 @@ export const ChatImpl = memo(
           .catch((error) => {
             if (workbenchStore.projectGeneration.get() === generation && chatId.get() === activeChatId) {
               logStore.logError('Failed to start the restored project', error);
-              toast.error('Could not start the restored project. See Bolt Terminal for details.');
+              toast.error('Impossible de démarrer le projet restauré. Consultez le terminal pour plus de détails.');
             }
           });
       }
@@ -827,7 +827,7 @@ export const ChatImpl = memo(
       chatStore.setKey('aborted', true);
       workbenchStore.abortAllActions();
 
-      logStore.logProvider('Chat response aborted', {
+      logStore.logProvider('Réponse interrompue', {
         component: 'Chat',
         action: 'abort',
         model,
@@ -843,7 +843,7 @@ export const ChatImpl = memo(
         setFakeLoading(false);
 
         let errorInfo = {
-          message: 'An unexpected error occurred',
+          message: 'Une erreur inattendue est survenue',
           isRetryable: true,
           statusCode: 500,
           provider: provider.name,
@@ -870,7 +870,7 @@ export const ChatImpl = memo(
 
         if (errorInfo.statusCode === 401 || errorInfo.message.toLowerCase().includes('api key')) {
           errorType = 'authentication';
-          title = 'Authentication Error';
+          title = 'Erreur d’authentification';
         } else if (errorInfo.statusCode === 429 || errorInfo.message.toLowerCase().includes('rate limit')) {
           errorType = 'rate_limit';
           title = 'Rate Limit Exceeded';

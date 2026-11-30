@@ -60,7 +60,7 @@ function transformText(text: string, operation: string): string {
     case 'unique-lines':
       return [...new Set(text.split(/\r\n|\r|\n/u))].join('\n');
     default:
-      throw new Error('Unsupported text operation.');
+      throw new Error('Opération de texte non prise en charge.');
   }
 }
 
@@ -99,7 +99,7 @@ export function getPluginTools(plugins: EnabledPluginAdapter[], disabledTools: s
         });
       } else if (toolId === 'transform') {
         tools[name] = tool({
-          description: 'Transform text provided by the user using a selected deterministic text operation.',
+          description: 'Transformer le texte fourni par l’utilisateur avec une opération de texte déterministe.',
           inputSchema: jsonSchema(schemas.transform),
         });
       }
@@ -130,7 +130,7 @@ export function getPluginToolDescriptions(plugins: EnabledPluginAdapter[]) {
           description:
             toolId === 'count'
               ? 'Count characters, words, and lines in supplied text.'
-              : 'Apply a deterministic transformation to supplied text.',
+              : 'Appliquer une transformation déterministe au texte fourni.',
         },
       ]),
     ),

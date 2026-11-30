@@ -185,7 +185,7 @@ export async function fetchSupabaseStats(token: string) {
     });
 
     if (!response.ok) {
-      throw new Error('Failed to fetch projects');
+      throw new Error('Impossible de récupérer les projets');
     }
 
     const data = (await response.json()) as any;

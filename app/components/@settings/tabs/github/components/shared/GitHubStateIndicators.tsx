@@ -135,10 +135,10 @@ export function GitHubConnectionRequired({ onConnect, className = '' }: GitHubCo
   return (
     <div className={classNames('flex flex-col items-center justify-center py-12 text-center', className)}>
       <GitBranch className="w-12 h-12 text-bolt-elements-textTertiary mb-4" />
-      <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">GitHub Connection Required</h3>
+      <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">Connexion GitHub requise</h3>
       <p className="text-sm text-bolt-elements-textSecondary mb-6 max-w-md">
-        Please connect your GitHub account to access this feature. You'll be able to browse repositories, push code, and
-        manage your GitHub integration.
+        Connectez votre compte GitHub pour accéder à cette fonctionnalité. Vous pourrez parcourir les dépôts, pousser du
+        code et manage your GitHub integration.
       </p>
       {onConnect && (
         <button
@@ -146,7 +146,7 @@ export function GitHubConnectionRequired({ onConnect, className = '' }: GitHubCo
           className="px-6 py-3 bg-bolt-elements-item-contentAccent text-white rounded-lg hover:bg-bolt-elements-item-contentAccent/90 transition-colors flex items-center gap-2"
         >
           <GitBranch className="w-4 h-4" />
-          Connect GitHub
+          Connecter GitHub
         </button>
       )}
     </div>

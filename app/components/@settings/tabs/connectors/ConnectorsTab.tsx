@@ -118,7 +118,7 @@ const CONNECTORS: Connector[] = [
   {
     id: 'browser-use-cloud',
     name: 'Browser Use Cloud',
-    description: 'Run hosted browser tasks and inspect websites from your chat',
+    description: 'Exécuter des tâches de navigateur hébergées et inspecter des sites depuis votre conversation',
     icon: <div className="i-ph:globe-hemisphere-west w-5 h-5" />,
     category: 'browser-automation',
   },
@@ -196,7 +196,9 @@ export default function ConnectorsTab() {
       setApiKey('');
     } catch (error) {
       setCredentialError(
-        error instanceof Error ? error.message : 'That API key could not be validated. The connector remains off.',
+        error instanceof Error
+          ? error.message
+          : 'Cette clé d’API n’a pas pu être validée. Le connecteur reste désactivé.',
       );
     } finally {
       setIsActivating(false);
@@ -260,7 +262,7 @@ export default function ConnectorsTab() {
           className="flex appearance-none items-center gap-2 border-0 bg-transparent text-sm text-bolt-elements-textSecondary transition-colors hover:text-bolt-elements-textPrimary"
         >
           <div className="i-ph:arrow-left w-4 h-4" />
-          Back to Connectors
+          Retour aux connecteurs
         </button>
         {renderConnectorContent()}
       </div>
@@ -273,10 +275,10 @@ export default function ConnectorsTab() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
         <div className="flex items-center gap-3 mb-2">
           <div className="i-ph:plug w-6 h-6 text-bolt-elements-item-contentAccent" />
-          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Connectors</h2>
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Connecteurs</h2>
         </div>
         <p className="text-sm text-bolt-elements-textSecondary">
-          Connect and manage your development tools and services in one place
+          Connectez et gérez vos outils et services de développement au même endroit
         </p>
       </motion.div>
 
@@ -291,7 +293,7 @@ export default function ConnectorsTab() {
               : 'border-bolt-elements-borderColor bg-transparent text-bolt-elements-textSecondary hover:border-bolt-elements-borderColorActive hover:text-bolt-elements-textPrimary',
           )}
         >
-          All
+          Tous
         </button>
         {Object.keys(connectorsByCategory).map((category) => (
           <button
@@ -376,10 +378,10 @@ export default function ConnectorsTab() {
       <DialogRoot open={!!credentialConnector} onOpenChange={(open) => !open && closeCredentialDialog()}>
         {credentialConnector && (
           <Dialog className="max-w-[min(520px,calc(100vw-2rem))] p-6" showCloseButton onClose={closeCredentialDialog}>
-            <DialogTitle>Enable {credentialConnector.name}</DialogTitle>
+            <DialogTitle>Activer {credentialConnector.name}</DialogTitle>
             <DialogDescription>
-              Enter a valid API key to turn this connector on. If validation fails, it stays off. After it is enabled,
-              use the Configure page for its remaining settings.
+              Saisissez une clé d’API valide pour activer ce connecteur. Si la validation échoue, il reste désactivé.
+              Une fois activé, utilisez la page Configure pour ses autres paramètres.
             </DialogDescription>
             <label className="mt-5 block text-sm font-medium" htmlFor="connector-api-key">
               {credentialConnector.name} API key
@@ -390,7 +392,7 @@ export default function ConnectorsTab() {
               autoComplete="new-password"
               value={apiKey}
               onChange={(event) => setApiKey(event.target.value)}
-              placeholder="Paste your API key"
+              placeholder="Collez votre clé d’API"
               className="mt-2 w-full rounded-md border border-bolt-elements-borderColor bg-bolt-elements-background-depth-1 px-3 py-2 text-sm text-bolt-elements-textPrimary placeholder:text-bolt-elements-textSecondary focus:outline-none focus:ring-2 focus:ring-bolt-elements-borderColorActive"
             />
             {credentialError && (
@@ -400,7 +402,7 @@ export default function ConnectorsTab() {
             )}
             <div className="mt-5 flex justify-end gap-2">
               <DialogButton type="secondary" onClick={closeCredentialDialog} disabled={isActivating}>
-                Cancel
+                Annuler
               </DialogButton>
               <DialogButton type="primary" onClick={() => void handleCredentialSubmit()} disabled={isActivating}>
                 {isActivating ? 'Checking…' : 'Validate and turn on'}

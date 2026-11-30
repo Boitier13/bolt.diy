@@ -77,13 +77,13 @@ export const checkForUpdates = async (): Promise<UpdateCheckResult> => {
     return {
       available: hasUpdate,
       version: latestVersion,
-      releaseNotes: hasUpdate ? 'Update available. Check GitHub for release notes.' : undefined,
+      releaseNotes: hasUpdate ? 'Mise à jour disponible. Consultez les notes de version sur GitHub.' : undefined,
     };
   } catch (error) {
     console.error('Error checking for updates:', error);
 
     // Determine error type
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+    const errorMessage = error instanceof Error ? error.message : 'Une erreur inconnue est survenue';
 
     const isNetworkError =
       errorMessage.toLowerCase().includes('network') || errorMessage.toLowerCase().includes('fetch');

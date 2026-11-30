@@ -77,7 +77,7 @@ export function GitUrlImport() {
             role: 'assistant',
             id: generateId(),
             text: `Cloning the repo ${repoUrl} into ${workdir}
-<boltArtifact id="imported-files" title="Git Cloned Files"  type="bundled">
+<boltArtifact id="imported-files" title="Fichiers clonés depuis Git"  type="bundled">
 ${fileContents
   .map(
     (file) =>
@@ -96,7 +96,7 @@ ${escapeBoltTags(file.content)}
               createMessage({
                 role: 'user',
                 id: generateId(),
-                text: 'Setup the codebase and Start the application',
+                text: 'Configurer le codebase et démarrer l’application',
               }) as UIMessage,
             );
             messages.push(commandsMessage);
@@ -106,7 +106,7 @@ ${escapeBoltTags(file.content)}
         }
       } catch (error) {
         console.error('Error during import:', error);
-        toast.error('Failed to import repository');
+        toast.error('Impossible d’importer le dépôt');
         setLoading(false);
         window.location.href = '/';
 
@@ -129,7 +129,7 @@ ${escapeBoltTags(file.content)}
 
     importRepo(url).catch((error) => {
       console.error('Error importing repo:', error);
-      toast.error('Failed to import repository');
+      toast.error('Impossible d’importer le dépôt');
       setLoading(false);
       window.location.href = '/';
     });

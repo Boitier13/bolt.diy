@@ -116,7 +116,7 @@ const FileModifiedDropdown = memo(
         <Popover.Root>
           <Popover.Trigger asChild>
             <button className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg bg-bolt-elements-background-depth-2 hover:bg-bolt-elements-background-depth-3 transition-colors text-bolt-elements-item-contentDefault">
-              <span>File Changes</span>
+              <span>Modifications de fichiers</span>
               {hasChanges && (
                 <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-500 text-xs flex items-center justify-center border border-accent-500/30">
                   {modifiedFiles.length}
@@ -134,7 +134,7 @@ const FileModifiedDropdown = memo(
                 <div className="relative mx-2 mb-2">
                   <input
                     type="text"
-                    placeholder="Search files..."
+                    placeholder="Rechercher des fichiers…"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-8 pr-3 py-1.5 text-sm rounded-lg bg-bolt-elements-background-depth-1 border border-bolt-elements-borderColor focus:outline-none focus:ring-2 focus:ring-blue-500/50"
@@ -279,7 +279,7 @@ const FileModifiedDropdown = memo(
                     }}
                     className="w-full flex items-center justify-center gap-2 px-3 py-1.5 text-sm rounded-lg bg-bolt-elements-background-depth-1 hover:bg-bolt-elements-background-depth-3 transition-colors text-bolt-elements-textTertiary hover:text-bolt-elements-textPrimary"
                   >
-                    Copy File List
+                    Copier la liste des fichiers
                   </button>
                 </div>
               )}

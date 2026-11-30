@@ -443,8 +443,8 @@ export class ActionRunner {
     // Trigger build started alert
     this.onDeployAlert?.({
       type: 'info',
-      title: 'Building Application',
-      description: 'Building your application...',
+      title: 'Construction de l’application',
+      description: 'Construction de votre application…',
       stage: 'building',
       buildStatus: 'running',
       deployStatus: 'pending',
@@ -485,8 +485,8 @@ export class ActionRunner {
       // Trigger build failed alert
       this.onDeployAlert?.({
         type: 'error',
-        title: 'Build Failed',
-        description: 'Your application build failed',
+        title: 'Échec du build',
+        description: 'Le build de votre application a échoué',
         content: output || 'No build output available',
         stage: 'building',
         buildStatus: 'failed',
@@ -494,14 +494,14 @@ export class ActionRunner {
         source: 'netlify',
       });
 
-      throw new ActionCommandError('Build Failed', output || 'No Output Available');
+      throw new ActionCommandError('Échec du build', output || 'No Output Available');
     }
 
     // Trigger build success alert
     this.onDeployAlert?.({
       type: 'success',
-      title: 'Build Completed',
-      description: 'Your application was built successfully',
+      title: 'Build terminé',
+      description: 'Votre application a été construite avec succès',
       stage: 'deploying',
       buildStatus: 'complete',
       deployStatus: 'running',
@@ -605,7 +605,7 @@ export class ActionRunner {
 
     const title =
       stage === 'building'
-        ? 'Building Application'
+        ? 'Construction de l’application'
         : stage === 'deploying'
           ? 'Deploying Application'
           : 'Deployment Complete';
@@ -777,13 +777,13 @@ export class ActionRunner {
       },
       {
         pattern: /command not found/,
-        title: 'Command Not Found',
+        title: 'Commande introuvable',
         getMessage: () =>
           `The command '${firstWord}' is not available in WebContainer.\n\nSuggestion: Check available commands or use a package manager to install it.`,
       },
       {
         pattern: /Is a directory/,
-        title: 'Target is a Directory',
+        title: 'La cible est un dossier',
         getMessage: () =>
           `Cannot perform this operation - target is a directory.\n\nSuggestion: Use 'ls' to list directory contents or add appropriate flags.`,
       },

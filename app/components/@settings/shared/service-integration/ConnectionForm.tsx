@@ -61,7 +61,7 @@ export function ConnectionForm({
               <div className="text-xs text-bolt-elements-textSecondary bg-bolt-elements-background-depth-1 dark:bg-bolt-elements-background-depth-1 p-3 rounded-lg mb-4">
                 <p className="flex items-center gap-1 mb-1">
                   <span className="i-ph:lightbulb w-3.5 h-3.5 text-bolt-elements-icon-success dark:text-bolt-elements-icon-success" />
-                  <span className="font-medium">Tip:</span> You can also set the{' '}
+                  <span className="font-medium">Astuce :</span> You can also set the{' '}
                   <code className="px-1 py-0.5 bg-bolt-elements-background-depth-2 dark:bg-bolt-elements-background-depth-2 rounded">
                     {environmentVariable}
                   </code>{' '}
@@ -74,7 +74,7 @@ export function ConnectionForm({
               {tokenTypes && tokenTypes.length > 1 && onTokenTypeChange && (
                 <div>
                   <label className="block text-sm text-bolt-elements-textSecondary dark:text-bolt-elements-textSecondary mb-2">
-                    Token Type
+                    Type de jeton
                   </label>
                   <select
                     value={selectedTokenType}
@@ -127,7 +127,7 @@ export function ConnectionForm({
                     rel="noopener noreferrer"
                     className="text-bolt-elements-borderColorActive hover:underline inline-flex items-center gap-1"
                   >
-                    Get your token
+                    Obtenez votre jeton
                     <div className="i-ph:arrow-square-out w-4 h-4" />
                   </a>
                 </div>
@@ -155,12 +155,12 @@ export function ConnectionForm({
                 {isConnecting ? (
                   <>
                     <div className="i-ph:spinner-gap animate-spin" />
-                    Connecting...
+                    Connexion…
                   </>
                 ) : (
                   <>
                     <div className="i-ph:plug-charging w-4 h-4" />
-                    Connect
+                    Se connecter
                   </>
                 )}
               </button>
@@ -178,7 +178,7 @@ export function ConnectionForm({
                 )}
               >
                 <div className="i-ph:plug w-4 h-4" />
-                Disconnect
+                Se déconnecter
               </button>
               <span className="text-sm text-bolt-elements-textSecondary flex items-center gap-1">
                 <div className="i-ph:check-circle w-4 h-4 text-green-500" />

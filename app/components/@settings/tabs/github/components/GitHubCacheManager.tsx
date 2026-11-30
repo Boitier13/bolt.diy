@@ -232,7 +232,7 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Database className="w-4 h-4 text-bolt-elements-item-contentAccent" />
-          <h3 className="text-sm font-medium text-bolt-elements-textPrimary">GitHub Cache Management</h3>
+          <h3 className="text-sm font-medium text-bolt-elements-textPrimary">Gestion du cache GitHub</h3>
         </div>
 
         <div className="flex items-center gap-2">
@@ -247,7 +247,7 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
           <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg">
             <div className="flex items-center gap-2 mb-1">
               <HardDrive className="w-3 h-3 text-bolt-elements-textSecondary" />
-              <span className="text-xs font-medium text-bolt-elements-textSecondary">Total Size</span>
+              <span className="text-xs font-medium text-bolt-elements-textSecondary">Taille totale</span>
             </div>
             <p className="text-sm font-semibold text-bolt-elements-textPrimary">
               {CacheManagerService.formatSize(cacheStats.totalSize)}
@@ -257,7 +257,7 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
           <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg">
             <div className="flex items-center gap-2 mb-1">
               <Database className="w-3 h-3 text-bolt-elements-textSecondary" />
-              <span className="text-xs font-medium text-bolt-elements-textSecondary">Entries</span>
+              <span className="text-xs font-medium text-bolt-elements-textSecondary">Entrées</span>
             </div>
             <p className="text-sm font-semibold text-bolt-elements-textPrimary">{cacheStats.totalEntries}</p>
           </div>
@@ -265,7 +265,7 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
           <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg">
             <div className="flex items-center gap-2 mb-1">
               <Clock className="w-3 h-3 text-bolt-elements-textSecondary" />
-              <span className="text-xs font-medium text-bolt-elements-textSecondary">Oldest</span>
+              <span className="text-xs font-medium text-bolt-elements-textSecondary">Les plus anciens</span>
             </div>
             <p className="text-xs text-bolt-elements-textSecondary">
               {cacheStats.oldestEntry ? new Date(cacheStats.oldestEntry).toLocaleDateString() : 'N/A'}
@@ -275,7 +275,7 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
           <div className="bg-bolt-elements-background-depth-2 p-3 rounded-lg">
             <div className="flex items-center gap-2 mb-1">
               <CheckCircle className="w-3 h-3 text-bolt-elements-textSecondary" />
-              <span className="text-xs font-medium text-bolt-elements-textSecondary">Status</span>
+              <span className="text-xs font-medium text-bolt-elements-textSecondary">État</span>
             </div>
             <p className="text-xs text-green-600 dark:text-green-400">
               {cacheStats.totalEntries > 0 ? 'Active' : 'Empty'}
@@ -329,7 +329,7 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
           className="flex items-center gap-1"
         >
           <Clock className="w-3 h-3" />
-          <span className="text-xs">Clear Expired</span>
+          <span className="text-xs">Effacer les expirés</span>
         </Button>
 
         <Button
@@ -352,7 +352,7 @@ export function GitHubCacheManager({ className = '', showStats = true }: GitHubC
             className="flex items-center gap-1 text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
           >
             <Trash2 className="w-3 h-3" />
-            <span className="text-xs">Clear All</span>
+            <span className="text-xs">Tout effacer</span>
           </Button>
         )}
       </div>

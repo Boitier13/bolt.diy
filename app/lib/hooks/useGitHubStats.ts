@@ -151,7 +151,7 @@ export function useGitHubStats(
     if (!connection?.user) {
       setState((prev) => ({
         ...prev,
-        error: 'GitHub connection not available',
+        error: 'Connexion GitHub indisponible',
         isLoading: false,
         isRefreshing: false,
       }));
@@ -221,7 +221,7 @@ export function useGitHubStats(
     } catch (error) {
       console.error('Error fetching GitHub stats:', error);
 
-      const errorMessage = error instanceof Error ? error.message : 'Failed to fetch GitHub stats';
+      const errorMessage = error instanceof Error ? error.message : 'Impossible de récupérer les statistiques GitHub';
 
       setState((prev) => ({
         ...prev,
@@ -291,7 +291,7 @@ export function useGitHubRepositories(connection: GitHubConnection | null) {
 
   const fetchRepositories = useCallback(async () => {
     if (!apiService) {
-      setError('GitHub connection not available');
+      setError('Connexion GitHub indisponible');
       return;
     }
 
@@ -304,7 +304,7 @@ export function useGitHubRepositories(connection: GitHubConnection | null) {
     } catch (error) {
       console.error('Error fetching repositories:', error);
 
-      const errorMessage = error instanceof Error ? error.message : 'Failed to fetch repositories';
+      const errorMessage = error instanceof Error ? error.message : 'Impossible de récupérer les dépôts';
       setError(errorMessage);
       throw error;
     } finally {

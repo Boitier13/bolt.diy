@@ -51,9 +51,9 @@ export function withAgentToolCallRecovery(model: LanguageModel, onRetry: () => v
 
                 const retryGuidance = previousAttemptTruncated
                   ? 'Your previous response reached the output limit before completing a tool call. Make one call with concise arguments and omit any preamble. For a large edit, make the first small, valid change in this call and finish the rest in later calls. Aim for about 10 lines of code in this call.'
-                  : 'Your previous response did not call a required tool.';
+                  : 'Votre réponse précédente n’a pas appelé un outil requis.';
 
-                const correction = `${retryGuidance} ${requiredTool} Use the native tools interface and follow its input schema exactly. If native tool calling is unavailable, return only a complete JSON object of the form {"name":"<tool name>","parameters":{...}} with no surrounding explanation. Bolt can validate and recover that call.`;
+                const correction = `${retryGuidance} ${requiredTool} Use the native tools interface and follow its input schema exactly. If native tool calling is unavailable, return only a complete JSON object of the form {"name":"<tool name>","parameters":{...}} with no surrounding explanation. Boitier Code can validate and recover that call.`;
 
                 const retryPrompt =
                   params.prompt[0]?.role === 'system'
@@ -267,7 +267,7 @@ export function withAgentStreamDeadlines(model: LanguageModel, limits = DEFAULT_
     doStream: async (params: Parameters<typeof normalized.doStream>[0]) => {
       const attempt = new AbortController();
       const signal = params.abortSignal ? AbortSignal.any([params.abortSignal, attempt.signal]) : attempt.signal;
-      const timeout = () => attempt.abort(new DOMException('Agent model response timed out.', 'TimeoutError'));
+      const timeout = () => attempt.abort(new DOMException('La réponse du modèle Agent a expiré.', 'TimeoutError'));
 
       let idleTimer = setTimeout(timeout, limits.firstMs);
 

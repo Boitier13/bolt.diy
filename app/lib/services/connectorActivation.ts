@@ -109,7 +109,7 @@ export async function activateConnector(connector: ConnectorActivationId, entere
       }
 
       const response = await fetch('https://api.netlify.com/api/v1/user', {
-        headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'Bolt.diy' },
+        headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'BoitierCode' },
       });
 
       if (!response.ok) {
@@ -186,7 +186,7 @@ export async function activateConnector(connector: ConnectorActivationId, entere
 
       if (useMCPStore.getState().serverTools[BROWSER_USE_SERVER]?.status !== 'available') {
         await store.updateSettings(store.settings);
-        throw new Error('Browser Use could not validate this API key. The connector is still off.');
+        throw new Error('Browser Use n’a pas pu valider cette clé d’API. Le connecteur reste désactivé.');
       }
 
       return;

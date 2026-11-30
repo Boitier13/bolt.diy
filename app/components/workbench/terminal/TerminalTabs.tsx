@@ -136,7 +136,7 @@ export const TerminalTabs = memo(() => {
           <button
             type="button"
             className="flex items-center gap-2 px-3 py-1 rounded-md bg-transparent text-sm text-bolt-elements-textPrimary hover:bg-bolt-elements-terminals-buttonBackground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bolt-elements-focus"
-            title="Expand terminal"
+            title="Agrandir le terminal"
             onClick={() => {
               terminalPanelRef.current?.resize(`${DEFAULT_TERMINAL_SIZE}%`);
               workbenchStore.toggleTerminal(true);
@@ -153,7 +153,7 @@ export const TerminalTabs = memo(() => {
           <div className="flex items-center bg-bolt-elements-background-depth-2 border-y border-bolt-elements-borderColor gap-1.5 min-h-[34px] p-2">
             {Array.from({ length: terminalCount + 1 }, (_, index) => {
               const isActive = activeTerminal === index;
-              const terminalName = index === 0 ? 'Bolt Terminal' : `Terminal ${index}`;
+              const terminalName = index === 0 ? 'Terminal Boitier Code' : `Terminal ${index}`;
 
               return (
                 <React.Fragment key={index}>
@@ -173,7 +173,7 @@ export const TerminalTabs = memo(() => {
                         onClick={() => setActiveTerminal(index)}
                       >
                         <div className="i-ph:terminal-window-duotone text-lg" />
-                        Bolt Terminal
+                        Terminal Boitier Code
                       </button>
                       <TerminalContextMenu
                         terminalName={terminalName}
@@ -206,7 +206,7 @@ export const TerminalTabs = memo(() => {
                         />
                         <button
                           type="button"
-                          title="Close terminal"
+                          title="Fermer le terminal"
                           className="rounded p-1 text-bolt-elements-textTertiary hover:text-bolt-elements-textPrimary"
                           onClick={() => closeTerminal(index)}
                         >
@@ -221,7 +221,7 @@ export const TerminalTabs = memo(() => {
             {terminalCount < MAX_TERMINALS && <IconButton icon="i-ph:plus" size="md" onClick={addTerminal} />}
             <IconButton
               icon="i-ph:arrow-clockwise"
-              title="Reset Terminal"
+              title="Réinitialiser le terminal"
               size="md"
               onClick={() => {
                 const ref = terminalRefs.current.get(activeTerminal);
@@ -242,7 +242,7 @@ export const TerminalTabs = memo(() => {
             <IconButton
               className="ml-auto"
               icon="i-ph:minus"
-              title="Minimize terminal"
+              title="Réduire le terminal"
               size="md"
               onClick={() => {
                 terminalPanelRef.current?.resize(MINIMIZED_TERMINAL_SIZE);
@@ -361,7 +361,7 @@ function TerminalContextMenu({
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          title="Add terminal output to chat"
+          title="Ajouter la sortie du terminal à la conversation"
           aria-label={`Add ${terminalName} output to chat`}
           className="rounded-md p-1.5 text-bolt-elements-textTertiary hover:bg-bolt-elements-item-backgroundActive hover:text-bolt-elements-textPrimary"
         >
@@ -380,21 +380,23 @@ function TerminalContextMenu({
               onSelect={() => attachCommand(failedCommand, true)}
             >
               <span className="i-ph:warning-circle mr-2 inline-block" />
-              Send error to chat
+              Envoyer l’erreur au chat
             </DropdownMenu.Item>
           )}
-          <ContextMenuItem onSelect={() => attachBuffer('last-lines')}>Attach last 100 lines</ContextMenuItem>
-          <ContextMenuItem onSelect={() => attachBuffer('session')}>Attach whole session</ContextMenuItem>
+          <ContextMenuItem onSelect={() => attachBuffer('last-lines')}>
+            Joindre les 100 dernières lignes
+          </ContextMenuItem>
+          <ContextMenuItem onSelect={() => attachBuffer('session')}>Joindre toute la session</ContextMenuItem>
           <DropdownMenu.Item
             className="cursor-pointer rounded-md px-3 py-2 text-sm text-bolt-elements-textPrimary outline-none hover:bg-bolt-elements-item-backgroundActive focus:bg-bolt-elements-item-backgroundActive"
             onSelect={() => attachBuffer('selection')}
           >
-            Attach selected output
+            Joindre la sortie sélectionnée
           </DropdownMenu.Item>
           {commands.length > 0 && (
             <>
               <DropdownMenu.Separator className="my-1 h-px bg-bolt-elements-borderColor" />
-              <div className="px-3 py-1 text-xs text-bolt-elements-textTertiary">Recent Bolt commands</div>
+              <div className="px-3 py-1 text-xs text-bolt-elements-textTertiary">Commandes récentes</div>
               {commands.slice(0, 10).map((command) => (
                 <DropdownMenu.Item
                   key={command.id}

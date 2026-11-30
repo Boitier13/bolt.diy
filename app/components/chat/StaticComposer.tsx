@@ -22,7 +22,7 @@ interface StaticComposerProps {
  * Generate static HTML for the composer
  * This is used for SSR/initial HTML
  */
-export function generateStaticComposerHTML(placeholder: string = 'How can I help you?'): string {
+export function generateStaticComposerHTML(placeholder: string = 'Comment puis-je vous aider ?'): string {
   return `
     <div class="static-composer" data-static-composer="true" style="
       position: fixed;
@@ -61,7 +61,7 @@ export function generateStaticComposerHTML(placeholder: string = 'How can I help
  * This replaces the static HTML once React is ready
  */
 export function StaticComposer({
-  placeholder = 'How can I help you?',
+  placeholder = 'Comment puis-je vous aider ?',
   onReady,
   className,
   style,

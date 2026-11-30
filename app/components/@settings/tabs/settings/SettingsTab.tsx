@@ -121,7 +121,7 @@ export default function SettingsTab() {
       };
 
       localStorage.setItem('bolt_user_profile', JSON.stringify(updatedProfile));
-      toast.success('Settings updated');
+      toast.success('Paramètres mis à jour');
     } catch (error) {
       console.error('Error saving settings:', error);
       toast.error('Failed to update settings');
@@ -133,14 +133,14 @@ export default function SettingsTab() {
       {/* Chat usage summary */}
       <section aria-labelledby="chat-usage-heading">
         <h2 id="chat-usage-heading" className="mb-3 text-sm font-medium text-bolt-elements-textPrimary">
-          Chat Usage
+          Utilisation des conversations
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Card className="bg-bolt-elements-background-depth-2">
             <CardContent className="flex items-center gap-3 !p-4">
               <div className="i-ph-chats-duotone h-6 w-6 shrink-0 text-indigo-500 dark:text-indigo-400" />
               <div>
-                <p className="text-sm text-bolt-elements-textSecondary">Total Chats</p>
+                <p className="text-sm text-bolt-elements-textSecondary">Total des conversations</p>
                 <p className="text-2xl font-semibold text-bolt-elements-textPrimary">{chatStats.totalChats}</p>
               </div>
             </CardContent>
@@ -149,7 +149,7 @@ export default function SettingsTab() {
             <CardContent className="flex items-center gap-3 !p-4">
               <div className="i-ph-chat-text-duotone h-6 w-6 shrink-0 text-pink-500 dark:text-pink-400" />
               <div>
-                <p className="text-sm text-bolt-elements-textSecondary">Total Messages</p>
+                <p className="text-sm text-bolt-elements-textSecondary">Total des messages</p>
                 <p className="text-2xl font-semibold text-bolt-elements-textPrimary">{chatStats.totalMessages}</p>
               </div>
             </CardContent>
@@ -158,7 +158,7 @@ export default function SettingsTab() {
             <CardContent className="flex items-center gap-3 !p-4">
               <div className="i-ph-chart-bar-duotone h-6 w-6 shrink-0 text-green-500 dark:text-green-400" />
               <div>
-                <p className="text-sm text-bolt-elements-textSecondary">Avg. Messages / Chat</p>
+                <p className="text-sm text-bolt-elements-textSecondary">Messages moy. / conversation</p>
                 <p className="text-2xl font-semibold text-bolt-elements-textPrimary">
                   {chatStats.averageMessagesPerChat.toFixed(1)}
                 </p>
@@ -177,13 +177,13 @@ export default function SettingsTab() {
       >
         <div className="flex items-center gap-2 mb-4">
           <div className="i-ph:palette-fill w-4 h-4 text-purple-500" />
-          <span className="text-sm font-medium text-bolt-elements-textPrimary">Preferences</span>
+          <span className="text-sm font-medium text-bolt-elements-textPrimary">Préférences</span>
         </div>
 
         <div>
           <div className="flex items-center gap-2 mb-2">
             <div className="i-ph:translate-fill w-4 h-4 text-bolt-elements-textSecondary" />
-            <label className="block text-sm text-bolt-elements-textSecondary">Language</label>
+            <label className="block text-sm text-bolt-elements-textSecondary">Langue</label>
           </div>
           <select
             value={settings.language}
@@ -258,13 +258,13 @@ export default function SettingsTab() {
       >
         <div className="flex items-center gap-2 mb-4">
           <div className="i-ph:clock-fill w-4 h-4 text-purple-500" />
-          <span className="text-sm font-medium text-bolt-elements-textPrimary">Time Settings</span>
+          <span className="text-sm font-medium text-bolt-elements-textPrimary">Paramètres d’heure</span>
         </div>
 
         <div>
           <div className="flex items-center gap-2 mb-2">
             <div className="i-ph:globe-fill w-4 h-4 text-bolt-elements-textSecondary" />
-            <label className="block text-sm text-bolt-elements-textSecondary">Timezone</label>
+            <label className="block text-sm text-bolt-elements-textSecondary">Fuseau horaire</label>
           </div>
           <select
             value={settings.timezone}
@@ -292,14 +292,14 @@ export default function SettingsTab() {
       >
         <div className="flex items-center gap-2 mb-4">
           <div className="i-ph:keyboard-fill w-4 h-4 text-purple-500" />
-          <span className="text-sm font-medium text-bolt-elements-textPrimary">Keyboard Shortcuts</span>
+          <span className="text-sm font-medium text-bolt-elements-textPrimary">Raccourcis clavier</span>
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between p-2 rounded-lg bg-bolt-elements-background-depth-2">
             <div className="flex flex-col">
-              <span className="text-sm text-bolt-elements-textPrimary">Toggle Theme</span>
-              <span className="text-xs text-bolt-elements-textSecondary">Switch between light and dark mode</span>
+              <span className="text-sm text-bolt-elements-textPrimary">Changer de thème</span>
+              <span className="text-xs text-bolt-elements-textSecondary">Basculer entre les modes clair et sombre</span>
             </div>
             <div className="flex items-center gap-1">
               <kbd className="px-2 py-1 text-xs font-semibold text-bolt-elements-textSecondary bg-bolt-elements-background-depth-1 border border-bolt-elements-borderColor rounded shadow-sm">
@@ -325,10 +325,10 @@ export default function SettingsTab() {
       >
         <div className="mb-4">
           <h2 id="appearance-heading" className="text-sm font-medium text-bolt-elements-textPrimary">
-            Appearance
+            Apparence
           </h2>
           <p className="mt-1 text-xs text-bolt-elements-textSecondary">
-            Choose a light or dark color palette. Your choice is saved on this device.
+            Choisissez une palette claire ou sombre. Votre choix est enregistré sur cet appareil.
           </p>
         </div>
         {(['light', 'dark'] as const).map((mode) => (
@@ -390,13 +390,13 @@ export default function SettingsTab() {
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <label className="rounded-lg bg-bolt-elements-background-depth-2 p-3">
             <span className="flex justify-between text-xs font-medium text-bolt-elements-textPrimary">
-              <span>Accent intensity</span>
+              <span>Intensité de l’accent</span>
               <span>{interfaceOptions.accentIntensity}%</span>
             </span>
             <span className="mt-1 flex items-center gap-3">
-              <span className="text-[11px] text-bolt-elements-textSecondary">Low</span>
+              <span className="text-[11px] text-bolt-elements-textSecondary">Faible</span>
               <input
-                aria-label="Accent intensity"
+                aria-label="Intensité de l’accent"
                 type="range"
                 min="0"
                 max="100"
@@ -406,18 +406,18 @@ export default function SettingsTab() {
                 }
                 className="w-full accent-bolt-elements-borderColorActive"
               />
-              <span className="text-[11px] text-bolt-elements-textSecondary">High</span>
+              <span className="text-[11px] text-bolt-elements-textSecondary">Élevée</span>
             </span>
           </label>
           <div className="flex items-center justify-between rounded-lg bg-bolt-elements-background-depth-2 p-3">
             <div>
-              <div className="text-xs font-medium text-bolt-elements-textPrimary">Corner radius</div>
-              <div className="text-[11px] text-bolt-elements-textSecondary">Sharp, soft or round</div>
+              <div className="text-xs font-medium text-bolt-elements-textPrimary">Rayon des coins</div>
+              <div className="text-[11px] text-bolt-elements-textSecondary">Net, doux ou arrondi</div>
             </div>
             <div
               className="flex rounded-md bg-bolt-elements-background-depth-1 p-0.5"
               role="group"
-              aria-label="Corner radius"
+              aria-label="Rayon des coins"
             >
               {(['sharp', 'soft', 'round'] as const).map((radius) => (
                 <button
@@ -434,8 +434,8 @@ export default function SettingsTab() {
           </div>
           {(
             [
-              ['compactMode', 'Compact mode', 'Tighter spacing in lists'],
-              ['animatedTransitions', 'Animated transitions', 'Smooth theme switching'],
+              ['compactMode', 'Mode compact', 'Espacement réduit dans les listes'],
+              ['animatedTransitions', 'Transitions animées', 'Bascule de thème fluide'],
             ] as const
           ).map(([key, title, description]) => (
             <div

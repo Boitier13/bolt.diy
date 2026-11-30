@@ -153,7 +153,7 @@ self.addEventListener('message', async (event: MessageEvent<HighlightRequest>) =
     const response: HighlightResponse = {
       id,
       html: `<pre><code>${escapeHtml(code)}</code></pre>`,
-      error: error instanceof Error ? error.message : 'Unknown error',
+      error: error instanceof Error ? error.message : 'Erreur inconnue',
     };
 
     self.postMessage(response);

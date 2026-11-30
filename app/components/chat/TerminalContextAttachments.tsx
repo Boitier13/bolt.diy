@@ -32,7 +32,7 @@ export function TerminalContextAttachments() {
             <span className="i-ph:caret-down text-xs group-open:rotate-180" />
             <button
               type="button"
-              title="Remove terminal context"
+              title="Retirer le contexte du terminal"
               aria-label={`Remove ${attachment.terminalName} terminal context`}
               className="rounded p-1 text-bolt-elements-textTertiary hover:bg-bolt-elements-item-backgroundActive hover:text-bolt-elements-textPrimary"
               onClick={(event) => {

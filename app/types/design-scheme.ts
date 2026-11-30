@@ -31,7 +31,8 @@ export const paletteRoles = [
   {
     key: 'secondary',
     label: 'Secondary',
-    description: 'Supporting brand color - use for secondary buttons, inactive states, and complementary elements',
+    description:
+      'Couleur de marque secondaire — pour les boutons secondaires, les états inactifs et les éléments complémentaires',
   },
   {
     key: 'accent',
@@ -57,7 +58,8 @@ export const paletteRoles = [
   {
     key: 'border',
     label: 'Border',
-    description: 'Separators - use for input borders, dividers, table lines, and element outlines',
+    description:
+      'Séparateurs — pour les bordures de champs, les diviseurs, les lignes de tableau et les contours d’éléments',
   },
   {
     key: 'success',
@@ -67,7 +69,8 @@ export const paletteRoles = [
   {
     key: 'warning',
     label: 'Warning',
-    description: 'Caution alerts - use for warning messages, pending states, and attention-needed indicators',
+    description:
+      'Alertes d’attention — pour les messages d’avertissement, les états en attente et les indicateurs nécessitant de l’attention',
   },
   {
     key: 'error',

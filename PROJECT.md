@@ -1,6 +1,6 @@
-# bolt.diy architecture
+# Boitier Code architecture
 
-bolt.diy is a browser-based AI development workspace. The web application coordinates chat, model requests, project files, and integrations; generated application code runs in a WebContainer in the user's browser.
+Boitier Code is a browser-based AI development workspace. The web application coordinates chat, model requests, project files, and integrations; generated application code runs in a WebContainer in the user's browser.
 
 ## System overview
 
@@ -31,7 +31,7 @@ The server entry point is `workers/app.ts`. It passes incoming requests and the 
 
 ## Project runtime and persistence
 
-The WebContainer is initialized on the client in `app/lib/webcontainer/`. It provides the project filesystem, terminal processes, development server, and preview for the generated application inside the browser. It is separate from the Worker that serves bolt.diy itself.
+The WebContainer is initialized on the client in `app/lib/webcontainer/`. It provides the project filesystem, terminal processes, development server, and preview for the generated application inside the browser. It is separate from the Worker that serves Boitier Code itself.
 
 Chat history and snapshots use browser IndexedDB through `app/lib/persistence/`. Other preferences and integration settings use browser storage such as `localStorage` and cookies. This is local to the browser profile; the application does not provide account-based project synchronization or a shared project database.
 

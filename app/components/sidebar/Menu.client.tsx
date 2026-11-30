@@ -100,7 +100,7 @@ export const Menu = () => {
   const deleteChat = useCallback(
     async (id: string): Promise<void> => {
       if (!db) {
-        throw new Error('Database not available');
+        throw new Error('Base de données indisponible');
       }
 
       // Delete chat snapshot from localStorage
@@ -129,7 +129,7 @@ export const Menu = () => {
 
       deleteChat(item.id)
         .then(() => {
-          toast.success('Chat deleted successfully', {
+          toast.success('Conversation supprimée avec succès', {
             position: 'bottom-right',
             autoClose: 3000,
           });
@@ -139,7 +139,7 @@ export const Menu = () => {
 
           if (chatId.get() === item.id) {
             // hard page navigation to clear the stores
-            console.log('Navigating away from deleted chat');
+            console.log('Redirection après suppression de la conversation');
             window.location.pathname = '/';
           }
         })
@@ -206,7 +206,7 @@ export const Menu = () => {
 
       // Navigate if needed
       if (shouldNavigate) {
-        console.log('Navigating away from deleted chat');
+        console.log('Redirection après suppression de la conversation');
         window.location.pathname = '/';
       }
     },
@@ -237,7 +237,7 @@ export const Menu = () => {
 
   const handleBulkDeleteClick = useCallback(() => {
     if (selectedItems.length === 0) {
-      toast.info('Select at least one chat to delete');
+      toast.info('Sélectionnez au moins une conversation à supprimer');
       return;
     }
 
@@ -368,7 +368,7 @@ export const Menu = () => {
           <div className="flex items-center gap-3">
             <HelpButton onClick={() => setIsDocumentationOpen(true)} />
             <span className="font-medium text-sm text-bolt-elements-textPrimary truncate">
-              {profile?.username || 'Guest User'}
+              {profile?.username || 'Utilisateur invité'}
             </span>
             <div className="flex items-center justify-center w-[32px] h-[32px] overflow-hidden bg-bolt-elements-background-depth-3 text-bolt-elements-textSecondary rounded-full shrink-0">
               <img
@@ -390,7 +390,7 @@ export const Menu = () => {
                 className="flex-1 flex gap-2 items-center bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-500/20 rounded-lg px-4 py-2 transition-colors"
               >
                 <span className="inline-block i-ph:plus-circle h-4 w-4" />
-                <span className="text-sm font-medium">Start new chat</span>
+                <span className="text-sm font-medium">Nouvelle conversation</span>
               </a>
               <button
                 onClick={toggleSelectionMode}
@@ -400,7 +400,7 @@ export const Menu = () => {
                     ? 'bg-purple-600 dark:bg-purple-500 text-white border border-purple-700 dark:border-purple-600'
                     : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700',
                 )}
-                aria-label={selectionMode ? 'Exit selection mode' : 'Enter selection mode'}
+                aria-label={selectionMode ? 'Quitter le mode sélection' : 'Activer le mode sélection'}
               >
                 <span className={selectionMode ? 'i-ph:x h-4 w-4' : 'i-ph:check-square h-4 w-4'} />
               </button>
@@ -412,18 +412,18 @@ export const Menu = () => {
               <input
                 className="w-full bg-bolt-elements-background-depth-2 relative pl-9 pr-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-bolt-elements-borderColorActive/50 text-sm text-bolt-elements-textPrimary placeholder-bolt-elements-textTertiary border border-bolt-elements-borderColor"
                 type="search"
-                placeholder="Search chats..."
+                placeholder="Rechercher des conversations…"
                 onChange={handleSearchChange}
-                aria-label="Search chats"
+                aria-label="Rechercher des conversations"
               />
             </div>
           </div>
           <div className="flex items-center justify-between text-sm px-4 py-2">
-            <div className="font-medium text-gray-600 dark:text-gray-400">Your Chats</div>
+            <div className="font-medium text-gray-600 dark:text-gray-400">Vos conversations</div>
             {selectionMode && (
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="sm" onClick={selectAll}>
-                  {selectedItems.length === filteredList.length ? 'Deselect all' : 'Select all'}
+                  {selectedItems.length === filteredList.length ? 'Tout désélectionner' : 'Tout sélectionner'}
                 </Button>
                 <Button
                   variant="destructive"
@@ -431,7 +431,7 @@ export const Menu = () => {
                   onClick={handleBulkDeleteClick}
                   disabled={selectedItems.length === 0}
                 >
-                  Delete selected
+                  Supprimer la sélection
                 </Button>
               </div>
             )}
@@ -439,7 +439,7 @@ export const Menu = () => {
           <div className="flex-1 overflow-auto modern-scrollbar px-3 pb-3">
             {filteredList.length === 0 && (
               <div className="px-4 text-gray-500 dark:text-gray-400 text-sm">
-                {list.length === 0 ? 'No previous conversations' : 'No matches found'}
+                {list.length === 0 ? 'Aucune conversation précédente' : 'Aucun résultat trouvé'}
               </div>
             )}
             <DialogRoot open={dialogContent !== null}>
@@ -473,7 +473,7 @@ export const Menu = () => {
                 {dialogContent?.type === 'delete' && (
                   <>
                     <div className="p-6 bg-bolt-elements-background-depth-1">
-                      <DialogTitle className="text-bolt-elements-textPrimary">Delete Chat?</DialogTitle>
+                      <DialogTitle className="text-bolt-elements-textPrimary">Supprimer la conversation ?</DialogTitle>
                       <DialogDescription asChild>
                         <div className="mt-2 text-sm text-bolt-elements-textSecondary">
                           <p>
@@ -482,13 +482,13 @@ export const Menu = () => {
                               {dialogContent.item.description}
                             </span>
                           </p>
-                          <p className="mt-2">Are you sure you want to delete this chat?</p>
+                          <p className="mt-2">Supprimer définitivement cette conversation ?</p>
                         </div>
                       </DialogDescription>
                     </div>
                     <div className="flex justify-end gap-3 px-6 py-4 bg-bolt-elements-background-depth-2 border-t border-bolt-elements-borderColor">
                       <DialogButton type="secondary" onClick={closeDialog}>
-                        Cancel
+                        Annuler
                       </DialogButton>
                       <DialogButton
                         type="danger"
@@ -498,7 +498,7 @@ export const Menu = () => {
                           closeDialog();
                         }}
                       >
-                        Delete
+                        Supprimer
                       </DialogButton>
                     </div>
                   </>
@@ -506,7 +506,9 @@ export const Menu = () => {
                 {dialogContent?.type === 'bulkDelete' && (
                   <>
                     <div className="p-6 bg-bolt-elements-background-depth-1">
-                      <DialogTitle className="text-bolt-elements-textPrimary">Delete Selected Chats?</DialogTitle>
+                      <DialogTitle className="text-bolt-elements-textPrimary">
+                        Supprimer les conversations sélectionnées ?
+                      </DialogTitle>
                       <DialogDescription asChild>
                         <div className="mt-2 text-sm text-bolt-elements-textSecondary">
                           <p>
@@ -522,13 +524,13 @@ export const Menu = () => {
                               ))}
                             </ul>
                           </div>
-                          <p className="mt-3">Are you sure you want to delete these chats?</p>
+                          <p className="mt-3">Supprimer définitivement ces conversations ?</p>
                         </div>
                       </DialogDescription>
                     </div>
                     <div className="flex justify-end gap-3 px-6 py-4 bg-bolt-elements-background-depth-2 border-t border-bolt-elements-borderColor">
                       <DialogButton type="secondary" onClick={closeDialog}>
-                        Cancel
+                        Annuler
                       </DialogButton>
                       <DialogButton
                         type="danger"
@@ -543,7 +545,7 @@ export const Menu = () => {
                           closeDialog();
                         }}
                       >
-                        Delete
+                        Supprimer
                       </DialogButton>
                     </div>
                   </>
@@ -572,7 +574,7 @@ export const Menu = () => {
             'hover:bg-bolt-elements-background-depth-2',
             'transition-colors',
           )}
-          aria-label="Open sidebar"
+          aria-label="Ouvrir le panneau latéral"
         >
           <div className="i-ph:caret-right text-gray-500 dark:text-gray-400" />
         </button>

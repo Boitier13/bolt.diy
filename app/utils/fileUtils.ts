@@ -106,7 +106,7 @@ export const detectProjectType = async (
 
 export const filesToArtifacts = (files: { [path: string]: { content: string } }, id: string): string => {
   return `
-<boltArtifact id="${id}" title="User Updated Files">
+<boltArtifact id="${id}" title="Fichiers modifiés par l’utilisateur">
 ${Object.keys(files)
   .map(
     (filePath) => `

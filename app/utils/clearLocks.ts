@@ -25,7 +25,7 @@ export function clearAllLocks(): void {
     }
 
     workbenchStore.clearAllLocks();
-    logger.info('Successfully cleared all file locks');
+    logger.info('Tous les verrous de fichiers ont été effacés');
     console.log('✅ All file locks have been cleared. You can now edit files.');
   } catch (error) {
     logger.error('Failed to clear locks', error);

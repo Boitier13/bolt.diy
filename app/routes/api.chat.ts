@@ -149,7 +149,7 @@ async function chatAction({ context, request }: ActionFunctionArgs) {
               label: 'summary',
               status: 'in-progress',
               order: progressCounter++,
-              message: 'Analysing Request',
+              message: 'Analyse de la demande',
             } satisfies ProgressAnnotation,
           });
 
@@ -179,7 +179,7 @@ async function chatAction({ context, request }: ActionFunctionArgs) {
               label: 'summary',
               status: 'complete',
               order: progressCounter++,
-              message: 'Analysis Complete',
+              message: 'Analyse terminée',
             } satisfies ProgressAnnotation,
           });
 
@@ -248,11 +248,11 @@ async function chatAction({ context, request }: ActionFunctionArgs) {
               label: 'context',
               status: 'complete',
               order: progressCounter++,
-              message: 'Code Files Selected',
+              message: 'Fichiers de code sélectionnés',
             } satisfies ProgressAnnotation,
           });
 
-          // logger.debug('Code Files Selected');
+          // logger.debug('Fichiers de code sélectionnés');
         }
 
         const mcpTools =
@@ -537,7 +537,7 @@ async function chatAction({ context, request }: ActionFunctionArgs) {
             /*
              * This is the hook that actually decides what the client sees. The
              * model's errors are turned into chunks by *this* `toUIMessageStream`,
-             * and its own default is `() => 'An error occurred.'`. Passing the
+             * and its own default is `() => 'Une erreur est survenue.'`. Passing the
              * mapper only to the outer `createUIMessageStream` (or to `streamText`)
              * left every failure showing the generic string.
              */
@@ -570,7 +570,7 @@ async function chatAction({ context, request }: ActionFunctionArgs) {
       keepAliveMs: 15_000,
     });
   } catch (error: unknown) {
-    logger.error('Chat route error');
+    logger.error('Erreur dans la route de conversation');
 
     /*
      * Same credential check as before, but as a typed error so the status,

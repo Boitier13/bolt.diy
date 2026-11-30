@@ -528,7 +528,7 @@ function getReadOnlyTooltip(state: EditorState) {
   // Get the current document from the module-level reference
   const currentDoc = currentDocRef;
 
-  let tooltipMessage = 'Cannot edit file while AI response is being generated';
+  let tooltipMessage = 'Impossible de modifier le fichier pendant la génération de la réponse de l’IA';
 
   // If we have a current document, check if it's locked
   if (currentDoc?.filePath) {
@@ -536,7 +536,7 @@ function getReadOnlyTooltip(state: EditorState) {
     const { locked } = isFileLocked(currentDoc.filePath, currentChatId);
 
     if (locked) {
-      tooltipMessage = 'This file is locked and cannot be edited';
+      tooltipMessage = 'Ce fichier est verrouillé et ne peut pas être modifié';
     }
   }
 

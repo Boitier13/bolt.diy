@@ -14,14 +14,14 @@ async function netlifyUserLoader({ request, context }: { request: Request; conte
       process.env.VITE_NETLIFY_ACCESS_TOKEN;
 
     if (!netlifyToken) {
-      return Response.json({ error: 'Netlify token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton Netlify introuvable' }, { status: 401 });
     }
 
     // Make server-side request to Netlify API
     const response = await fetch('https://api.netlify.com/api/v1/user', {
       headers: {
         Authorization: `Bearer ${netlifyToken}`,
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
@@ -81,7 +81,7 @@ async function netlifyUserAction({ request, context }: { request: Request; conte
       process.env.VITE_NETLIFY_ACCESS_TOKEN;
 
     if (!netlifyToken) {
-      return Response.json({ error: 'Netlify token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton Netlify introuvable' }, { status: 401 });
     }
 
     if (action === 'get_sites') {
@@ -90,7 +90,7 @@ async function netlifyUserAction({ request, context }: { request: Request; conte
         headers: {
           Authorization: `Bearer ${netlifyToken}`,
           'Content-Type': 'application/json',
-          'User-Agent': 'bolt.diy-app',
+          'User-Agent': 'boitier-code-app',
         },
       });
 
@@ -122,7 +122,7 @@ async function netlifyUserAction({ request, context }: { request: Request; conte
       });
     }
 
-    return Response.json({ error: 'Invalid action' }, { status: 400 });
+    return Response.json({ error: 'Action invalide' }, { status: 400 });
   } catch (error) {
     console.error('Error in Netlify user action:', error);
     return Response.json(

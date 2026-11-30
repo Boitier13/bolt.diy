@@ -247,7 +247,7 @@ export async function action({ request }: ActionFunctionArgs) {
     };
 
     if (!token) {
-      return Response.json({ error: 'Not connected to Vercel' }, { status: 401 });
+      return Response.json({ error: 'Non connecté à Vercel' }, { status: 401 });
     }
 
     let targetProjectId = projectId;
@@ -280,7 +280,7 @@ export async function action({ request }: ActionFunctionArgs) {
       if (!createProjectResponse.ok) {
         const errorData = (await createProjectResponse.json()) as any;
         return Response.json(
-          { error: `Failed to create project: ${errorData.error?.message || 'Unknown error'}` },
+          { error: `Failed to create project: ${errorData.error?.message || 'Erreur inconnue'}` },
           { status: 400 },
         );
       }
@@ -328,7 +328,7 @@ export async function action({ request }: ActionFunctionArgs) {
         if (!createProjectResponse.ok) {
           const errorData = (await createProjectResponse.json()) as any;
           return Response.json(
-            { error: `Failed to create project: ${errorData.error?.message || 'Unknown error'}` },
+            { error: `Failed to create project: ${errorData.error?.message || 'Erreur inconnue'}` },
             { status: 400 },
           );
         }
@@ -428,7 +428,7 @@ export async function action({ request }: ActionFunctionArgs) {
     if (!deployResponse.ok) {
       const errorData = (await deployResponse.json()) as any;
       return Response.json(
-        { error: `Failed to create deployment: ${errorData.error?.message || 'Unknown error'}` },
+        { error: `Failed to create deployment: ${errorData.error?.message || 'Erreur inconnue'}` },
         { status: 400 },
       );
     }
@@ -465,11 +465,11 @@ export async function action({ request }: ActionFunctionArgs) {
     }
 
     if (deploymentState === 'ERROR') {
-      return Response.json({ error: 'Deployment failed' }, { status: 500 });
+      return Response.json({ error: 'Échec du déploiement' }, { status: 500 });
     }
 
     if (retryCount >= maxRetries) {
-      return Response.json({ error: 'Deployment timed out' }, { status: 500 });
+      return Response.json({ error: 'Le déploiement a expiré' }, { status: 500 });
     }
 
     return Response.json({
@@ -485,6 +485,6 @@ export async function action({ request }: ActionFunctionArgs) {
     });
   } catch (error) {
     console.error('Vercel deploy error:', error);
-    return Response.json({ error: 'Deployment failed' }, { status: 500 });
+    return Response.json({ error: 'Échec du déploiement' }, { status: 500 });
   }
 }

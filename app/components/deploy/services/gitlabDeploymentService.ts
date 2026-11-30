@@ -65,7 +65,7 @@ export class GitLabDeploymentService implements DeploymentService<GitLabReposito
     });
 
     if (!response.ok) {
-      const error: any = await response.json().catch(() => ({ message: 'Unknown error' }));
+      const error: any = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
       throw new Error(error.message || `Failed to create GitLab project: ${response.statusText}`);
     }
 

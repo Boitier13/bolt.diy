@@ -93,12 +93,12 @@ export default function NetlifyTab() {
       localStorage.removeItem('netlify_connection');
     }
 
-    toast.success('Disconnected from Netlify');
+    toast.success('Déconnecté de Netlify');
   };
 
   const handleRefreshStats = async (): Promise<void> => {
     if (!connection.token) {
-      throw new Error('No connection available');
+      throw new Error('Aucune connexion disponible');
     }
 
     await fetchNetlifyStatsViaAPI(connection.token);
@@ -109,7 +109,7 @@ export default function NetlifyTab() {
     if (!connection.token) {
       setConnectionTest({
         status: 'error',
-        message: 'No token available',
+        message: 'Aucun jeton disponible',
         timestamp: Date.now(),
       });
       return;
@@ -117,7 +117,7 @@ export default function NetlifyTab() {
 
     setConnectionTest({
       status: 'testing',
-      message: 'Testing connection...',
+      message: 'Test de la connexion…',
     });
 
     try {
@@ -130,7 +130,7 @@ export default function NetlifyTab() {
       if (response.ok) {
         setConnectionTest({
           status: 'success',
-          message: 'Connection successful',
+          message: 'Connexion réussie',
           timestamp: Date.now(),
         });
       } else {
@@ -143,7 +143,7 @@ export default function NetlifyTab() {
     } catch {
       setConnectionTest({
         status: 'error',
-        message: 'Connection test failed',
+        message: 'Le test de connexion a échoué',
         timestamp: Date.now(),
       });
     }
@@ -162,12 +162,12 @@ export default function NetlifyTab() {
 
     return [
       {
-        label: 'Total Sites',
+        label: 'Total des sites',
         value: connection.stats.totalSites || 0,
         icon: 'i-ph:globe',
       },
       {
-        label: 'Total Deploys',
+        label: 'Total des déploiements',
         value: connection.stats.totalDeploys || 0,
         icon: 'i-ph:rocket-launch',
       },
@@ -202,7 +202,7 @@ export default function NetlifyTab() {
   const siteActions = useMemo(
     () => [
       {
-        name: 'View Site',
+        name: 'Voir le site',
         icon: 'i-ph:eye',
         permissionId: 'view_site',
         action: async (resource: (typeof siteResources)[0]) => {
@@ -210,7 +210,7 @@ export default function NetlifyTab() {
         },
       },
       {
-        name: 'View Live Site',
+        name: 'Voir le site en ligne',
         icon: 'i-ph:globe',
         permissionId: 'view_live_site',
         action: async (resource: (typeof siteResources)[0]) => {
@@ -219,12 +219,12 @@ export default function NetlifyTab() {
         },
       },
       {
-        name: 'Trigger Deploy',
+        name: 'Déclencher le déploiement',
         icon: 'i-ph:rocket-launch',
         permissionId: 'trigger_deploy',
         action: async (resource: (typeof siteResources)[0]) => {
           if (!connection.token) {
-            throw new Error('Not connected to Netlify');
+            throw new Error('Non connecté à Netlify');
           }
 
           const response = await fetch(`https://api.netlify.com/api/v1/sites/${resource.id}/builds`, {
@@ -256,7 +256,7 @@ export default function NetlifyTab() {
         className="flex items-center justify-between"
       >
         <div>
-          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Netlify Integration</h2>
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Intégration Netlify</h2>
         </div>
         <div className="flex items-center gap-2">
           <NetlifyLogo />
@@ -264,7 +264,7 @@ export default function NetlifyTab() {
       </motion.div>
 
       <p className="text-sm text-bolt-elements-textSecondary">
-        Connect your Netlify account to deploy and manage your sites directly from bolt.diy
+        Connectez votre compte Netlify pour déployer et gérer vos sites directement depuis Boitier Code
       </p>
 
       {/* Connection Card */}
@@ -289,13 +289,13 @@ export default function NetlifyTab() {
         onTestConnection={handleTestConnection}
         connectionTest={connectionTest}
         tokenPlaceholder="Enter your Netlify Personal Access Token"
-        description="Generate a token from your Netlify account settings"
+        description="Générez un jeton depuis les paramètres de votre compte Netlify"
       />
 
       {/* Stats Panel */}
       {connection.user && connection.stats && (
         <ServiceStatsPanel
-          title="Statistics"
+          title="Statistiques"
           stats={stats}
           lastUpdated={connection.stats.lastUpdated}
           isExpanded={isStatsExpanded}
@@ -321,9 +321,9 @@ export default function NetlifyTab() {
       {connection.user && (!connection.stats || siteResources.length === 0) && !isLoadingStats && (
         <div className="text-center py-12">
           <div className="i-ph:globe w-12 h-12 mx-auto mb-4 text-bolt-elements-textTertiary" />
-          <p className="text-bolt-elements-textSecondary">No sites found in your Netlify account</p>
+          <p className="text-bolt-elements-textSecondary">Aucun site trouvé dans votre compte Netlify</p>
           <Button variant="secondary" onClick={handleRefreshStats} className="mt-4">
-            Refresh Stats
+            Actualiser les stats
           </Button>
         </div>
       )}

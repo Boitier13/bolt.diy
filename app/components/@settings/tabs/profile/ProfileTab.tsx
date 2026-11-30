@@ -35,7 +35,7 @@ export default function ProfileTab() {
       reader.onload = () => {
         if (typeof reader.result !== 'string') {
           setIsUploading(false);
-          toast.error('Failed to update profile picture');
+          toast.error('Impossible de mettre à jour la photo de profil');
 
           return;
         }
@@ -50,13 +50,13 @@ export default function ProfileTab() {
       reader.onerror = () => {
         console.error('Error reading file:', reader.error);
         setIsUploading(false);
-        toast.error('Failed to update profile picture');
+        toast.error('Impossible de mettre à jour la photo de profil');
       };
       reader.readAsDataURL(file);
     } catch (error) {
       console.error('Error uploading avatar:', error);
       setIsUploading(false);
-      toast.error('Failed to update profile picture');
+      toast.error('Impossible de mettre à jour la photo de profil');
     }
   };
 
@@ -83,7 +83,7 @@ export default function ProfileTab() {
           <div className="flex items-start gap-6 mb-8">
             <button
               type="button"
-              aria-label="Change profile avatar"
+              aria-label="Changer l’avatar de profil"
               aria-expanded={isAvatarPickerOpen}
               onClick={() => setIsAvatarPickerOpen((open) => !open)}
               className={classNames(
@@ -109,16 +109,16 @@ export default function ProfileTab() {
             </button>
 
             <div className="flex-1 pt-1">
-              <label className="block text-base font-medium text-bolt-elements-textPrimary mb-1">Profile Picture</label>
+              <label className="block text-base font-medium text-bolt-elements-textPrimary mb-1">Photo de profil</label>
               <p className="text-sm text-bolt-elements-textSecondary">
-                Choose a default avatar or upload one from your computer.
+                Choisissez un avatar par défaut ou importez-en un depuis votre ordinateur.
               </p>
             </div>
           </div>
 
           {isAvatarPickerOpen && (
             <div className="mb-8 rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-1 p-4">
-              <h3 className="mb-3 text-sm font-medium text-bolt-elements-textPrimary">Choose your avatar</h3>
+              <h3 className="mb-3 text-sm font-medium text-bolt-elements-textPrimary">Choisis ton avatar</h3>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {DEFAULT_AVATARS.map((avatar) => {
                   const selected = profile.avatar === avatar.src;
@@ -156,7 +156,7 @@ export default function ProfileTab() {
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-bolt-elements-background-depth-3">
                     <span className="i-ph-upload-simple h-6 w-6" />
                   </span>
-                  <span className="text-xs font-medium">Upload from computer</span>
+                  <span className="text-xs font-medium">Importer depuis l’ordinateur</span>
                 </label>
               </div>
             </div>
@@ -164,7 +164,7 @@ export default function ProfileTab() {
 
           {/* Username Input */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-2">Username</label>
+            <label className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-2">Nom d’utilisateur</label>
             <div className="relative group">
               <div className="absolute left-3.5 top-1/2 -translate-y-1/2">
                 <div className="i-ph:user-circle-fill w-5 h-5 text-gray-400 dark:text-gray-500 transition-colors group-focus-within:text-purple-500" />
@@ -182,7 +182,7 @@ export default function ProfileTab() {
                   'focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50',
                   'transition-all duration-300 ease-out',
                 )}
-                placeholder="Enter your username"
+                placeholder="Saisissez votre nom d’utilisateur"
               />
             </div>
           </div>
@@ -208,7 +208,7 @@ export default function ProfileTab() {
                   'resize-none',
                   'h-32',
                 )}
-                placeholder="Tell us about yourself"
+                placeholder="Parlez-nous de vous"
               />
             </div>
           </div>

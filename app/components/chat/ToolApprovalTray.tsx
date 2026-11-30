@@ -63,9 +63,9 @@ export function ToolApprovalTray({
           exit={{ opacity: 0, y: 24, height: 0 }}
           transition={{ duration: 0.2 }}
           className="overflow-hidden rounded-lg border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 shadow-lg"
-          aria-label="Tool approval requests"
+          aria-label="Demandes d’approbation d’outils"
         >
-          <div className="px-3 py-2 text-sm text-bolt-elements-textSecondary">Accept these tool requests?</div>
+          <div className="px-3 py-2 text-sm text-bolt-elements-textSecondary">Accepter ces demandes d’outils ?</div>
           <ul className="divide-y divide-bolt-elements-borderColor">
             {pending.map((tool) => {
               const responding = respondingIds.has(tool.id);
@@ -86,7 +86,7 @@ export function ToolApprovalTray({
                       onClick={() => respond(tool, false)}
                       className="rounded-md border border-bolt-elements-borderColor px-3 py-1.5 text-xs text-bolt-elements-textSecondary hover:text-bolt-elements-textPrimary disabled:opacity-50"
                     >
-                      Reject
+                      Refuser
                     </button>
                     <button
                       type="button"

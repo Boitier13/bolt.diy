@@ -55,7 +55,7 @@ export default function GitHubTab() {
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `Bearer ${tokenInput}`,
-          'User-Agent': 'Bolt.diy',
+          'User-Agent': 'BoitierCode',
         },
       });
 
@@ -80,7 +80,7 @@ export default function GitHubTab() {
       toast.success(`Connected to GitHub as ${userData.login}`);
       setTokenInput(''); // Clear input after successful connection
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Failed to connect to GitHub';
+      const errorMessage = error instanceof Error ? error.message : 'Impossible de se connecter à GitHub';
       toast.error(errorMessage);
       throw error;
     }
@@ -101,19 +101,19 @@ export default function GitHubTab() {
       localStorage.removeItem('github_connection');
     }
 
-    toast.success('Disconnected from GitHub');
+    toast.success('Déconnecté de GitHub');
   };
 
   const handleRefreshStats = async (): Promise<void> => {
     await fetchGitHubStatsViaAPI();
-    toast.success('GitHub stats refreshed');
+    toast.success('Statistiques GitHub actualisées');
   };
 
   const handleTestConnection = async (): Promise<void> => {
     if (!connection.token && !connection.user) {
       setConnectionTest({
         status: 'error',
-        message: 'No token available',
+        message: 'Aucun jeton disponible',
         timestamp: Date.now(),
       });
       return;
@@ -121,7 +121,7 @@ export default function GitHubTab() {
 
     setConnectionTest({
       status: 'testing',
-      message: 'Testing connection...',
+      message: 'Test de la connexion…',
     });
 
     try {
@@ -132,7 +132,7 @@ export default function GitHubTab() {
         if (response.ok) {
           setConnectionTest({
             status: 'success',
-            message: 'Connection successful',
+            message: 'Connexion réussie',
             timestamp: Date.now(),
           });
         } else {
@@ -148,14 +148,14 @@ export default function GitHubTab() {
           headers: {
             Accept: 'application/vnd.github.v3+json',
             Authorization: `Bearer ${connection.token}`,
-            'User-Agent': 'Bolt.diy',
+            'User-Agent': 'BoitierCode',
           },
         });
 
         if (response.ok) {
           setConnectionTest({
             status: 'success',
-            message: 'Connection successful',
+            message: 'Connexion réussie',
             timestamp: Date.now(),
           });
         } else {
@@ -169,7 +169,7 @@ export default function GitHubTab() {
     } catch {
       setConnectionTest({
         status: 'error',
-        message: 'Connection test failed',
+        message: 'Le test de connexion a échoué',
         timestamp: Date.now(),
       });
     }
@@ -198,12 +198,12 @@ export default function GitHubTab() {
         icon: 'i-ph:lock',
       },
       {
-        label: 'Total Stars',
+        label: 'Total des étoiles',
         value: connection.stats.totalStars || 0,
         icon: 'i-ph:star',
       },
       {
-        label: 'Total Forks',
+        label: 'Total des forks',
         value: connection.stats.totalForks || 0,
         icon: 'i-ph:git-fork',
       },
@@ -233,7 +233,7 @@ export default function GitHubTab() {
   const repoActions = useMemo(
     () => [
       {
-        name: 'View Repository',
+        name: 'Voir le dépôt',
         icon: 'i-ph:eye',
         permissionId: 'view_repo',
         action: async (resource: (typeof repoResources)[0]) => {
@@ -241,7 +241,7 @@ export default function GitHubTab() {
         },
       },
       {
-        name: 'View Issues',
+        name: 'Voir les tickets',
         icon: 'i-ph:list-bullets',
         permissionId: 'view_issues',
         action: async (resource: (typeof repoResources)[0]) => {
@@ -249,7 +249,7 @@ export default function GitHubTab() {
         },
       },
       {
-        name: 'View Pull Requests',
+        name: 'Voir les pull requests',
         icon: 'i-ph:git-pull-request',
         permissionId: 'view_prs',
         action: async (resource: (typeof repoResources)[0]) => {
@@ -269,7 +269,7 @@ export default function GitHubTab() {
         className="flex items-center justify-between"
       >
         <div>
-          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">GitHub Integration</h2>
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Intégration GitHub</h2>
         </div>
         <div className="flex items-center gap-2">
           <GithubLogo />
@@ -285,7 +285,7 @@ export default function GitHubTab() {
       </motion.div>
 
       <p className="text-sm text-bolt-elements-textSecondary">
-        Connect your GitHub account to access repositories and manage your projects directly from bolt.diy
+        Connectez votre compte GitHub pour accéder à vos dépôts et gérer vos projets directement depuis Boitier Code
       </p>
 
       {/* Connection Card */}
@@ -310,13 +310,13 @@ export default function GitHubTab() {
         onTestConnection={handleTestConnection}
         connectionTest={connectionTest}
         tokenPlaceholder="Enter your GitHub Personal Access Token"
-        description="Generate a token from your GitHub account settings"
+        description="Générez un jeton depuis les paramètres de votre compte GitHub"
       />
 
       {/* Stats Panel */}
       {connection.user && connection.stats && (
         <ServiceStatsPanel
-          title="Statistics"
+          title="Statistiques"
           stats={stats}
           lastUpdated={connection.stats.lastUpdated}
           isExpanded={isStatsExpanded}
@@ -328,7 +328,7 @@ export default function GitHubTab() {
       {/* Repositories List */}
       {connection.user && repoResources.length > 0 && (
         <ServiceResourceList
-          title="Repositories"
+          title="Dépôts"
           resources={repoResources}
           actions={repoActions}
           isExpanded={isReposExpanded}
@@ -342,9 +342,9 @@ export default function GitHubTab() {
       {connection.user && (!connection.stats || repoResources.length === 0) && !isLoadingStats && (
         <div className="text-center py-12">
           <div className="i-ph:git-branch w-12 h-12 mx-auto mb-4 text-bolt-elements-textTertiary" />
-          <p className="text-bolt-elements-textSecondary">No repositories found in your GitHub account</p>
+          <p className="text-bolt-elements-textSecondary">Aucun dépôt trouvé dans votre compte GitHub</p>
           <Button variant="secondary" onClick={handleRefreshStats} className="mt-4">
-            Refresh Stats
+            Actualiser les stats
           </Button>
         </div>
       )}

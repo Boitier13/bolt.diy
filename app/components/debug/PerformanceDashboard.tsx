@@ -72,7 +72,7 @@ export function PerformanceDashboard({ onClose }: { onClose?: () => void }) {
   };
 
   const handleClear = () => {
-    if (confirm('Clear all performance data?')) {
+    if (confirm('Effacer toutes les données de performance ?')) {
       PerformanceMonitor.clearEvents();
       loadJourneyStats();
     }
@@ -122,7 +122,7 @@ export function PerformanceDashboard({ onClose }: { onClose?: () => void }) {
       <div className="bg-bolt-elements-bg-depth-1 border border-bolt-elements-borderColor rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-bolt-elements-borderColor">
-          <h2 className="text-xl font-semibold text-bolt-elements-textPrimary">⚡ Performance Dashboard</h2>
+          <h2 className="text-xl font-semibold text-bolt-elements-textPrimary">⚡ Tableau de performance</h2>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsMonitoringFps(!isMonitoringFps)}
@@ -134,25 +134,25 @@ export function PerformanceDashboard({ onClose }: { onClose?: () => void }) {
               onClick={loadJourneyStats}
               className="px-3 py-1 text-sm rounded bg-bolt-elements-button-secondary-background text-bolt-elements-button-secondary-text hover:bg-bolt-elements-button-secondary-backgroundHover"
             >
-              Refresh
+              Actualiser
             </button>
             <button
               onClick={handleExport}
               className="px-3 py-1 text-sm rounded bg-bolt-elements-button-secondary-background text-bolt-elements-button-secondary-text hover:bg-bolt-elements-button-secondary-backgroundHover"
             >
-              Export
+              Exporter
             </button>
             <button
               onClick={handleClear}
               className="px-3 py-1 text-sm rounded bg-bolt-elements-button-danger-background text-bolt-elements-button-danger-text hover:bg-bolt-elements-button-danger-backgroundHover"
             >
-              Clear
+              Effacer
             </button>
             <button
               onClick={onClose}
               className="px-3 py-1 text-sm rounded bg-bolt-elements-button-secondary-background text-bolt-elements-button-secondary-text hover:bg-bolt-elements-button-secondary-backgroundHover"
             >
-              Close
+              Fermer
             </button>
           </div>
         </div>
@@ -162,11 +162,11 @@ export function PerformanceDashboard({ onClose }: { onClose?: () => void }) {
           <div className="p-4 bg-bolt-elements-bg-depth-2 border-b border-bolt-elements-borderColor">
             <div className="flex items-center gap-6">
               <div>
-                <div className="text-sm text-bolt-elements-textSecondary">Current FPS</div>
+                <div className="text-sm text-bolt-elements-textSecondary">FPS actuels</div>
                 <div className="text-2xl font-bold text-bolt-elements-textPrimary">{fps}</div>
               </div>
               <div>
-                <div className="text-sm text-bolt-elements-textSecondary">Dropped Frames</div>
+                <div className="text-sm text-bolt-elements-textSecondary">Images perdues</div>
                 <div className="text-2xl font-bold text-bolt-elements-textPrimary">{droppedFrames}</div>
               </div>
               <div className="flex-1">
@@ -188,7 +188,7 @@ export function PerformanceDashboard({ onClose }: { onClose?: () => void }) {
         <div className="flex-1 overflow-auto p-4">
           {journeys.length === 0 ? (
             <div className="text-center py-12 text-bolt-elements-textSecondary">
-              No performance data collected yet. Start using the app to see metrics.
+              Aucune donnée de performance collectée pour l’instant. Utilisez l’application pour voir les métriques.
             </div>
           ) : (
             <div className="space-y-4">
@@ -220,7 +220,7 @@ export function PerformanceDashboard({ onClose }: { onClose?: () => void }) {
                         </div>
                       </div>
                       <div>
-                        <div className="text-xs text-bolt-elements-textSecondary">Avg</div>
+                        <div className="text-xs text-bolt-elements-textSecondary">Moy.</div>
                         <div className="text-sm font-mono text-bolt-elements-textPrimary">
                           {formatDuration(journey.avg)}
                         </div>
@@ -266,7 +266,8 @@ export function PerformanceDashboard({ onClose }: { onClose?: () => void }) {
         {/* Footer */}
         <div className="p-4 border-t border-bolt-elements-borderColor bg-bolt-elements-bg-depth-2">
           <p className="text-sm text-bolt-elements-textSecondary">
-            Performance data is stored locally in your browser. Export to save or share with the team.
+            Les données de performance sont stockées localement dans votre navigateur. Exportez-les pour les conserver
+            ou les partager.
           </p>
         </div>
       </div>

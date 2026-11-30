@@ -31,7 +31,7 @@ async function githubBranchesLoader({ request, context }: { request: Request; co
       githubToken = body.token;
 
       if (!owner || !repo) {
-        return Response.json({ error: 'Owner and repo parameters are required' }, { status: 400 });
+        return Response.json({ error: 'Les paramètres owner et repo sont requis' }, { status: 400 });
       }
 
       if (!githubToken) {
@@ -44,7 +44,7 @@ async function githubBranchesLoader({ request, context }: { request: Request; co
       repo = url.searchParams.get('repo') || '';
 
       if (!owner || !repo) {
-        return Response.json({ error: 'Owner and repo parameters are required' }, { status: 400 });
+        return Response.json({ error: 'Les paramètres owner et repo sont requis' }, { status: 400 });
       }
 
       // Get API keys from cookies (server-side only)
@@ -63,7 +63,7 @@ async function githubBranchesLoader({ request, context }: { request: Request; co
     }
 
     if (!githubToken) {
-      return Response.json({ error: 'GitHub token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton GitHub introuvable' }, { status: 401 });
     }
 
     // First, get repository info to know the default branch
@@ -71,7 +71,7 @@ async function githubBranchesLoader({ request, context }: { request: Request; co
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
@@ -81,7 +81,7 @@ async function githubBranchesLoader({ request, context }: { request: Request; co
       }
 
       if (repoResponse.status === 401) {
-        return Response.json({ error: 'Invalid GitHub token' }, { status: 401 });
+        return Response.json({ error: 'Jeton GitHub invalide' }, { status: 401 });
       }
 
       throw new Error(`GitHub API error: ${repoResponse.status}`);
@@ -95,7 +95,7 @@ async function githubBranchesLoader({ request, context }: { request: Request; co
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
@@ -154,7 +154,7 @@ async function githubBranchesLoader({ request, context }: { request: Request; co
 
     return Response.json(
       {
-        error: 'An unexpected error occurred while fetching branches',
+        error: 'Une erreur inattendue est survenue lors de la récupération des branches',
       },
       { status: 500 },
     );

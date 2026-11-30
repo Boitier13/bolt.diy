@@ -119,7 +119,7 @@ export function useEditChatDescription({
 
       try {
         if (!db) {
-          toast.error('Chat persistence is not available');
+          toast.error('La persistance des conversations n’est pas disponible');
           return;
         }
 
@@ -134,7 +134,7 @@ export function useEditChatDescription({
           descriptionStore.set(currentDescription);
         }
 
-        toast.success('Chat description updated successfully');
+        toast.success('Description de la conversation mise à jour');
       } catch (error) {
         toast.error('Failed to update chat description: ' + (error as Error).message);
       }

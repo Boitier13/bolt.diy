@@ -93,7 +93,7 @@ export function useSupabaseConnection({ enabled = true }: { enabled?: boolean } 
         stats: data.stats,
       });
 
-      toast.success('Successfully connected to Supabase');
+      toast.success('Connecté à Supabase avec succès');
 
       setIsProjectsExpanded(true);
 
@@ -101,7 +101,7 @@ export function useSupabaseConnection({ enabled = true }: { enabled?: boolean } 
     } catch (error) {
       console.error('Connection error:', error);
       logStore.logError('Failed to authenticate with Supabase', { error });
-      toast.error(error instanceof Error ? error.message : 'Failed to connect to Supabase');
+      toast.error(error instanceof Error ? error.message : 'Impossible de se connecter à Supabase');
       updateSupabaseConnection({ user: null, token: '' });
 
       return false;
@@ -112,7 +112,7 @@ export function useSupabaseConnection({ enabled = true }: { enabled?: boolean } 
 
   const handleDisconnect = () => {
     updateSupabaseConnection({ user: null, token: '' });
-    toast.success('Disconnected from Supabase');
+    toast.success('Déconnecté de Supabase');
     setIsDropdownOpen(false);
   };
 
@@ -133,13 +133,13 @@ export function useSupabaseConnection({ enabled = true }: { enabled?: boolean } 
     if (projectId && currentState.token) {
       try {
         await fetchProjectApiKeys(projectId, currentState.token);
-        toast.success('Project selected successfully');
+        toast.success('Projet sélectionné avec succès');
       } catch (error) {
         console.error('Failed to fetch API keys:', error);
         toast.error('Selected project but failed to fetch API keys');
       }
     } else {
-      toast.success('Project selected successfully');
+      toast.success('Projet sélectionné avec succès');
     }
 
     setIsDropdownOpen(false);
@@ -169,7 +169,7 @@ export function useSupabaseConnection({ enabled = true }: { enabled?: boolean } 
         return fetchProjectApiKeys(projectId, connection.token);
       }
 
-      return Promise.reject(new Error('No token available'));
+      return Promise.reject(new Error('Aucun jeton disponible'));
     },
   };
 }

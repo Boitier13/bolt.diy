@@ -43,7 +43,7 @@ export function ThinkingIndicator() {
     >
       <span className="i-ph:brain h-4 w-4 shrink-0" aria-hidden="true" />
       <span>
-        Thinking
+        Réflexion en cours
         <span className="thinking-ellipsis" aria-hidden="true">
           <span>.</span>
           <span>.</span>
@@ -64,7 +64,7 @@ export function ThinkingDetails({ text }: { text: string }) {
       <summary className="cursor-pointer hover:text-bolt-elements-textPrimary transition-colors">
         <span className="inline-flex items-center gap-2 align-middle">
           <span className="i-ph:brain h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Thinking</span>
+          <span>Réflexion</span>
         </span>
       </summary>
       <div className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap break-words pl-6 leading-relaxed">{text}</div>

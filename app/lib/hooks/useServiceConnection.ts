@@ -104,7 +104,7 @@ export function useServiceConnection<TUser = any, TStats = any>(
       } catch (error) {
         logStore.logError(`Failed to connect to ${config.serviceName}`, error);
         toast.error(
-          `Failed to connect to ${config.serviceName}: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          `Failed to connect to ${config.serviceName}: ${error instanceof Error ? error.message : 'Erreur inconnue'}`,
         );
         throw error;
       } finally {

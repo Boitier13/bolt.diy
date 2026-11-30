@@ -27,6 +27,9 @@ export async function action({ request }: ActionFunctionArgs) {
     return Response.json({ apiKeys });
   } catch (error) {
     console.error('Error fetching project API keys:', error);
-    return Response.json({ error: error instanceof Error ? error.message : 'Unknown error occurred' }, { status: 500 });
+    return Response.json(
+      { error: error instanceof Error ? error.message : 'Une erreur inconnue est survenue' },
+      { status: 500 },
+    );
   }
 }

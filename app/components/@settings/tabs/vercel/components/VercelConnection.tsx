@@ -92,11 +92,11 @@ export default function VercelConnection() {
       });
 
       await fetchVercelStats(connection.token);
-      toast.success('Successfully connected to Vercel');
+      toast.success('Connecté à Vercel avec succès');
     } catch (error) {
       console.error('Auth error:', error);
       logStore.logError('Failed to authenticate with Vercel', { error });
-      toast.error('Failed to connect to Vercel');
+      toast.error('Impossible de se connecter à Vercel');
       updateVercelConnection({ user: null, token: '' });
     } finally {
       isConnecting.set(false);
@@ -105,7 +105,7 @@ export default function VercelConnection() {
 
   const handleDisconnect = () => {
     updateVercelConnection({ user: null, token: '' });
-    toast.success('Disconnected from Vercel');
+    toast.success('Déconnecté de Vercel');
   };
 
   console.log('connection', connection);
@@ -127,20 +127,20 @@ export default function VercelConnection() {
               crossOrigin="anonymous"
               src={`https://cdn.simpleicons.org/vercel/black`}
             />
-            <h3 className="text-base font-medium text-bolt-elements-textPrimary">Vercel Connection</h3>
+            <h3 className="text-base font-medium text-bolt-elements-textPrimary">Connexion Vercel</h3>
           </div>
         </div>
 
         {!connection.user ? (
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-bolt-elements-textSecondary mb-2">Personal Access Token</label>
+              <label className="block text-sm text-bolt-elements-textSecondary mb-2">Jeton d’accès personnel</label>
               <input
                 type="password"
                 value={connection.token}
                 onChange={(e) => updateVercelConnection({ ...connection, token: e.target.value })}
                 disabled={connecting}
-                placeholder="Enter your Vercel personal access token"
+                placeholder="Saisissez votre jeton d’accès personnel Vercel"
                 className={classNames(
                   'w-full px-3 py-2 rounded-lg text-sm',
                   'bg-[#F8F8F8] dark:bg-[#1A1A1A]',
@@ -157,13 +157,13 @@ export default function VercelConnection() {
                   rel="noopener noreferrer"
                   className="text-bolt-elements-borderColorActive hover:underline inline-flex items-center gap-1"
                 >
-                  Get your token
+                  Obtenez votre jeton
                   <div className="i-ph:arrow-square-out w-4 h-4" />
                 </a>
                 <div className="mt-2 text-xs text-bolt-elements-textSecondary bg-bolt-elements-background-depth-1 p-2 rounded">
                   <p className="flex items-center gap-1">
                     <span className="i-ph:lightbulb w-3.5 h-3.5 text-bolt-elements-icon-success" />
-                    <span className="font-medium">Tip:</span> You can also set{' '}
+                    <span className="font-medium">Astuce :</span> You can also set{' '}
                     <code className="px-1 py-0.5 bg-bolt-elements-background-depth-2 rounded text-xs">
                       VITE_VERCEL_ACCESS_TOKEN
                     </code>{' '}
@@ -194,12 +194,12 @@ export default function VercelConnection() {
                 {connecting ? (
                   <>
                     <div className="i-ph:spinner-gap animate-spin" />
-                    Connecting...
+                    Connexion…
                   </>
                 ) : (
                   <>
                     <div className="i-ph:plug-charging w-4 h-4" />
-                    Connect
+                    Se connecter
                   </>
                 )}
               </button>
@@ -219,7 +219,7 @@ export default function VercelConnection() {
                 }}
                 className="px-3 py-2 rounded-lg text-xs bg-blue-500 text-white hover:bg-blue-600"
               >
-                Test Auto-Connect
+                Tester l’auto-connexion
               </button>
             </div>
           </div>
@@ -236,11 +236,11 @@ export default function VercelConnection() {
                   )}
                 >
                   <div className="i-ph:plug w-4 h-4" />
-                  Disconnect
+                  Se déconnecter
                 </button>
                 <span className="text-sm text-bolt-elements-textSecondary flex items-center gap-1">
                   <div className="i-ph:check-circle w-4 h-4 text-green-500" />
-                  Connected to Vercel
+                  Connecté à Vercel
                 </span>
               </div>
             </div>
@@ -253,7 +253,7 @@ export default function VercelConnection() {
                 src={`https://vercel.com/api/www/avatar?u=${connection.user?.username || connection.user?.user?.username}`}
                 referrerPolicy="no-referrer"
                 crossOrigin="anonymous"
-                alt="User Avatar"
+                alt="Avatar de l’utilisateur"
                 className="w-12 h-12 rounded-full border-2 border-bolt-elements-borderColorActive"
               />
               <div>
@@ -269,7 +269,7 @@ export default function VercelConnection() {
             {fetchingStats ? (
               <div className="flex items-center gap-2 text-sm text-bolt-elements-textSecondary">
                 <div className="i-ph:spinner-gap w-4 h-4 animate-spin" />
-                Fetching Vercel projects...
+                Récupération des projets Vercel…
               </div>
             ) : (
               <div>
@@ -355,7 +355,7 @@ export default function VercelConnection() {
                 ) : isProjectsExpanded ? (
                   <div className="text-sm text-bolt-elements-textSecondary flex items-center gap-2">
                     <div className="i-ph:info w-4 h-4" />
-                    No projects found in your Vercel account
+                    Aucun projet trouvé dans votre compte Vercel
                   </div>
                 ) : null}
               </div>

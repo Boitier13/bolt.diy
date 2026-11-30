@@ -130,7 +130,7 @@ export function LockManager() {
     }
   };
 
-  // Determine the state of the "Select All" checkbox
+  // Determine the state of the "Tout sélectionner" checkbox
   const isAllSelected = filteredAndSortedItems.length > 0 && selectedItems.size === filteredAndSortedItems.length;
   const isSomeSelected = selectedItems.size > 0 && selectedItems.size < filteredAndSortedItems.length;
 
@@ -149,7 +149,7 @@ export function LockManager() {
           <span className="absolute left-2 top-1/2 -translate-y-1/2 text-bolt-elements-textTertiary i-ph:magnifying-glass text-xs pointer-events-none" />
           <input
             type="text"
-            placeholder="Search..."
+            placeholder="Rechercher…"
             className="w-full text-xs pl-6 pr-2 py-0.5 h-6 bg-bolt-elements-background-depth-2 text-bolt-elements-textPrimary rounded border border-bolt-elements-borderColor focus:outline-none"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -162,9 +162,9 @@ export function LockManager() {
           value={filter}
           onChange={(e) => setFilter(e.target.value as any)}
         >
-          <option value="all">All</option>
-          <option value="files">Files</option>
-          <option value="folders">Folders</option>
+          <option value="all">Tous</option>
+          <option value="files">Fichiers</option>
+          <option value="folders">Dossiers</option>
         </select>
       </div>
 
@@ -175,18 +175,18 @@ export function LockManager() {
             checked={selectAllCheckedState}
             onCheckedChange={handleSelectAll}
             className="w-3 h-3 rounded border-bolt-elements-borderColor mr-2"
-            aria-label="Select all items"
+            aria-label="Tout sélectionner"
             disabled={filteredAndSortedItems.length === 0} // Disable if no items to select
           />
-          <span>All</span>
+          <span>Tous</span>
         </div>
         {selectedItems.size > 0 && (
           <button
             className="ml-auto px-2 py-0.5 rounded bg-bolt-elements-button-secondary-background hover:bg-bolt-elements-button-secondary-backgroundHover text-bolt-elements-button-secondary-text text-xs flex items-center gap-1"
             onClick={handleUnlockSelected}
-            title="Unlock all selected items"
+            title="Déverrouiller tous les éléments sélectionnés"
           >
-            Unlock all
+            Tout déverrouiller
           </button>
         )}
         <div></div>
@@ -197,7 +197,7 @@ export function LockManager() {
         {filteredAndSortedItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-bolt-elements-textTertiary text-xs gap-2">
             <span className="i-ph:lock-open-duotone text-lg opacity-50" />
-            <span>No locked items found</span>
+            <span>Aucun élément verrouillé trouvé</span>
           </div>
         ) : (
           <ul className="space-y-1">
@@ -242,7 +242,7 @@ export function LockManager() {
 
                     toast.success(`${item.path.replace('/home/project/', '')} unlocked`);
                   }}
-                  title="Unlock"
+                  title="Déverrouiller"
                 >
                   <span className="i-ph:lock-open text-xs" />
                 </button>

@@ -114,7 +114,7 @@ export async function setMessages(
     transaction.oncomplete = () => resolve();
     request.onerror = () => reject(request.error);
     transaction.onerror = () => reject(transaction.error || request.error);
-    transaction.onabort = () => reject(transaction.error || new Error('Chat message save was aborted'));
+    transaction.onabort = () => reject(transaction.error || new Error('Enregistrement du message interrompu'));
   });
 }
 
@@ -299,11 +299,11 @@ export async function createChatWithNextId(
       if (created) {
         resolve(created);
       } else {
-        reject(new Error('Chat creation transaction completed without creating a chat'));
+        reject(new Error('La transaction de création s’est terminée sans créer de conversation'));
       }
     };
     transaction.onerror = () => reject(transaction.error);
-    transaction.onabort = () => reject(transaction.error || new Error('Chat creation was aborted'));
+    transaction.onabort = () => reject(transaction.error || new Error('Création de la conversation interrompue'));
   });
 }
 
@@ -352,7 +352,7 @@ export async function forkChat(db: IDBDatabase, chatId: string, messageId: strin
   const chat = await getMessagesByIdRaw(db, chatId);
 
   if (!chat) {
-    throw new Error('Chat not found');
+    throw new Error('Conversation introuvable');
   }
 
   // Find the index of the message to fork at
@@ -372,7 +372,7 @@ export async function duplicateChat(db: IDBDatabase, id: string): Promise<string
   const chat = await getMessagesByIdRaw(db, id);
 
   if (!chat) {
-    throw new Error('Chat not found');
+    throw new Error('Conversation introuvable');
   }
 
   return createChatFromMessages(db, `${chat.description || 'Chat'} (copy)`, chat.messages);
@@ -393,7 +393,7 @@ export async function updateChatDescription(db: IDBDatabase, id: string, descrip
   const chat = await getMessagesByIdRaw(db, id);
 
   if (!chat) {
-    throw new Error('Chat not found');
+    throw new Error('Conversation introuvable');
   }
 
   if (!description.trim()) {
@@ -411,7 +411,7 @@ export async function updateChatMetadata(
   const chat = await getMessagesByIdRaw(db, id);
 
   if (!chat) {
-    throw new Error('Chat not found');
+    throw new Error('Conversation introuvable');
   }
 
   await setMessages(db, id, chat.messages, chat.urlId, chat.description, chat.timestamp, metadata);
@@ -437,7 +437,7 @@ export async function setSnapshot(db: IDBDatabase, chatId: string, snapshot: Sna
     transaction.oncomplete = () => resolve();
     request.onerror = () => reject(request.error);
     transaction.onerror = () => reject(transaction.error || request.error);
-    transaction.onabort = () => reject(transaction.error || new Error('Chat snapshot save was aborted'));
+    transaction.onabort = () => reject(transaction.error || new Error('Enregistrement de l’instantané interrompu'));
   });
 }
 

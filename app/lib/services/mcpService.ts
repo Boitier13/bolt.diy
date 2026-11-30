@@ -26,7 +26,7 @@ const logger = createScopedLogger('mcp-service');
 export const stdioServerConfigSchema = z
   .object({
     type: z.enum(['stdio']).optional(),
-    command: z.string().min(1, 'Command cannot be empty'),
+    command: z.string().min(1, 'La commande ne peut pas être vide'),
     args: z.array(z.string()).optional(),
     cwd: z.string().optional(),
     env: z.record(z.string(), z.string()).optional(),
@@ -40,7 +40,7 @@ export type STDIOServerConfig = z.infer<typeof stdioServerConfigSchema>;
 export const sseServerConfigSchema = z
   .object({
     type: z.enum(['sse']).optional(),
-    url: z.string().url('URL must be a valid URL format'),
+    url: z.string().url('L’URL doit être au format URL valide'),
     headers: z.record(z.string(), z.string()).optional(),
   })
   .transform((data) => ({
@@ -52,7 +52,7 @@ export type SSEServerConfig = z.infer<typeof sseServerConfigSchema>;
 export const streamableHTTPServerConfigSchema = z
   .object({
     type: z.enum(['streamable-http']).optional(),
-    url: z.string().url('URL must be a valid URL format'),
+    url: z.string().url('L’URL doit être au format URL valide'),
     headers: z.record(z.string(), z.string()).optional(),
   })
   .transform((data) => ({

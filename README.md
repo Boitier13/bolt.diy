@@ -1,14 +1,16 @@
-# bolt.diy
+# Boitier Code
 
-[![bolt.diy: AI-Powered Full-Stack Web Development in the Browser](./public/social_preview_index(1).jpg)](https://bolt.diy)
+[![Boitier Code — Créer, exécuter et déployer des applications web full-stack dans le navigateur](./public/social_preview_index(1).jpg)](https://github.com/Boitier13/bolt.diy)
 
-Welcome to **bolt.diy**, the open-source AI developer workspace that lets you select your preferred LLM for every prompt. Build full-stack web applications in the browser with support for 22+ model providers (OpenAI, Anthropic, Gemini, Groq, xAI, DeepSeek, Ollama, LM Studio, and more), or extend it with any provider supported by the Vercel AI SDK. OpenRouter, Anthropic, OpenAI, and Google are enabled by default; enable and configure other providers in Settings.
+Bienvenue sur **Boitier Code**, l'espace de développement IA open source qui vous laisse choisir votre LLM préféré pour chaque prompt. Créez des applications web full-stack dans le navigateur avec plus de 22 fournisseurs de modèles (OpenAI, Anthropic, Gemini, Groq, xAI, DeepSeek, Ollama, LM Studio, et plus), ou étendez-le avec n'importe quel fournisseur compatible avec le Vercel AI SDK. OpenRouter, Anthropic, OpenAI et Google sont activés par défaut ; activez et configurez les autres fournisseurs dans les Paramètres.
+
+> **Boitier Code** est un fork de [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) (StackBlitz Labs, licence MIT) : l'interface a été francisée et le projet a été renommé. Merci de conserver la mention d'attribution présente dans la LICENSE.
 
 [Documentation](https://stackblitz-labs.github.io/bolt.diy/) | [FAQ & Troubleshooting](FAQ.md)
 
 ---
 
-bolt.diy was originally started by [Cole Medin](https://www.youtube.com/@ColeMedin) but has quickly grown into a massive community effort to build the BEST open source AI coding assistant!
+Boitier Code est issu de bolt.diy, à l'origine démarré par [Cole Medin](https://www.youtube.com/@ColeMedin) : le projet est devenu un effort communautaire massif pour réaliser le meilleur assistant de code open source !
 
 ---
 
@@ -77,7 +79,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ## Desktop App (Electron)
 
-bolt.diy is also available as a cross-platform desktop application:
+Boitier Code is also available as a cross-platform desktop application:
 
 - **Download**: Grab pre-built installers from [Latest Releases](https://github.com/stackblitz-labs/bolt.diy/releases/latest).
 - **Build from Source**: Select the target for your host platform:
@@ -169,4 +171,4 @@ Replace only the placeholders you need and remove or comment out the rest. To us
 
 ## Licensing
 
-bolt.diy is open-source under the MIT License. It utilizes the [WebContainers API](https://webcontainers.io/enterprise), which has specific commercial licensing terms for enterprise deployment.
+Boitier Code is open-source under the MIT License. It utilizes the [WebContainers API](https://webcontainers.io/enterprise), which has specific commercial licensing terms for enterprise deployment.

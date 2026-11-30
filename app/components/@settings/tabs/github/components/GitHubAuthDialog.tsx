@@ -54,7 +54,7 @@ export function GitHubAuthDialog({ isOpen, onClose, onSuccess }: GitHubAuthDialo
           >
             <div className="p-6 space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-bolt-elements-textPrimary">Connect to GitHub</h2>
+                <h2 className="text-lg font-semibold text-bolt-elements-textPrimary">Se connecter à GitHub</h2>
                 <button
                   onClick={handleClose}
                   className="p-1 rounded-md hover:bg-bolt-elements-item-backgroundActive/10"
@@ -66,14 +66,14 @@ export function GitHubAuthDialog({ isOpen, onClose, onSuccess }: GitHubAuthDialo
               <div className="text-xs text-bolt-elements-textSecondary bg-bolt-elements-background-depth-1 p-3 rounded-lg">
                 <p className="flex items-center gap-1 mb-1">
                   <span className="i-ph:lightbulb w-3.5 h-3.5 text-bolt-elements-icon-success" />
-                  <span className="font-medium">Tip:</span> You need a GitHub token to deploy repositories.
+                  <span className="font-medium">Astuce :</span> You need a GitHub token to deploy repositories.
                 </p>
-                <p>Required scopes: repo, read:org, read:user</p>
+                <p>Portées requises : repo, read:org, read:user</p>
               </div>
 
               <form onSubmit={handleConnect} className="space-y-4">
                 <div>
-                  <label className="block text-sm text-bolt-elements-textSecondary mb-2">Token Type</label>
+                  <label className="block text-sm text-bolt-elements-textSecondary mb-2">Type de jeton</label>
                   <select
                     value={tokenType}
                     onChange={(e) => setTokenType(e.target.value as 'classic' | 'fine-grained')}
@@ -87,8 +87,8 @@ export function GitHubAuthDialog({ isOpen, onClose, onSuccess }: GitHubAuthDialo
                       'disabled:opacity-50',
                     )}
                   >
-                    <option value="classic">Personal Access Token (Classic)</option>
-                    <option value="fine-grained">Fine-grained Token</option>
+                    <option value="classic">Jeton d’accès personnel (classique)</option>
+                    <option value="fine-grained">Jeton à granularité fine</option>
                   </select>
                 </div>
 
@@ -120,7 +120,7 @@ export function GitHubAuthDialog({ isOpen, onClose, onSuccess }: GitHubAuthDialo
                       rel="noopener noreferrer"
                       className="text-bolt-elements-borderColorActive hover:underline inline-flex items-center gap-1"
                     >
-                      Get your token
+                      Obtenez votre jeton
                       <div className="i-ph:arrow-square-out w-4 h-4" />
                     </a>
                   </div>
@@ -138,7 +138,7 @@ export function GitHubAuthDialog({ isOpen, onClose, onSuccess }: GitHubAuthDialo
                     onClick={handleClose}
                     className="px-4 py-2 text-sm text-bolt-elements-textSecondary hover:text-bolt-elements-textPrimary"
                   >
-                    Cancel
+                    Annuler
                   </button>
                   <button
                     type="submit"
@@ -153,12 +153,12 @@ export function GitHubAuthDialog({ isOpen, onClose, onSuccess }: GitHubAuthDialo
                     {isConnecting ? (
                       <>
                         <div className="i-ph:spinner-gap animate-spin" />
-                        Connecting...
+                        Connexion…
                       </>
                     ) : (
                       <>
                         <div className="i-ph:plug-charging w-4 h-4" />
-                        Connect
+                        Se connecter
                       </>
                     )}
                   </button>

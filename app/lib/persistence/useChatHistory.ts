@@ -135,9 +135,9 @@ export function useChatHistory({ loadHistory = true }: { loadHistory?: boolean }
       setReady(true);
 
       if (persistenceEnabled) {
-        const error = new Error('Chat persistence is unavailable');
-        logStore.logError('Chat persistence initialization failed', error);
-        toast.error('Chat persistence is unavailable');
+        const error = new Error('La persistance des conversations est indisponible');
+        logStore.logError('Échec de l’initialisation de la persistance des conversations', error);
+        toast.error('La persistance des conversations est indisponible');
       }
 
       return cleanup;
@@ -241,7 +241,7 @@ export function useChatHistory({ loadHistory = true }: { loadHistory?: boolean }
               archivedMessages = [];
               filteredMessages = storedMessages.messages.slice(0, endingIdx);
             } else if (startingIdx >= 0) {
-              const restoredAssistantText = 'Bolt restored this chat from a snapshot.';
+              const restoredAssistantText = 'Boitier Code a restauré cette conversation depuis un instantané.';
 
               const restoredSummary = summary
                 ? [
@@ -355,7 +355,7 @@ export function useChatHistory({ loadHistory = true }: { loadHistory?: boolean }
           console.error(error);
 
           logStore.logError('Failed to load chat messages or snapshot', error);
-          toast.error('Failed to load chat: ' + (error instanceof Error ? error.message : 'Unknown error'));
+          toast.error('Failed to load chat: ' + (error instanceof Error ? error.message : 'Erreur inconnue'));
 
           try {
             await serializeFilesystemTransition(async () => {
@@ -731,7 +731,7 @@ export function useChatHistory({ loadHistory = true }: { loadHistory?: boolean }
       try {
         const newId = await duplicateChat(db, mixedId || listItemId);
         navigate(`/chat/${newId}`);
-        toast.success('Chat duplicated successfully');
+        toast.success('Conversation dupliquée avec succès');
       } catch (error) {
         toast.error('Failed to duplicate chat');
         console.log(error);
@@ -745,12 +745,12 @@ export function useChatHistory({ loadHistory = true }: { loadHistory?: boolean }
       try {
         const newId = await createChatFromMessages(db, description, messages, metadata);
         navigate(`/chat/${newId}`);
-        toast.success('Chat imported successfully');
+        toast.success('Conversation importée avec succès');
       } catch (error) {
         if (error instanceof Error) {
           toast.error('Failed to import chat: ' + error.message);
         } else {
-          toast.error('Failed to import chat');
+          toast.error('Impossible d’importer la conversation');
         }
       }
     },

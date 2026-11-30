@@ -46,7 +46,7 @@ export class SyntaxHighlighterClient {
 
         // Reject all pending requests
         this.pendingRequests.forEach(({ reject }) => {
-          reject(new Error('Worker error'));
+          reject(new Error('Erreur du worker'));
         });
         this.pendingRequests.clear();
       });

@@ -123,7 +123,7 @@ describe('StaticComposer', () => {
     it('should use default placeholder', () => {
       const html = generateStaticComposerHTML();
       
-      expect(html).toContain('How can I help you?');
+      expect(html).toContain('Comment puis-je vous aider ?');
     });
   });
 

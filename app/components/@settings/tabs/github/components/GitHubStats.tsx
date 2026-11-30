@@ -62,10 +62,10 @@ function GitHubStatsContent({
             {isLoading ? (
               <>
                 <div className="i-ph:spinner-gap-bold animate-spin w-4 h-4" />
-                <span className="text-bolt-elements-textSecondary">Loading GitHub stats...</span>
+                <span className="text-bolt-elements-textSecondary">Chargement des statistiques GitHub…</span>
               </>
             ) : (
-              <span className="text-bolt-elements-textSecondary">No stats available</span>
+              <span className="text-bolt-elements-textSecondary">Aucune statistique disponible</span>
             )}
           </div>
         </div>
@@ -81,7 +81,7 @@ function GitHubStatsContent({
             <div className="flex items-center gap-2">
               <div className="i-ph:chart-bar w-4 h-4 text-bolt-elements-item-contentAccent" />
               <span className="text-sm font-medium text-bolt-elements-textPrimary">
-                GitHub Stats
+                Statistiques GitHub
                 {isStale && <span className="text-bolt-elements-textTertiary ml-1">(Stale)</span>}
               </span>
             </div>
@@ -99,12 +99,12 @@ function GitHubStatsContent({
                 {isRefreshing ? (
                   <>
                     <div className="i-ph:spinner-gap w-3 h-3 animate-spin" />
-                    Refreshing...
+                    Actualisation…
                   </>
                 ) : (
                   <>
                     <div className="i-ph:arrows-clockwise w-3 h-3" />
-                    Refresh
+                    Actualiser
                   </>
                 )}
               </Button>
@@ -122,7 +122,7 @@ function GitHubStatsContent({
           <div className="space-y-4 mt-4">
             {/* Languages Section */}
             <div className="mb-6">
-              <h4 className="text-sm font-medium text-bolt-elements-textPrimary mb-3">Top Languages</h4>
+              <h4 className="text-sm font-medium text-bolt-elements-textPrimary mb-3">Langages principaux</h4>
               {stats.mostUsedLanguages && stats.mostUsedLanguages.length > 0 ? (
                 <div className="space-y-3">
                   <div className="flex flex-wrap gap-2">
@@ -137,7 +137,7 @@ function GitHubStatsContent({
                     ))}
                   </div>
                   <div className="text-xs text-bolt-elements-textSecondary">
-                    Based on actual codebase size across repositories
+                    Basé sur la taille réelle de votre code dans vos dépôts
                   </div>
                 </div>
               ) : (
@@ -159,40 +159,40 @@ function GitHubStatsContent({
 
             {/* GitHub Overview Summary */}
             <div className="mb-6 p-4 bg-bolt-elements-background-depth-1 rounded-lg border border-bolt-elements-borderColor">
-              <h4 className="text-sm font-medium text-bolt-elements-textPrimary mb-3">GitHub Overview</h4>
+              <h4 className="text-sm font-medium text-bolt-elements-textPrimary mb-3">Vue d’ensemble GitHub</h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="text-center">
                   <div className="text-2xl font-bold text-bolt-elements-textPrimary">
                     {(stats.publicRepos || 0) + (stats.privateRepos || 0)}
                   </div>
-                  <div className="text-xs text-bolt-elements-textSecondary">Total Repositories</div>
+                  <div className="text-xs text-bolt-elements-textSecondary">Total des dépôts</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-bolt-elements-textPrimary">{stats.totalBranches || 0}</div>
-                  <div className="text-xs text-bolt-elements-textSecondary">Total Branches</div>
+                  <div className="text-xs text-bolt-elements-textSecondary">Total des branches</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-bolt-elements-textPrimary">
                     {stats.organizations?.length || 0}
                   </div>
-                  <div className="text-xs text-bolt-elements-textSecondary">Organizations</div>
+                  <div className="text-xs text-bolt-elements-textSecondary">Organisations</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-bolt-elements-textPrimary">
                     {Object.keys(stats.languages).length}
                   </div>
-                  <div className="text-xs text-bolt-elements-textSecondary">Languages Used</div>
+                  <div className="text-xs text-bolt-elements-textSecondary">Langages utilisés</div>
                 </div>
               </div>
             </div>
 
             {/* Activity Summary */}
             <div className="mb-6">
-              <h5 className="text-sm font-medium text-bolt-elements-textPrimary mb-2">Activity Summary</h5>
+              <h5 className="text-sm font-medium text-bolt-elements-textPrimary mb-2">Résumé d’activité</h5>
               <div className="grid grid-cols-4 gap-4">
                 {[
                   {
-                    label: 'Total Branches',
+                    label: 'Total des branches',
                     value: stats.totalBranches || 0,
                     icon: 'i-ph:git-branch',
                     iconColor: 'text-bolt-elements-icon-info',
@@ -233,7 +233,7 @@ function GitHubStatsContent({
             {/* Organizations Section */}
             {stats.organizations && stats.organizations.length > 0 && (
               <div>
-                <h5 className="text-sm font-medium text-bolt-elements-textPrimary mb-2">Organizations</h5>
+                <h5 className="text-sm font-medium text-bolt-elements-textPrimary mb-2">Organisations</h5>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {stats.organizations.map((org) => (
                     <a

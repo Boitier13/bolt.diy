@@ -107,7 +107,7 @@ export class RequestTimeoutError extends ApiError {
 /** The client disconnected mid-body. Not an error worth a stack trace. */
 export class RequestAbortedError extends ApiError {
   constructor() {
-    super('Request cancelled.', { status: 499, code: 'client_closed_request', isRetryable: false });
+    super('Requête annulée.', { status: 499, code: 'client_closed_request', isRetryable: false });
     this.name = 'RequestAbortedError';
   }
 }
@@ -307,7 +307,7 @@ export function toSafeTextStream(stream: ReadableStream<string>): ReadableStream
         controller.enqueue(encoder.encode(value));
       } catch {
         failed = true;
-        logger.error('Streaming provider error');
+        logger.error('Erreur du fournisseur en streaming');
         reader.releaseLock();
         controller.enqueue(
           encoder.encode('Custom error: The AI provider request failed. Check your provider settings and try again.'),
@@ -324,7 +324,7 @@ export function toSafeTextStream(stream: ReadableStream<string>): ReadableStream
 /** Returns a fixed client-safe token-limit response. */
 export function toTokenLimitError(provider: string): ApiError {
   return new ApiError(
-    'Token limit exceeded. Try reducing your request size or using a model with higher token limits.',
+    'Limite de jetons dépassée. Réduisez la taille de votre demande ou utilisez un modèle avec des limites plus élevées.',
     {
       status: 400,
       code: 'token_limit_exceeded',
@@ -411,7 +411,7 @@ export function toApiErrorResponse(error: unknown, fallbackProvider = 'unknown')
     return Response.json(
       {
         error: true,
-        message: 'Request cancelled.',
+        message: 'Requête annulée.',
         statusCode: 499,
         isRetryable: false,
         provider: fallbackProvider,
@@ -420,12 +420,12 @@ export function toApiErrorResponse(error: unknown, fallbackProvider = 'unknown')
     );
   }
 
-  logger.error('Unhandled route error');
+  logger.error('Erreur de route non gérée');
 
   return Response.json(
     {
       error: true,
-      message: 'An unexpected error occurred',
+      message: 'Une erreur inattendue est survenue',
       statusCode: 500,
       isRetryable: true,
       provider: fallbackProvider,

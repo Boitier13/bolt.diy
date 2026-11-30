@@ -23,14 +23,14 @@ async function vercelUserLoader({ request, context }: { request: Request; contex
     }
 
     if (!vercelToken) {
-      return Response.json({ error: 'Vercel token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton Vercel introuvable' }, { status: 401 });
     }
 
     // Make server-side request to Vercel API
     const response = await fetch('https://api.vercel.com/v2/user', {
       headers: {
         Authorization: `Bearer ${vercelToken}`,
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
@@ -101,7 +101,7 @@ async function vercelUserAction({ request, context }: { request: Request; contex
     }
 
     if (!vercelToken) {
-      return Response.json({ error: 'Vercel token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton Vercel introuvable' }, { status: 401 });
     }
 
     if (action === 'get_projects') {
@@ -109,7 +109,7 @@ async function vercelUserAction({ request, context }: { request: Request; contex
       const response = await fetch('https://api.vercel.com/v13/projects', {
         headers: {
           Authorization: `Bearer ${vercelToken}`,
-          'User-Agent': 'bolt.diy-app',
+          'User-Agent': 'boitier-code-app',
         },
       });
 
@@ -141,7 +141,7 @@ async function vercelUserAction({ request, context }: { request: Request; contex
       });
     }
 
-    return Response.json({ error: 'Invalid action' }, { status: 400 });
+    return Response.json({ error: 'Action invalide' }, { status: 400 });
   } catch (error) {
     console.error('Error in Vercel user action:', error);
     return Response.json(

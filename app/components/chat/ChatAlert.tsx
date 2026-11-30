@@ -12,11 +12,11 @@ export default function ChatAlert({ alert, clearAlert, postMessage }: Props) {
   const { description, content, source } = alert;
 
   const isPreview = source === 'preview';
-  const title = isPreview ? 'Preview Error' : 'Terminal Error';
+  const title = isPreview ? 'Preview Error' : 'Erreur du terminal';
 
   const message = isPreview
-    ? 'We encountered an error while running the preview. Would you like Bolt to analyze and help resolve this issue?'
-    : 'We encountered an error while running terminal commands. Would you like Bolt to analyze and help resolve this issue?';
+    ? 'Une erreur est survenue lors de l’exécution de l’aperçu. Voulez-vous que Boitier Code analyse et résolve ce problème ?'
+    : 'Une erreur est survenue lors de l’exécution des commandes du terminal. Voulez-vous que Boitier Code analyse et résolve ce problème ?';
 
   return (
     <AnimatePresence>
@@ -85,7 +85,7 @@ export default function ChatAlert({ alert, clearAlert, postMessage }: Props) {
                   )}
                 >
                   <div className="i-ph:chat-circle-duotone"></div>
-                  Ask Bolt
+                  Demander à Boitier Code
                 </button>
                 <button
                   onClick={clearAlert}
@@ -97,7 +97,7 @@ export default function ChatAlert({ alert, clearAlert, postMessage }: Props) {
                     'text-bolt-elements-button-secondary-text',
                   )}
                 >
-                  Dismiss
+                  Ignorer
                 </button>
               </div>
             </motion.div>

@@ -18,7 +18,7 @@ function decodeTextFile(bytes: Uint8Array): string | null {
 
 async function fetchGitHub(url: string, githubToken: string | undefined, headers: HeadersInit = {}) {
   const requestHeaders = new Headers(headers);
-  requestHeaders.set('User-Agent', 'bolt.diy-app');
+  requestHeaders.set('User-Agent', 'boitier-code-app');
 
   if (githubToken) {
     requestHeaders.set('Authorization', `Bearer ${githubToken}`);
@@ -298,7 +298,7 @@ export async function loader({ request, context }: { request: Request; context: 
   const repo = url.searchParams.get('repo');
 
   if (!repo) {
-    return Response.json({ error: 'Repository name is required' }, { status: 400 });
+    return Response.json({ error: 'Le nom du dépôt est requis' }, { status: 400 });
   }
 
   try {

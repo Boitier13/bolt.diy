@@ -159,7 +159,7 @@ export default function LocalProvidersTab() {
       filteredProviders.forEach((provider) => {
         updateProviderSettings(provider.name, { ...provider.settings, enabled });
       });
-      toast(enabled ? 'All local providers enabled' : 'All local providers disabled');
+      toast(enabled ? 'Tous les fournisseurs locaux activés' : 'Tous les fournisseurs locaux désactivés');
     },
     [filteredProviders, updateProviderSettings, toast],
   );
@@ -309,17 +309,17 @@ export default function LocalProvidersTab() {
               <Cpu className="w-6 h-6 text-purple-500" />
             </div>
             <div>
-              <h2 className="text-2xl font-semibold text-bolt-elements-textPrimary">Local AI Providers</h2>
-              <p className="text-sm text-bolt-elements-textSecondary">Configure and manage your local AI models</p>
+              <h2 className="text-2xl font-semibold text-bolt-elements-textPrimary">Fournisseurs d’IA locaux</h2>
+              <p className="text-sm text-bolt-elements-textSecondary">Configurer et gérer vos modèles d’IA locaux</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-medium text-bolt-elements-textSecondary">Enable All</span>
+              <span className="text-sm font-medium text-bolt-elements-textSecondary">Tout activer</span>
               <Switch
                 checked={categoryEnabled}
                 onCheckedChange={handleToggleCategory}
-                aria-label="Toggle all local providers"
+                aria-label="Activer/désactiver tous les fournisseurs locaux"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -339,7 +339,7 @@ export default function LocalProvidersTab() {
                 className="bg-bolt-elements-background-depth-2 hover:bg-bolt-elements-background-depth-3 border-bolt-elements-borderColor hover:border-purple-500/30 transition-all duration-200 gap-2"
               >
                 <Activity className="w-4 h-4" />
-                Status
+                État
               </Button>
             </div>
           </div>
@@ -365,7 +365,7 @@ export default function LocalProvidersTab() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <PackageOpen className="w-5 h-5 text-purple-500" />
-                        <h3 className="text-lg font-semibold text-bolt-elements-textPrimary">Installed Models</h3>
+                        <h3 className="text-lg font-semibold text-bolt-elements-textPrimary">Modèles installés</h3>
                       </div>
                       <Button
                         variant="outline"
@@ -379,7 +379,7 @@ export default function LocalProvidersTab() {
                         ) : (
                           <RotateCw className="w-4 h-4 mr-2" />
                         )}
-                        Refresh
+                        Actualiser
                       </Button>
                     </div>
                   </CardHeader>
@@ -393,7 +393,9 @@ export default function LocalProvidersTab() {
                     ) : ollamaModels.length === 0 ? (
                       <div className="text-center py-8">
                         <PackageOpen className="w-16 h-16 mx-auto text-bolt-elements-textTertiary mb-4" />
-                        <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">No Models Installed</h3>
+                        <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">
+                          Aucun modèle installé
+                        </h3>
                         <p className="text-sm text-bolt-elements-textSecondary mb-4">
                           Visit{' '}
                           <a
@@ -420,7 +422,7 @@ export default function LocalProvidersTab() {
                             className="flex items-center justify-center gap-2"
                           >
                             <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 flex-shrink-0" />
-                            <span className="flex-1 text-center font-medium">Browse Models</span>
+                            <span className="flex-1 text-center font-medium">Parcourir les modèles</span>
                           </a>
                         </Button>
                       </div>
@@ -447,7 +449,7 @@ export default function LocalProvidersTab() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Monitor className="w-5 h-5 text-blue-500" />
-                        <h3 className="text-lg font-semibold text-bolt-elements-textPrimary">Available Models</h3>
+                        <h3 className="text-lg font-semibold text-bolt-elements-textPrimary">Modèles disponibles</h3>
                       </div>
                       <Button
                         variant="outline"
@@ -461,7 +463,7 @@ export default function LocalProvidersTab() {
                         ) : (
                           <RotateCw className="w-4 h-4 mr-2" />
                         )}
-                        Refresh
+                        Actualiser
                       </Button>
                     </div>
                   </CardHeader>
@@ -475,9 +477,11 @@ export default function LocalProvidersTab() {
                     ) : lmStudioModels.length === 0 ? (
                       <div className="text-center py-8">
                         <Monitor className="w-16 h-16 mx-auto text-bolt-elements-textTertiary mb-4" />
-                        <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">No Models Available</h3>
+                        <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">
+                          Aucun modèle disponible
+                        </h3>
                         <p className="text-sm text-bolt-elements-textSecondary mb-4">
-                          Make sure LM Studio is running with the local server started and CORS enabled.
+                          Assurez-vous que LM Studio est lancé avec le serveur local démarré et CORS activé.
                         </p>
                         <Button
                           variant="outline"
@@ -492,7 +496,7 @@ export default function LocalProvidersTab() {
                             className="flex items-center justify-center gap-2"
                           >
                             <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 flex-shrink-0" />
-                            <span className="flex-1 text-center font-medium">Get LM Studio</span>
+                            <span className="flex-1 text-center font-medium">Obtenir LM Studio</span>
                           </a>
                         </Button>
                       </div>
@@ -543,9 +547,11 @@ export default function LocalProvidersTab() {
           <Card className="bg-bolt-elements-background-depth-2">
             <CardContent className="p-8 text-center">
               <Server className="w-16 h-16 mx-auto text-bolt-elements-textTertiary mb-4" />
-              <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">No Local Providers Available</h3>
+              <h3 className="text-lg font-medium text-bolt-elements-textPrimary mb-2">
+                Aucun fournisseur local disponible
+              </h3>
               <p className="text-sm text-bolt-elements-textSecondary">
-                Local providers will appear here when they're configured in the system.
+                Les fournisseurs locaux apparaîtront ici une fois configurés dans le système.
               </p>
             </CardContent>
           </Card>

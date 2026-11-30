@@ -99,11 +99,11 @@ export function useDeployment<TRepo extends BaseRepository = BaseRepository>(
 
       if (!connection?.token || !connection?.user) {
         toast.error(`Please connect your ${service.getServiceName()} account in Settings > Connections first`);
-        return { success: false, error: 'Not connected' };
+        return { success: false, error: 'Non connecté' };
       }
 
       if (!state.repoName.trim()) {
-        toast.error('Repository name is required');
+        toast.error('Le nom du dépôt est requis');
         return { success: false, error: 'Repository name required' };
       }
 
@@ -131,7 +131,7 @@ export function useDeployment<TRepo extends BaseRepository = BaseRepository>(
 
           if (!confirmOverwrite) {
             setState((prev) => ({ ...prev, isLoading: false }));
-            return { success: false, error: 'User cancelled' };
+            return { success: false, error: 'Utilisateur a annulé' };
           }
 
           repo = existingRepo;
@@ -158,9 +158,9 @@ export function useDeployment<TRepo extends BaseRepository = BaseRepository>(
         return { success: true, repoUrl: repo.url, pushedFiles };
       } catch (error) {
         console.error('Deployment failed:', error);
-        logStore.logError('Deployment failed', { error });
+        logStore.logError('Échec du déploiement', { error });
 
-        const errorMessage = error instanceof Error ? error.message : 'Deployment failed';
+        const errorMessage = error instanceof Error ? error.message : 'Échec du déploiement';
         toast.error(errorMessage);
 
         setState((prev) => ({ ...prev, isLoading: false }));

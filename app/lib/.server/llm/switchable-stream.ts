@@ -33,7 +33,7 @@ export default class SwitchableStream extends TransformStream {
 
   private async _pumpStream() {
     if (!this._currentReader || !this._controller) {
-      throw new Error('Stream is not properly initialized');
+      throw new Error('Le flux n’est pas correctement initialisé');
     }
 
     try {

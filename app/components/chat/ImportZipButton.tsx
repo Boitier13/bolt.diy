@@ -30,7 +30,7 @@ export const ImportZipButton: React.FC<ImportZipButtonProps> = ({ className, imp
       const result = await createChatFromZip(file);
 
       if (result.skippedBinary > 0) {
-        logStore.logWarning('Skipping binary files during ZIP import', {
+        logStore.logWarning('Fichiers binaires ignorés lors de l’import ZIP', {
           zipName: file.name,
           binaryCount: result.skippedBinary,
         });
@@ -59,18 +59,18 @@ export const ImportZipButton: React.FC<ImportZipButtonProps> = ({ className, imp
         await importChat(file.name.replace(/\.zip$/i, ''), result.messages);
       }
 
-      logStore.logSystem('ZIP imported successfully', {
+      logStore.logSystem('ZIP importé avec succès', {
         zipName: file.name,
         textFileCount: result.totalFiles - result.skippedBinary - result.skippedIgnored,
         binaryFileCount: result.skippedBinary,
         ignoredFileCount: result.skippedIgnored,
       });
 
-      toast.success('ZIP imported successfully');
+      toast.success('ZIP importé avec succès');
     } catch (error) {
-      logStore.logError('Failed to import ZIP', error, { zipName: file.name });
+      logStore.logError('Impossible d’importer le ZIP', error, { zipName: file.name });
       console.error('Failed to import ZIP:', error);
-      toast.error(error instanceof Error ? error.message : 'Failed to import ZIP');
+      toast.error(error instanceof Error ? error.message : 'Impossible d’importer le ZIP');
     } finally {
       setIsLoading(false);
       toast.dismiss(loadingToast);
@@ -87,7 +87,7 @@ export const ImportZipButton: React.FC<ImportZipButtonProps> = ({ className, imp
       <input ref={inputRef} type="file" className="hidden" accept=".zip" onChange={handleFileChange} />
       <Button
         onClick={() => inputRef.current?.click()}
-        title="Import ZIP"
+        title="Importer un ZIP"
         variant="default"
         size="lg"
         className={classNames(

@@ -25,7 +25,9 @@ function useBoltHistoryDB() {
         setDb(database || null);
         setIsLoading(false);
       } catch (err) {
-        setError(err instanceof Error ? err : new Error('Unknown error initializing database'));
+        setError(
+          err instanceof Error ? err : new Error('Erreur inconnue lors de l’initialisation de la base de données'),
+        );
         setIsLoading(false);
       }
     };
@@ -161,7 +163,7 @@ export function DataTab() {
         })
         .catch((error) => {
           console.error('Error loading chats:', error);
-          toast.error('Failed to load chats: ' + (error instanceof Error ? error.message : 'Unknown error'));
+          toast.error('Failed to load chats: ' + (error instanceof Error ? error.message : 'Erreur inconnue'));
         });
     }
   }, [db]);
@@ -210,7 +212,7 @@ export function DataTab() {
   const handleDeleteAllAPIKeys = useCallback(() => {
     removeSecureCookie('apiKeys', { path: '/' });
     setShowDeleteAPIKeysConfirm(false);
-    toast.success('All saved API keys were deleted');
+    toast.success('Toutes les clés d’API enregistrées ont été supprimées');
     window.location.reload();
   }, []);
 
@@ -237,8 +239,8 @@ export function DataTab() {
       <ConfirmationDialog
         isOpen={showResetInlineConfirm}
         onClose={() => setShowResetInlineConfirm(false)}
-        title="Reset All Settings?"
-        description="This will reset all your settings to their default values. This action cannot be undone."
+        title="Réinitialiser tous les paramètres ?"
+        description="Cela réinitialisera tous vos paramètres à leurs valeurs par défaut. Cette action est irréversible."
         confirmLabel="Reset Settings"
         cancelLabel="Cancel"
         variant="destructive"
@@ -250,8 +252,8 @@ export function DataTab() {
       <ConfirmationDialog
         isOpen={showDeleteInlineConfirm}
         onClose={() => setShowDeleteInlineConfirm(false)}
-        title="Delete All Chats?"
-        description="This will permanently delete all your chat history. This action cannot be undone."
+        title="Supprimer toutes les conversations ?"
+        description="Cela supprimera définitivement tout votre historique de conversations. Cette action est irréversible."
         confirmLabel="Delete All"
         cancelLabel="Cancel"
         variant="destructive"
@@ -262,8 +264,8 @@ export function DataTab() {
       <ConfirmationDialog
         isOpen={showDeleteAPIKeysConfirm}
         onClose={() => setShowDeleteAPIKeysConfirm(false)}
-        title="Delete All API Keys?"
-        description="This permanently removes API keys saved in this browser. Keys provided through environment variables are not affected."
+        title="Supprimer toutes les clés d’API ?"
+        description="Supprime définitivement les clés d’API enregistrées dans ce navigateur. Les clés fournies par variables d’environnement ne sont pas concernées."
         confirmLabel="Delete All API Keys"
         cancelLabel="Cancel"
         variant="destructive"
@@ -274,7 +276,7 @@ export function DataTab() {
       <SelectionDialog
         isOpen={showSettingsSelection}
         onClose={() => setShowSettingsSelection(false)}
-        title="Select Settings to Export"
+        title="Sélectionner les paramètres à exporter"
         items={settingsCategories}
         onConfirm={(selectedIds) => {
           handleExportSelectedSettings(selectedIds);
@@ -287,7 +289,7 @@ export function DataTab() {
       <SelectionDialog
         isOpen={showChatsSelection}
         onClose={() => setShowChatsSelection(false)}
-        title="Select Chats to Export"
+        title="Sélectionner les conversations à exporter"
         items={chatItems}
         onConfirm={(selectedIds) => {
           handleExportSelectedChats(selectedIds);
@@ -298,11 +300,11 @@ export function DataTab() {
 
       {/* Chats Section */}
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-bolt-elements-textPrimary">Chats</h2>
+        <h2 className="text-xl font-semibold mb-4 text-bolt-elements-textPrimary">Conversations</h2>
         {dbLoading ? (
           <div className="flex items-center justify-center p-4">
             <div className="i-ph-spinner-gap-bold animate-spin w-6 h-6 mr-2" />
-            <span>Loading chats database...</span>
+            <span>Chargement de la base de données des conversations…</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -313,10 +315,10 @@ export function DataTab() {
                     <div className="i-ph-download-duotone w-5 h-5" />
                   </motion.div>
                   <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                    Export All Chats
+                    Exporter toutes les conversations
                   </CardTitle>
                 </div>
-                <CardDescription>Export all your chats to a JSON file.</CardDescription>
+                <CardDescription>Exporter toutes vos conversations dans un fichier JSON.</CardDescription>
               </CardHeader>
               <CardFooter>
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -324,7 +326,7 @@ export function DataTab() {
                     onClick={async () => {
                       try {
                         if (!db) {
-                          toast.error('Database not available');
+                          toast.error('Base de données indisponible');
                           return;
                         }
 
@@ -343,7 +345,7 @@ export function DataTab() {
                       } catch (error) {
                         console.error('Error exporting chats:', error);
                         toast.error(
-                          `Failed to export chats: ${error instanceof Error ? error.message : 'Unknown error'}`,
+                          `Failed to export chats: ${error instanceof Error ? error.message : 'Erreur inconnue'}`,
                         );
                       }
                     }}
@@ -358,12 +360,12 @@ export function DataTab() {
                     {isExporting ? (
                       <>
                         <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                        Exporting...
+                        Export en cours…
                       </>
                     ) : availableChats.length === 0 ? (
                       'No Chats to Export'
                     ) : (
-                      'Export All'
+                      'Tout exporter'
                     )}
                   </Button>
                 </motion.div>
@@ -377,10 +379,10 @@ export function DataTab() {
                     <div className="i-ph:list-checks w-5 h-5" />
                   </motion.div>
                   <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                    Export Selected Chats
+                    Exporter les conversations sélectionnées
                   </CardTitle>
                 </div>
-                <CardDescription>Choose specific chats to export.</CardDescription>
+                <CardDescription>Choisis les conversations à exporter.</CardDescription>
               </CardHeader>
               <CardFooter>
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -397,10 +399,10 @@ export function DataTab() {
                     {isExporting ? (
                       <>
                         <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                        Exporting...
+                        Export en cours…
                       </>
                     ) : (
-                      'Select Chats'
+                      'Sélectionner les conversations'
                     )}
                   </Button>
                 </motion.div>
@@ -414,10 +416,10 @@ export function DataTab() {
                     <div className="i-ph-upload-duotone w-5 h-5" />
                   </motion.div>
                   <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                    Import Chats
+                    Importer des conversations
                   </CardTitle>
                 </div>
-                <CardDescription>Import chats from a JSON file.</CardDescription>
+                <CardDescription>Importer des conversations depuis un fichier JSON.</CardDescription>
               </CardHeader>
               <CardFooter>
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -434,7 +436,7 @@ export function DataTab() {
                     {isImporting ? (
                       <>
                         <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                        Importing...
+                        Import en cours…
                       </>
                     ) : (
                       'Import Chats'
@@ -449,7 +451,7 @@ export function DataTab() {
 
       {/* Settings Section */}
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-bolt-elements-textPrimary">Settings</h2>
+        <h2 className="text-xl font-semibold mb-4 text-bolt-elements-textPrimary">Paramètres</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <Card className="bg-bolt-elements-background-depth-2 transition-colors hover:bg-bolt-elements-background-depth-3">
             <CardHeader>
@@ -458,10 +460,10 @@ export function DataTab() {
                   <div className="i-ph-download-duotone w-5 h-5" />
                 </motion.div>
                 <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                  Export All Settings
+                  Exporter tous les paramètres
                 </CardTitle>
               </div>
-              <CardDescription>Export all your settings to a JSON file.</CardDescription>
+              <CardDescription>Exporter tous vos paramètres dans un fichier JSON.</CardDescription>
             </CardHeader>
             <CardFooter>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -478,10 +480,10 @@ export function DataTab() {
                   {isExporting ? (
                     <>
                       <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                      Exporting...
+                      Export en cours…
                     </>
                   ) : (
-                    'Export All'
+                    'Tout exporter'
                   )}
                 </Button>
               </motion.div>
@@ -495,10 +497,10 @@ export function DataTab() {
                   <div className="i-ph:funnel-duotone w-5 h-5" />
                 </motion.div>
                 <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                  Export Selected Settings
+                  Exporter les paramètres sélectionnés
                 </CardTitle>
               </div>
-              <CardDescription>Choose specific settings to export.</CardDescription>
+              <CardDescription>Choisis les paramètres à exporter.</CardDescription>
             </CardHeader>
             <CardFooter>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -515,10 +517,10 @@ export function DataTab() {
                   {isExporting ? (
                     <>
                       <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                      Exporting...
+                      Export en cours…
                     </>
                   ) : (
-                    'Select Settings'
+                    'Sélectionner les paramètres'
                   )}
                 </Button>
               </motion.div>
@@ -532,10 +534,10 @@ export function DataTab() {
                   <div className="i-ph-upload-duotone w-5 h-5" />
                 </motion.div>
                 <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                  Import Settings
+                  Importer des paramètres
                 </CardTitle>
               </div>
-              <CardDescription>Import settings from a JSON file.</CardDescription>
+              <CardDescription>Importer des paramètres depuis un fichier JSON.</CardDescription>
             </CardHeader>
             <CardFooter>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -552,7 +554,7 @@ export function DataTab() {
                   {isImporting ? (
                     <>
                       <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                      Importing...
+                      Import en cours…
                     </>
                   ) : (
                     'Import Settings'
@@ -566,7 +568,7 @@ export function DataTab() {
 
       {/* API Keys Section */}
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-bolt-elements-textPrimary">API Keys</h2>
+        <h2 className="text-xl font-semibold mb-4 text-bolt-elements-textPrimary">Clés d’API</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <Card className="bg-bolt-elements-background-depth-2 transition-colors hover:bg-bolt-elements-background-depth-3">
             <CardHeader>
@@ -575,10 +577,10 @@ export function DataTab() {
                   <div className="i-ph-file-text-duotone w-5 h-5" />
                 </motion.div>
                 <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                  Download Template
+                  Télécharger le modèle
                 </CardTitle>
               </div>
-              <CardDescription>Download a template file for your API keys.</CardDescription>
+              <CardDescription>Télécharger un fichier modèle pour vos clés d’API.</CardDescription>
             </CardHeader>
             <CardFooter>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -595,7 +597,7 @@ export function DataTab() {
                   {isDownloadingTemplate ? (
                     <>
                       <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                      Downloading...
+                      Téléchargement…
                     </>
                   ) : (
                     'Download'
@@ -612,10 +614,10 @@ export function DataTab() {
                   <div className="i-ph-upload-duotone w-5 h-5" />
                 </motion.div>
                 <CardTitle className="text-lg group-hover:text-bolt-elements-item-contentAccent transition-colors">
-                  Import API Keys
+                  Importer des clés d’API
                 </CardTitle>
               </div>
-              <CardDescription>Import API keys from a JSON file.</CardDescription>
+              <CardDescription>Importer des clés d’API depuis un fichier JSON.</CardDescription>
             </CardHeader>
             <CardFooter>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full">
@@ -632,7 +634,7 @@ export function DataTab() {
                   {isImportingKeys ? (
                     <>
                       <div className="i-ph-spinner-gap-bold animate-spin w-4 h-4 mr-2" />
-                      Importing...
+                      Import en cours…
                     </>
                   ) : (
                     'Import Keys'
@@ -652,9 +654,9 @@ export function DataTab() {
             <CardHeader>
               <div className="flex items-center mb-2">
                 <div className="i-ph-trash-duotone w-5 h-5 text-red-500 dark:text-red-400 mr-2" />
-                <CardTitle className="text-lg">Delete All Chats</CardTitle>
+                <CardTitle className="text-lg">Supprimer toutes les conversations</CardTitle>
               </div>
-              <CardDescription>Permanently delete all your chat history.</CardDescription>
+              <CardDescription>Supprime définitivement tout votre historique de conversations.</CardDescription>
             </CardHeader>
             <CardFooter>
               <Button
@@ -673,9 +675,9 @@ export function DataTab() {
             <CardHeader>
               <div className="flex items-center mb-2">
                 <div className="i-ph-arrow-counter-clockwise-duotone w-5 h-5 text-red-500 dark:text-red-400 mr-2" />
-                <CardTitle className="text-lg">Reset All Settings</CardTitle>
+                <CardTitle className="text-lg">Réinitialiser tous les paramètres</CardTitle>
               </div>
-              <CardDescription>Restore all settings to their default values.</CardDescription>
+              <CardDescription>Restaurer tous les paramètres à leurs valeurs par défaut.</CardDescription>
             </CardHeader>
             <CardFooter>
               <Button
@@ -694,10 +696,11 @@ export function DataTab() {
             <CardHeader>
               <div className="flex items-center mb-2">
                 <div className="i-ph-key-duotone w-5 h-5 text-red-500 dark:text-red-400 mr-2" />
-                <CardTitle className="text-lg">Delete All API Keys</CardTitle>
+                <CardTitle className="text-lg">Supprimer toutes les clés d’API</CardTitle>
               </div>
               <CardDescription>
-                Remove API keys saved in this browser. Environment keys are not affected.
+                Supprimer les clés d’API enregistrées dans ce navigateur. Les clés d’environnement ne sont pas
+                concernées.
               </CardDescription>
             </CardHeader>
             <CardFooter>
@@ -707,7 +710,7 @@ export function DataTab() {
                 size="sm"
                 className="w-full justify-center"
               >
-                Delete All API Keys
+                Supprimer toutes les clés d’API
               </Button>
             </CardFooter>
           </Card>

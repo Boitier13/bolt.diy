@@ -72,7 +72,7 @@ export default function NetlifyConnection() {
   // Add site actions
   const siteActions: SiteAction[] = [
     {
-      name: 'Clear Cache',
+      name: 'Vider le cache',
       icon: ArrowPathIcon,
       action: async (siteId: string) => {
         try {
@@ -87,7 +87,7 @@ export default function NetlifyConnection() {
             const errorText = await siteResponse.text();
 
             if (siteResponse.status === 404) {
-              toast.error('Site not found. This may be a free account limitation.');
+              toast.error('Site introuvable. Cela peut être une limite du compte gratuit.');
               return;
             }
 
@@ -114,11 +114,13 @@ export default function NetlifyConnection() {
             });
 
             if (buildResponse.ok) {
-              toast.success('Build triggered with cache clear');
+              toast.success('Build déclenché avec purge du cache');
               return;
             } else if (buildResponse.status === 422) {
               // Often indicates free account limitation
-              toast.warning('Build trigger failed. This feature may not be available on free accounts.');
+              toast.warning(
+                'Échec du déclenchement du build. Cette fonctionnalité est peut-être indisponible avec un compte gratuit.',
+              );
               return;
             }
           }
@@ -134,9 +136,13 @@ export default function NetlifyConnection() {
           if (!cacheResponse.ok) {
             if (cacheResponse.status === 404) {
               if (isFreeAccount) {
-                toast.warning('Cache purge not available on free accounts. Try triggering a build instead.');
+                toast.warning(
+                  'Purge du cache indisponible avec un compte gratuit. Essayez de déclencher un build à la place.',
+                );
               } else {
-                toast.error('Cache purge endpoint not found. This feature may not be available.');
+                toast.error(
+                  'Point d’accès de purge du cache introuvable. Cette fonctionnalité est peut-être indisponible.',
+                );
               }
 
               return;
@@ -146,9 +152,9 @@ export default function NetlifyConnection() {
             throw new Error(`Cache purge failed: ${errorText}`);
           }
 
-          toast.success('Site cache cleared successfully');
+          toast.success('Cache du site vidé avec succès');
         } catch (err: unknown) {
-          const error = err instanceof Error ? err.message : 'Unknown error';
+          const error = err instanceof Error ? err.message : 'Erreur inconnue';
           toast.error(`Failed to clear site cache: ${error}`);
         }
       },
@@ -166,7 +172,7 @@ export default function NetlifyConnection() {
           });
 
           if (!siteResponse.ok) {
-            throw new Error('Failed to get site details');
+            throw new Error('Impossible de récupérer les détails du site');
           }
 
           const siteData = (await siteResponse.json()) as any;
@@ -186,20 +192,20 @@ export default function NetlifyConnection() {
             if (isFreeAccount) {
               toast.info('Environment variables management is limited on free accounts');
             } else {
-              toast.info('Site has no environment variables configured');
+              toast.info('Le site n’a aucune variable d’environnement configurée');
             }
           } else {
             const errorText = await envResponse.text();
             toast.error(`Failed to load environment variables: ${errorText}`);
           }
         } catch (err: unknown) {
-          const error = err instanceof Error ? err.message : 'Unknown error';
+          const error = err instanceof Error ? err.message : 'Erreur inconnue';
           toast.error(`Failed to load environment variables: ${error}`);
         }
       },
     },
     {
-      name: 'Trigger Build',
+      name: 'Déclencher le build',
       icon: RocketLaunchIcon,
       action: async (siteId: string) => {
         try {
@@ -218,13 +224,13 @@ export default function NetlifyConnection() {
           const buildData = (await buildResponse.json()) as any;
           toast.success(`Build triggered successfully! ID: ${buildData.id}`);
         } catch (err: unknown) {
-          const error = err instanceof Error ? err.message : 'Unknown error';
+          const error = err instanceof Error ? err.message : 'Erreur inconnue';
           toast.error(`Failed to trigger build: ${error}`);
         }
       },
     },
     {
-      name: 'View Functions',
+      name: 'Voir les fonctions',
       icon: CodeBracketIcon,
       action: async (siteId: string) => {
         try {
@@ -236,7 +242,7 @@ export default function NetlifyConnection() {
           });
 
           if (!siteResponse.ok) {
-            throw new Error('Failed to get site details');
+            throw new Error('Impossible de récupérer les détails du site');
           }
 
           const siteData = (await siteResponse.json()) as any;
@@ -255,20 +261,20 @@ export default function NetlifyConnection() {
             if (isFreeAccount) {
               toast.info('Functions may be limited or unavailable on free accounts');
             } else {
-              toast.info('Site has no serverless functions');
+              toast.info('Le site n’a pas de fonctions serverless');
             }
           } else {
             const errorText = await functionsResponse.text();
             toast.error(`Failed to load functions: ${errorText}`);
           }
         } catch (err: unknown) {
-          const error = err instanceof Error ? err.message : 'Unknown error';
+          const error = err instanceof Error ? err.message : 'Erreur inconnue';
           toast.error(`Failed to load functions: ${error}`);
         }
       },
     },
     {
-      name: 'Site Analytics',
+      name: 'Statistiques du site',
       icon: ChartBarIcon,
       action: async (siteId: string) => {
         try {
@@ -280,7 +286,7 @@ export default function NetlifyConnection() {
           });
 
           if (!siteResponse.ok) {
-            throw new Error('Failed to get site details');
+            throw new Error('Impossible de récupérer les détails du site');
           }
 
           const siteData = (await siteResponse.json()) as any;
@@ -295,10 +301,12 @@ export default function NetlifyConnection() {
 
           if (analyticsResponse.ok) {
             await analyticsResponse.json(); // Analytics data received
-            toast.success('Site analytics loaded successfully');
+            toast.success('Statistiques du site chargées avec succès');
           } else if (analyticsResponse.status === 404) {
             if (isFreeAccount) {
-              toast.info('Analytics not available on free accounts. Showing basic site info instead.');
+              toast.info(
+                'Statistiques indisponibles avec un compte gratuit. Affichage des informations de base à la place.',
+              );
             }
 
             // Fallback to basic site info
@@ -316,7 +324,7 @@ export default function NetlifyConnection() {
             }
           }
         } catch (err: unknown) {
-          const error = err instanceof Error ? err.message : 'Unknown error';
+          const error = err instanceof Error ? err.message : 'Erreur inconnue';
           toast.error(`Failed to load site analytics: ${error}`);
         }
       },
@@ -337,10 +345,10 @@ export default function NetlifyConnection() {
             throw new Error('Failed to delete site');
           }
 
-          toast.success('Site deleted successfully');
+          toast.success('Site supprimé avec succès');
           fetchNetlifyStats(connection.token);
         } catch (err: unknown) {
-          const error = err instanceof Error ? err.message : 'Unknown error';
+          const error = err instanceof Error ? err.message : 'Erreur inconnue';
           toast.error(`Failed to delete site: ${error}`);
         }
       },
@@ -373,7 +381,7 @@ export default function NetlifyConnection() {
       toast.success(`Deploy ${action}ed successfully`);
       fetchNetlifyStats(connection.token);
     } catch (err: unknown) {
-      const error = err instanceof Error ? err.message : 'Unknown error';
+      const error = err instanceof Error ? err.message : 'Erreur inconnue';
       toast.error(`Failed to ${action} deploy: ${error}`);
     } finally {
       setIsActionLoading(false);
@@ -436,7 +444,7 @@ export default function NetlifyConnection() {
       fetchNetlifyStats(tokenInput);
     } catch (error) {
       console.error('Error connecting to Netlify:', error);
-      toast.error(`Failed to connect to Netlify: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      toast.error(`Failed to connect to Netlify: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
     } finally {
       setIsConnecting(false);
       setTokenInput('');
@@ -452,7 +460,7 @@ export default function NetlifyConnection() {
 
     // Update the store
     updateNetlifyConnection({ user: null, token: '' });
-    toast.success('Disconnected from Netlify');
+    toast.success('Déconnecté de Netlify');
   };
 
   const fetchNetlifyStats = async (token: string) => {
@@ -527,7 +535,7 @@ export default function NetlifyConnection() {
       toast.success('Netlify stats updated');
     } catch (error) {
       console.error('Error fetching Netlify stats:', error);
-      toast.error(`Failed to fetch Netlify stats: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      toast.error(`Failed to fetch Netlify stats: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
     } finally {
       setFetchingStats(false);
     }
@@ -546,7 +554,7 @@ export default function NetlifyConnection() {
               <div className="flex items-center gap-2">
                 <div className="i-ph:chart-bar w-4 h-4 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
                 <span className="text-sm font-medium text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary">
-                  Netlify Stats
+                  Statistiques Netlify
                 </span>
               </div>
               <div
@@ -590,7 +598,7 @@ export default function NetlifyConnection() {
                     <div className="flex items-center justify-between mb-4">
                       <h4 className="text-sm font-medium flex items-center gap-2 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary">
                         <BuildingLibraryIcon className="h-4 w-4 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
-                        Your Sites
+                        Vos sites
                       </h4>
                       <Button
                         variant="outline"
@@ -721,7 +729,7 @@ export default function NetlifyConnection() {
                       <div className="flex items-center justify-between mb-3">
                         <h4 className="text-sm font-medium flex items-center gap-2 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary">
                           <BuildingLibraryIcon className="h-4 w-4 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
-                          Recent Deployments
+                          Déploiements récents
                         </h4>
                       </div>
                       <div className="space-y-2">
@@ -789,7 +797,7 @@ export default function NetlifyConnection() {
                                 className="flex items-center gap-1 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary"
                               >
                                 <BuildingLibraryIcon className="h-4 w-4 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
-                                Publish
+                                Publier
                               </Button>
                               {deploy.state === 'ready' ? (
                                 <Button
@@ -800,7 +808,7 @@ export default function NetlifyConnection() {
                                   className="flex items-center gap-1 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary"
                                 >
                                   <LockClosedIcon className="h-4 w-4 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
-                                  Lock
+                                  Verrouiller
                                 </Button>
                               ) : (
                                 <Button
@@ -811,7 +819,7 @@ export default function NetlifyConnection() {
                                   className="flex items-center gap-1 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary"
                                 >
                                   <LockOpenIcon className="h-4 w-4 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
-                                  Unlock
+                                  Déverrouiller
                                 </Button>
                               )}
                             </div>
@@ -825,7 +833,7 @@ export default function NetlifyConnection() {
                       <div className="flex items-center justify-between mb-3">
                         <h4 className="text-sm font-medium flex items-center gap-2 text-bolt-elements-textPrimary dark:text-bolt-elements-textPrimary">
                           <CodeBracketIcon className="h-4 w-4 text-bolt-elements-item-contentAccent dark:text-bolt-elements-item-contentAccent" />
-                          Recent Builds
+                          Builds récents
                         </h4>
                       </div>
                       <div className="space-y-2">
@@ -886,20 +894,20 @@ export default function NetlifyConnection() {
             <div className="text-[#00AD9F]">
               <NetlifyLogo />
             </div>
-            <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Netlify Connection</h2>
+            <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Connexion Netlify</h2>
           </div>
         </div>
 
         {!connection.user ? (
           <div className="mt-4">
             <label className="block text-sm text-bolt-elements-textSecondary dark:text-bolt-elements-textSecondary mb-2">
-              API Token
+              Jeton d’API
             </label>
             <input
               type="password"
               value={tokenInput}
               onChange={(e) => setTokenInput(e.target.value)}
-              placeholder="Enter your Netlify API token"
+              placeholder="Saisissez votre jeton d’API Netlify"
               className={classNames(
                 'w-full px-3 py-2 rounded-lg text-sm',
                 'bg-[#F8F8F8] dark:bg-[#1A1A1A]',
@@ -916,7 +924,7 @@ export default function NetlifyConnection() {
                 rel="noopener noreferrer"
                 className="text-bolt-elements-borderColorActive hover:underline inline-flex items-center gap-1"
               >
-                Get your token
+                Obtenez votre jeton
                 <div className="i-ph:arrow-square-out w-4 h-4" />
               </a>
             </div>
@@ -941,12 +949,12 @@ export default function NetlifyConnection() {
                 {isConnecting ? (
                   <>
                     <div className="i-ph:spinner-gap animate-spin" />
-                    Connecting...
+                    Connexion…
                   </>
                 ) : (
                   <>
                     <div className="i-ph:plug-charging w-4 h-4" />
-                    Connect
+                    Se connecter
                   </>
                 )}
               </button>
@@ -959,7 +967,7 @@ export default function NetlifyConnection() {
                 }}
                 className="px-3 py-2 rounded-lg text-xs bg-blue-500 text-white hover:bg-blue-600"
               >
-                Test Auto-Connect
+                Tester l’auto-connexion
               </button>
             </div>
           </div>
@@ -975,11 +983,11 @@ export default function NetlifyConnection() {
                 )}
               >
                 <div className="i-ph:plug w-4 h-4" />
-                Disconnect
+                Se déconnecter
               </button>
               <span className="text-sm text-bolt-elements-textSecondary flex items-center gap-1">
                 <div className="i-ph:check-circle w-4 h-4 text-green-500" />
-                Connected to Netlify
+                Connecté à Netlify
               </span>
             </div>
             {renderStats()}

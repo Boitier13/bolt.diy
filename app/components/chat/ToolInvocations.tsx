@@ -294,7 +294,7 @@ const ToolResultsList = memo(({ toolInvocations, toolCallAnnotations, theme }: T
                     <div className="i-ph:check"></div>
                   </div>
                 )}
-                <div className="text-bolt-elements-textSecondary text-xs">Server:</div>
+                <div className="text-bolt-elements-textSecondary text-xs">Serveur :</div>
                 <div className="text-bolt-elements-textPrimary font-semibold">{annotation?.serverName}</div>
               </div>
 
@@ -306,11 +306,11 @@ const ToolResultsList = memo(({ toolInvocations, toolCallAnnotations, theme }: T
                   Description:{' '}
                   <span className="text-bolt-elements-textPrimary font-semibold">{annotation?.toolDescription}</span>
                 </div>
-                <div className="text-bolt-elements-textSecondary text-xs mb-1">Parameters:</div>
+                <div className="text-bolt-elements-textSecondary text-xs mb-1">Paramètres :</div>
                 <div className="bg-[#FAFAFA] dark:bg-[#0A0A0A] p-3 rounded-md">
                   <JsonCodeBlock className="mb-0" code={JSON.stringify(getToolInput(tool))} theme={theme} />
                 </div>
-                <div className="text-bolt-elements-textSecondary text-xs mt-3 mb-1">Result:</div>
+                <div className="text-bolt-elements-textSecondary text-xs mt-3 mb-1">Résultat :</div>
                 <div className="bg-[#FAFAFA] dark:bg-[#0A0A0A] p-3 rounded-md">
                   <JsonCodeBlock className="mb-0" code={JSON.stringify(getToolOutput(tool))} theme={theme} />
                 </div>
@@ -485,7 +485,7 @@ const ToolCallsList = memo(
                       {activityLabel(toolName, getToolInput(tool), getToolOutput(tool), displayState)}
                     </span>
                     {state === 'input-available' && !fullAccess && !isServerAgentTool(toolName) && (
-                      <span className="shrink-0 text-xs text-bolt-elements-textTertiary">Awaiting approval</span>
+                      <span className="shrink-0 text-xs text-bolt-elements-textTertiary">En attente d’approbation</span>
                     )}
                   </div>
                   {error && <p className="ml-7 mt-1 break-words text-xs text-red-500">{error}</p>}
@@ -508,7 +508,7 @@ function activityLabel(toolName: string, rawInput: unknown, rawOutput?: unknown,
 
   if (state === 'output-error') {
     if (toolName === 'agent_complete') {
-      return output.blocked === true ? 'Task blocked' : 'Completion criteria not met';
+      return output.blocked === true ? 'Tâche bloquée' : 'Critères de complétion non remplis';
     }
 
     const command = input.command ?? output.command;
@@ -533,16 +533,16 @@ function activityLabel(toolName: string, rawInput: unknown, rawOutput?: unknown,
       return 'Plan and completion criteria recorded';
     case 'agent_complete':
       return output.blocked === true
-        ? 'Task blocked'
+        ? 'Tâche bloquée'
         : output.completed === true
-          ? 'Completion criteria checked'
-          : 'Checking completion criteria';
+          ? 'Critères de complétion vérifiés'
+          : 'Vérification des critères de complétion';
     case 'project_read_file':
       return `Read ${shortPath || 'project file'}`;
     case 'project_list_paths':
       return 'Listed project files';
     case 'project_search_content':
-      return 'Searched project files';
+      return 'Fichiers du projet recherchés';
     case 'project_find_related_files':
       return `Found related files${shortPath ? ` for ${shortPath}` : ''}`;
     case 'project_write_file':
@@ -558,14 +558,14 @@ function activityLabel(toolName: string, rawInput: unknown, rawOutput?: unknown,
       return `${state === 'process-running' ? 'Started' : state === 'output-available' ? 'Finished' : 'Running'} ${typeof input.command === 'string' ? input.command : 'project command'}`;
     case 'project_get_process_output':
       return state === 'process-running'
-        ? 'Command is still running'
+        ? 'La commande est toujours en cours'
         : state === 'output-available'
-          ? 'Command finished'
-          : 'Checking command output';
+          ? 'Commande terminée'
+          : 'Vérification de la sortie de la commande';
     case 'project_stop_process':
       return 'Stopping command';
     case 'web_search':
-      return 'Searching the web';
+      return 'Recherche sur le web';
     case 'web_fetch':
       return 'Opening a web page';
     default:
@@ -594,14 +594,14 @@ function AgentPlanDetails({ tool }: { tool: AnyPart }) {
 
   return (
     <details className="ml-7 mt-1 text-xs text-bolt-elements-textSecondary">
-      <summary className="cursor-pointer">View plan and completion criteria</summary>
+      <summary className="cursor-pointer">Voir le plan et les critères de validation</summary>
       <p className="mt-2">{plan.goal}</p>
       <ol className="mt-2 list-decimal space-y-1 pl-4">
         {plan.steps.map((step, index) => (
           <li key={index}>{step}</li>
         ))}
       </ol>
-      <p className="mt-2 font-medium">Completion criteria</p>
+      <p className="mt-2 font-medium">Critères de complétion</p>
       <ul className="mt-1 list-disc space-y-1 pl-4">
         {plan.criteria.map((criterion) => (
           <li key={criterion.id}>{criterion.description}</li>
@@ -682,7 +682,7 @@ function ToolActivityRow({
           {activityLabel(name, getToolInput(tool), getToolOutput(tool), displayState)}
         </span>
         {state === 'input-available' && !fullAccess && !isServerAgentTool(name) && (
-          <span className="shrink-0 text-xs text-bolt-elements-textTertiary">Approval needed</span>
+          <span className="shrink-0 text-xs text-bolt-elements-textTertiary">Approbation requise</span>
         )}
       </div>
       {getToolDisplayError(tool) && (

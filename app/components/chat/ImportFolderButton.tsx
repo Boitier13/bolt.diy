@@ -27,7 +27,7 @@ export const ImportFolderButton: React.FC<ImportFolderButtonProps> = ({ classNam
 
     if (filteredFiles.length === 0) {
       const error = new Error('No valid files found');
-      logStore.logError('File import failed - no valid files', error, { folderName: 'Unknown Folder' });
+      logStore.logError('File import failed - no valid files', error, { folderName: 'Dossier inconnu' });
       toast.error('No files found in the selected folder');
 
       return;
@@ -46,7 +46,7 @@ export const ImportFolderButton: React.FC<ImportFolderButtonProps> = ({ classNam
       return;
     }
 
-    const folderName = filteredFiles[0]?.webkitRelativePath.split('/')[0] || 'Unknown Folder';
+    const folderName = filteredFiles[0]?.webkitRelativePath.split('/')[0] || 'Dossier inconnu';
     setIsLoading(true);
 
     const loadingToast = toast.loading(`Importing ${folderName}...`);
@@ -87,16 +87,16 @@ export const ImportFolderButton: React.FC<ImportFolderButtonProps> = ({ classNam
         await importChat(folderName, [...messages]);
       }
 
-      logStore.logSystem('Folder imported successfully', {
+      logStore.logSystem('Dossier importé avec succès', {
         folderName,
         textFileCount: textFiles.length,
         binaryFileCount: binaryFilePaths.length,
       });
-      toast.success('Folder imported successfully');
+      toast.success('Dossier importé avec succès');
     } catch (error) {
-      logStore.logError('Failed to import folder', error, { folderName });
+      logStore.logError('Impossible d’importer le dossier', error, { folderName });
       console.error('Failed to import folder:', error);
-      toast.error('Failed to import folder');
+      toast.error('Impossible d’importer le dossier');
     } finally {
       setIsLoading(false);
       toast.dismiss(loadingToast);
@@ -120,7 +120,7 @@ export const ImportFolderButton: React.FC<ImportFolderButtonProps> = ({ classNam
           const input = document.getElementById('folder-import');
           input?.click();
         }}
-        title="Import Folder"
+        title="Importer un dossier"
         variant="default"
         size="lg"
         className={classNames(

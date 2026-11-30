@@ -271,7 +271,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
             className="bg-transparent text-accent-500 pointer-auto"
             onClick={() => props.setSelectedElement?.(null)}
           >
-            Clear
+            Effacer
           </button>
         </div>
       )}
@@ -345,7 +345,11 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
             minHeight: props.TEXTAREA_MIN_HEIGHT,
             maxHeight: props.TEXTAREA_MAX_HEIGHT,
           }}
-          placeholder={props.chatMode === 'build' ? 'How can Bolt help you today?' : 'What would you like to discuss?'}
+          placeholder={
+            props.chatMode === 'build'
+              ? 'Comment Boitier Code peut-il vous aider aujourd’hui ?'
+              : 'De quoi voulez-vous parler ?'
+          }
           translate="no"
         />
         <ClientOnly>
@@ -383,7 +387,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
                      * Trigger the design dialog by programmatically clicking the hidden button
                      * This is a workaround since ColorSchemeDialog manages its own state
                      */
-                    const designButton = document.querySelector('[title="Design Palette"]') as HTMLButtonElement;
+                    const designButton = document.querySelector('[title="Palette de design"]') as HTMLButtonElement;
                     designButton?.click();
                   }}
                   onEnhancePrompt={() => {
@@ -417,7 +421,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
-                  title={props.chatMode === 'discuss' ? 'Discuss Mode' : 'Agent Mode'}
+                  title={props.chatMode === 'discuss' ? 'Discuss Mode' : 'Mode Agent'}
                   className={classNames(
                     'transition-all flex items-center gap-1 rounded-md px-1.5 py-1 text-xs',
                     props.chatMode === 'discuss'
@@ -430,7 +434,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
                   {props.chatMode === 'discuss' ? (
                     <>
                       <div className="i-ph:chats text-lg" />
-                      <span>Discuss</span>
+                      <span>Discuter</span>
                     </>
                   ) : (
                     <>
@@ -469,7 +473,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
                     <div className="i-ph:robot text-lg" />
                     <div className="flex flex-col">
                       <span>Agent</span>
-                      <span className="text-xs text-bolt-elements-textSecondary">Plans & uses tools</span>
+                      <span className="text-xs text-bolt-elements-textSecondary">Planifie et utilise des outils</span>
                     </div>
                   </DropdownMenu.Item>
                   <DropdownMenu.Item
@@ -489,15 +493,15 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
                   >
                     <div className="i-ph:chats text-lg" />
                     <div className="flex flex-col">
-                      <span>Discuss</span>
-                      <span className="text-xs text-bolt-elements-textSecondary">Chat without tools</span>
+                      <span>Discuter</span>
+                      <span className="text-xs text-bolt-elements-textSecondary">Discussion sans outils</span>
                     </div>
                   </DropdownMenu.Item>
                 </DropdownMenu.Content>
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
             <IconButton
-              title="Model Settings"
+              title="Paramètres du modèle"
               className={classNames('transition-all flex items-center gap-1', {
                 'bg-bolt-elements-item-backgroundAccent text-bolt-elements-item-contentAccent':
                   props.isModelSettingsCollapsed,
@@ -512,7 +516,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
                   {props.model && props.model.length > 25 ? `${props.model.slice(0, 22)}...` : props.model}
                 </span>
               ) : (
-                <span className="text-xs">Model Settings</span>
+                <span className="text-xs">Paramètres du modèle</span>
               )}
               <div className={`i-ph:caret-${props.isModelSettingsCollapsed ? 'right' : 'down'} text-lg`} />
             </IconButton>

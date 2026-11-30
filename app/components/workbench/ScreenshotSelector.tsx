@@ -194,7 +194,7 @@ export const ScreenshotSelector = memo(
               const file = new File([blob], 'screenshot.png', { type: 'image/png' });
               setUploadedFiles([...uploadedFiles, file]);
               setImageDataList([...imageDataList, base64Image]);
-              toast.success('Screenshot captured and added to chat');
+              toast.success('Capture d’écran capturée et ajoutée à la conversation');
             } else {
               toast.error('Could not add screenshot to chat');
             }

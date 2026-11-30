@@ -140,7 +140,7 @@ export const pluginCatalogSchema = z
           context.addIssue({
             code: 'custom',
             path: ['plugins', pluginIndex, 'versions', versionIndex],
-            message: 'Version files must live under the plugin ID and version directory',
+            message: 'Les fichiers de version doivent se trouver sous le dossier de l’ID et de la version du plugin',
           });
         }
       }

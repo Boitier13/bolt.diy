@@ -9,7 +9,7 @@ export const PROVIDER_REGEX = /\[Provider: (.*?)\]\n\n/;
 export const DEFAULT_MODEL = 'claude-3-5-sonnet-latest';
 export const PROMPT_COOKIE_KEY = 'cachedPrompt';
 export const TOOL_EXECUTION_APPROVAL = {
-  APPROVE: 'Yes, approved.',
+  APPROVE: 'Oui, approuvé.',
   REJECT: 'No, rejected.',
 } as const;
 export const TOOL_NO_EXECUTE_FUNCTION = 'Error: No execute function found on tool';
@@ -33,23 +33,23 @@ PROVIDER_LIST.forEach((provider) => {
 
 export const STARTER_TEMPLATES: Template[] = [
   {
-    name: 'Expo App',
-    label: 'Expo App',
+    name: 'Application Expo',
+    label: 'Application Expo',
     description: 'Expo starter template for building cross-platform mobile apps',
     githubRepo: 'blueberry-llm/bolt-expo-template',
     tags: ['mobile', 'expo', 'mobile-app', 'android', 'iphone'],
     icon: 'i-bolt:expo',
   },
   {
-    name: 'Basic Astro',
-    label: 'Astro Basic',
+    name: 'Astro de base',
+    label: 'Astro de base',
     description: 'Lightweight Astro starter template for building fast static websites',
     githubRepo: 'blueberry-llm/bolt-astro-basic-template',
     tags: ['astro', 'blog', 'performance'],
     icon: 'i-bolt:astro',
   },
   {
-    name: 'NextJS Shadcn',
+    name: 'NextJS shadcn',
     label: 'Next.js with shadcn/ui',
     description: 'Next.js starter fullstack template integrated with shadcn/ui components and styling system',
     githubRepo: 'blueberry-llm/bolt-nextjs-shadcn-template',
@@ -57,15 +57,15 @@ export const STARTER_TEMPLATES: Template[] = [
     icon: 'i-bolt:nextjs',
   },
   {
-    name: 'Vite Shadcn',
-    label: 'Vite with shadcn/ui',
-    description: 'Vite starter fullstack template integrated with shadcn/ui components and styling system',
+    name: 'Vite shadcn',
+    label: 'Vite avec shadcn/ui',
+    description: 'Modèle de démarrage Vite full-stack intégré avec les composants shadcn/ui et le système de style',
     githubRepo: 'blueberry-llm/vite-shadcn',
     tags: ['vite', 'react', 'typescript', 'shadcn', 'tailwind'],
     icon: 'i-bolt:shadcn',
   },
   {
-    name: 'Qwik Typescript',
+    name: 'Qwik TypeScript',
     label: 'Qwik TypeScript',
     description: 'Qwik framework starter with TypeScript for building resumable applications',
     githubRepo: 'blueberry-llm/bolt-qwik-ts-template',
@@ -73,7 +73,7 @@ export const STARTER_TEMPLATES: Template[] = [
     icon: 'i-bolt:qwik',
   },
   {
-    name: 'Remix Typescript',
+    name: 'Remix TypeScript',
     label: 'Remix TypeScript',
     description: 'Remix framework starter with TypeScript for full-stack web applications',
     githubRepo: 'blueberry-llm/bolt-remix-ts-template',
@@ -82,8 +82,8 @@ export const STARTER_TEMPLATES: Template[] = [
   },
   {
     name: 'Slidev',
-    label: 'Slidev Presentation',
-    description: 'Slidev starter template for creating developer-friendly presentations using Markdown',
+    label: 'Présentation Slidev',
+    description: 'Modèle de démarrage Slidev pour créer des présentations développeur en Markdown',
     githubRepo: 'blueberry-llm/bolt-slidev-template',
     tags: ['slidev', 'presentation', 'markdown'],
     icon: 'i-bolt:slidev',
@@ -91,13 +91,13 @@ export const STARTER_TEMPLATES: Template[] = [
   {
     name: 'Sveltekit',
     label: 'SvelteKit',
-    description: 'SvelteKit starter template for building fast, efficient web applications',
+    description: 'Modèle de démarrage SvelteKit pour créer des applications web rapides et efficaces',
     githubRepo: 'blueberry-llm/bolt-sveltekit-template',
     tags: ['svelte', 'sveltekit', 'typescript'],
     icon: 'i-bolt:svelte',
   },
   {
-    name: 'Vanilla Vite',
+    name: 'Vite vierge',
     label: 'Vanilla + Vite',
     description: 'Minimal Vite starter template for vanilla JavaScript projects',
     githubRepo: 'blueberry-llm/vanilla-vite-template',
@@ -113,9 +113,9 @@ export const STARTER_TEMPLATES: Template[] = [
     icon: 'i-bolt:react',
   },
   {
-    name: 'Vite Typescript',
+    name: 'Vite TypeScript',
     label: 'Vite + TypeScript',
-    description: 'Vite starter template with TypeScript configuration for type-safe development',
+    description: 'Modèle de démarrage Vite avec TypeScript pour un développement typé',
     githubRepo: 'blueberry-llm/bolt-vite-ts-template',
     tags: ['vite', 'typescript', 'minimal'],
     icon: 'i-bolt:typescript',
@@ -123,15 +123,15 @@ export const STARTER_TEMPLATES: Template[] = [
   {
     name: 'Vue',
     label: 'Vue.js',
-    description: 'Vue.js starter template with modern tooling and best practices',
+    description: 'Modèle de démarrage Vue.js avec outillage moderne et bonnes pratiques',
     githubRepo: 'blueberry-llm/bolt-vue-template',
     tags: ['vue', 'typescript', 'frontend'],
     icon: 'i-bolt:vue',
   },
   {
     name: 'Angular',
-    label: 'Angular Starter',
-    description: 'A modern Angular starter template with TypeScript support and best practices configuration',
+    label: 'Angular — démarrage',
+    description: 'Un modèle de démarrage Angular moderne avec TypeScript et les bonnes pratiques',
     githubRepo: 'blueberry-llm/bolt-angular-template',
     tags: ['angular', 'typescript', 'frontend', 'spa'],
     icon: 'i-bolt:angular',

@@ -45,7 +45,7 @@ export function FirstRunOnboarding() {
   const initializeMcp = useMCPStore((store) => store.initialize);
   const updateMcpSettings = useMCPStore((store) => store.updateSettings);
   const mcpInitialized = useMCPStore((store) => store.isInitialized);
-  const stepTitles = useMemo(() => ['Your profile', 'Connect an AI provider', 'MCP servers', 'Appearance'], []);
+  const stepTitles = useMemo(() => ['Your profile', 'Connectez un fournisseur d’IA', 'MCP servers', 'Appearance'], []);
 
   useEffect(() => {
     let active = true;
@@ -235,27 +235,28 @@ export function FirstRunOnboarding() {
               />
             ))}
           </div>
-          <DialogTitle className="text-xl font-semibold">Welcome to Bolt</DialogTitle>
+          <DialogTitle className="text-xl font-semibold">Bienvenue sur Boitier Code</DialogTitle>
           <DialogDescription className="mt-1 text-sm !text-[#a09baa]">
-            Let’s get your workspace ready. Optional details can be left blank and changed later in Settings.
+            Préparons votre espace de travail. Les détails facultatifs peuvent être laissés vides et modifiés plus tard
+            dans Paramètres.
           </DialogDescription>
         </div>
 
         {step === 0 && (
           <div className="space-y-3">
             <label className="block text-sm font-medium" htmlFor="onboarding-name">
-              What should we call you?
+              Comment devons-nous vous appeler ?
             </label>
             <input
               id="onboarding-name"
               autoFocus
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Your name"
+              placeholder="Votre nom"
               className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa] outline-none focus:border-[#8b5cf6]"
             />
             <div>
-              <span className="mb-2 block text-sm font-medium">Choose an avatar</span>
+              <span className="mb-2 block text-sm font-medium">Choisir un avatar</span>
               <div className="flex flex-wrap items-center gap-3">
                 {DEFAULT_AVATARS.map((preset) => (
                   <button
@@ -282,12 +283,12 @@ export function FirstRunOnboarding() {
                       }
 
                       if (!file.type.startsWith('image/')) {
-                        setError('Choose an image file.');
+                        setError('Choisissez un fichier image.');
                         return;
                       }
 
                       if (file.size > 2 * 1024 * 1024) {
-                        setError('Choose an image smaller than 2 MB.');
+                        setError('Choisissez une image de moins de 2 Mo.');
                         return;
                       }
 
@@ -298,20 +299,20 @@ export function FirstRunOnboarding() {
                           setAvatar(reader.result);
                           setError('');
                         } else {
-                          setError('Could not read that image.');
+                          setError('Impossible de lire cette image.');
                         }
                       };
-                      reader.onerror = () => setError('Could not read that image.');
+                      reader.onerror = () => setError('Impossible de lire cette image.');
                       reader.readAsDataURL(file);
                       event.target.value = '';
                     }}
                   />
-                  Upload image
+                  Importer une image
                 </label>
                 {avatar.startsWith('data:image/') && (
                   <img
                     src={avatar}
-                    alt="Uploaded avatar preview"
+                    alt="Aperçu de l’avatar importé"
                     className="h-14 w-14 rounded-full border border-[#393641] object-cover"
                   />
                 )}
@@ -328,11 +329,11 @@ export function FirstRunOnboarding() {
         {step === 1 && (
           <div className="space-y-3">
             <p className="text-sm text-[#a09baa]">
-              Choose a provider and add its API key to start building. You can skip this and enable providers later in
-              Settings, then add their keys from the prompt box.
+              Choisissez un fournisseur et ajoutez sa clé d’API pour commencer. Vous pouvez passer cette étape et
+              activer des fournisseurs plus tard dans Paramètres, puis ajouter leurs clés depuis la boîte de prompt.
             </p>
             <label className="block text-sm font-medium" htmlFor="onboarding-provider">
-              AI provider
+              Fournisseur d’IA
             </label>
             <select
               id="onboarding-provider"
@@ -340,7 +341,7 @@ export function FirstRunOnboarding() {
               onChange={(event) => setProviderName(event.target.value)}
               className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa]"
             >
-              <option value="">None for now</option>
+              <option value="">Aucun pour l’instant</option>
               {PROVIDER_LIST.map((provider) => (
                 <option key={provider.name} value={provider.name}>
                   {provider.name}
@@ -348,7 +349,7 @@ export function FirstRunOnboarding() {
               ))}
             </select>
             <label className="block text-sm font-medium" htmlFor="onboarding-api-key">
-              API key
+              Clé d’API
             </label>
             <input
               id="onboarding-api-key"
@@ -356,7 +357,7 @@ export function FirstRunOnboarding() {
               autoComplete="new-password"
               value={apiKey}
               onChange={(event) => setApiKey(event.target.value)}
-              placeholder="Paste your API key"
+              placeholder="Collez votre clé d’API"
               className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa] outline-none focus:border-[#8b5cf6]"
             />
           </div>
@@ -365,10 +366,11 @@ export function FirstRunOnboarding() {
         {step === 2 && (
           <div className="space-y-3">
             <p className="text-sm text-[#a09baa]">
-              Add MCP server configuration as JSON. You can leave this empty and set it up later in Settings.
+              Ajoutez la configuration du serveur MCP en JSON. Vous pouvez laisser ce champ vide et la configurer plus
+              tard dans Paramètres.
             </p>
             <label className="block text-sm font-medium" htmlFor="onboarding-mcp">
-              MCP configuration
+              Configuration MCP
             </label>
             <textarea
               id="onboarding-mcp"
@@ -390,7 +392,7 @@ export function FirstRunOnboarding() {
           <div className="space-y-4">
             <div>
               <label className="mb-1 block text-sm font-medium" htmlFor="onboarding-theme">
-                Color theme
+                Thème de couleur
               </label>
               <select
                 id="onboarding-theme"
@@ -413,10 +415,10 @@ export function FirstRunOnboarding() {
             <div className="rounded-md bg-[#22212a] p-3">
               <label className="flex items-center justify-between gap-3 text-sm">
                 <span>
-                  Accent intensity <span className="text-[#a09baa]">({interfaceOptions.accentIntensity}%)</span>
+                  Intensité de l’accent<span className="text-[#a09baa]">({interfaceOptions.accentIntensity}%)</span>
                 </span>
                 <input
-                  aria-label="Accent intensity"
+                  aria-label="Intensité de l’accent"
                   type="range"
                   min="0"
                   max="100"
@@ -430,8 +432,8 @@ export function FirstRunOnboarding() {
             </div>
 
             <div className="flex items-center justify-between gap-3 rounded-md bg-[#22212a] p-3">
-              <span className="text-sm">Corner radius</span>
-              <div className="flex gap-1" role="group" aria-label="Corner radius">
+              <span className="text-sm">Rayon des coins</span>
+              <div className="flex gap-1" role="group" aria-label="Rayon des coins">
                 {(['sharp', 'soft', 'round'] as const).map((radius) => (
                   <button
                     key={radius}
@@ -448,8 +450,8 @@ export function FirstRunOnboarding() {
 
             {(
               [
-                ['compactMode', 'Compact mode', 'Tighter spacing in lists'],
-                ['animatedTransitions', 'Animated transitions', 'Smooth theme switching'],
+                ['compactMode', 'Mode compact', 'Espacement réduit dans les listes'],
+                ['animatedTransitions', 'Transitions animées', 'Bascule de thème fluide'],
               ] as const
             ).map(([key, label, description]) => (
               <label
@@ -479,7 +481,7 @@ export function FirstRunOnboarding() {
                 onClick={() => setStep((current) => current - 1)}
                 className="appearance-none rounded-md border border-[#393641] bg-[#302e39] px-4 py-2 text-sm text-[#eeeaf5] hover:bg-[#3b3846] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b5cf6]"
               >
-                Back
+                Retour
               </button>
             )}
             <button

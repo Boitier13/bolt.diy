@@ -114,7 +114,7 @@ export const githubConnectionStore = {
       // Update atom
       githubConnectionAtom.set(connection);
 
-      logStore.logInfo('Connected to GitHub', {
+      logStore.logInfo('Connecté à GitHub', {
         type: 'system',
         message: `Connected to GitHub as ${user.login}`,
       });
@@ -125,7 +125,7 @@ export const githubConnectionStore = {
       });
     } catch (error) {
       console.error('Failed to connect to GitHub:', error);
-      logStore.logError(`GitHub authentication failed: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      logStore.logError(`GitHub authentication failed: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         type: 'system',
         message: 'GitHub authentication failed',
       });
@@ -157,9 +157,9 @@ export const githubConnectionStore = {
     // Clear API service cache
     gitHubApiService.clearCache();
 
-    logStore.logInfo('Disconnected from GitHub', {
+    logStore.logInfo('Déconnecté de GitHub', {
       type: 'system',
-      message: 'Disconnected from GitHub',
+      message: 'Déconnecté de GitHub',
     });
   },
 
@@ -192,7 +192,7 @@ export const githubConnectionStore = {
       // Update atom
       githubConnectionAtom.set(updatedConnection);
 
-      logStore.logInfo('GitHub stats refreshed', {
+      logStore.logInfo('Statistiques GitHub actualisées', {
         type: 'system',
         message: 'Successfully refreshed GitHub statistics',
       });

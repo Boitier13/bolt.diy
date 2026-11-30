@@ -560,7 +560,7 @@ class DebugLogger {
     this.captureError({
       timestamp: new Date().toISOString(),
       type: 'javascript',
-      message: event.reason?.message || 'Unhandled promise rejection',
+      message: event.reason?.message || 'Rejet de promesse non géré',
       stack: event.reason?.stack,
       userAgent: navigator.userAgent,
     });

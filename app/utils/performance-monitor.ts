@@ -59,7 +59,7 @@ export class PerformanceMonitor {
       const duration = performance.now() - start;
       this.trackJourney(name, duration, {
         ...metadata,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Erreur inconnue',
       });
       throw error;
     }
@@ -81,7 +81,7 @@ export class PerformanceMonitor {
       const duration = performance.now() - start;
       this.trackJourney(name, duration, {
         ...metadata,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Erreur inconnue',
       });
       throw error;
     }

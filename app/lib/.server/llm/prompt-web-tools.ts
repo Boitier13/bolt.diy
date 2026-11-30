@@ -22,7 +22,7 @@ export function getWebResearchInstructions({
   if (webToolNames.length > 0) {
     instructions.push(`Built-in Web Search is enabled. Its available tools are: ${webToolNames.join(', ')}.`);
   } else {
-    instructions.push('Built-in Web Search is disabled or unavailable. Do not call its tools.');
+    instructions.push('La recherche web intégrée est désactivée ou indisponible. N’appelez pas ses outils.');
 
     if (browserUseToolNames.length > 0) {
       instructions.push(

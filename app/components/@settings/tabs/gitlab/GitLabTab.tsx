@@ -50,10 +50,10 @@ export default function GitLabTab() {
         toast.success(`Connected to GitLab`);
         setTokenInput(''); // Clear input after successful connection
       } else {
-        throw new Error(result.error || 'Connection failed');
+        throw new Error(result.error || 'Échec de la connexion');
       }
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Failed to connect to GitLab';
+      const errorMessage = error instanceof Error ? error.message : 'Impossible de se connecter à GitLab';
       toast.error(errorMessage);
       throw error;
     } finally {
@@ -63,7 +63,7 @@ export default function GitLabTab() {
 
   const handleDisconnect = async (): Promise<void> => {
     gitlabConnectionStore.disconnect();
-    toast.success('Disconnected from GitLab');
+    toast.success('Déconnecté de GitLab');
   };
 
   const handleRefreshStats = async (): Promise<void> => {
@@ -78,7 +78,7 @@ export default function GitLabTab() {
 
       toast.success('GitLab stats refreshed');
     } catch {
-      toast.error('Failed to refresh stats');
+      toast.error('Impossible d’actualiser les statistiques');
     } finally {
       setIsLoadingStats(false);
     }
@@ -88,7 +88,7 @@ export default function GitLabTab() {
     if (!connection.token) {
       setConnectionTest({
         status: 'error',
-        message: 'No token available',
+        message: 'Aucun jeton disponible',
         timestamp: Date.now(),
       });
       return;
@@ -96,7 +96,7 @@ export default function GitLabTab() {
 
     setConnectionTest({
       status: 'testing',
-      message: 'Testing connection...',
+      message: 'Test de la connexion…',
     });
 
     try {
@@ -109,7 +109,7 @@ export default function GitLabTab() {
       if (response.ok) {
         setConnectionTest({
           status: 'success',
-          message: 'Connection successful',
+          message: 'Connexion réussie',
           timestamp: Date.now(),
         });
       } else {
@@ -122,7 +122,7 @@ export default function GitLabTab() {
     } catch {
       setConnectionTest({
         status: 'error',
-        message: 'Connection test failed',
+        message: 'Le test de connexion a échoué',
         timestamp: Date.now(),
       });
     }
@@ -141,7 +141,7 @@ export default function GitLabTab() {
 
     return [
       {
-        label: 'Total Projects',
+        label: 'Total des projets',
         value: connection.stats.projects?.length || 0,
         icon: 'i-ph:folder',
       },
@@ -181,7 +181,7 @@ export default function GitLabTab() {
   const projectActions = useMemo(
     () => [
       {
-        name: 'View Project',
+        name: 'Voir le projet',
         icon: 'i-ph:eye',
         permissionId: 'view_project',
         action: async (resource: (typeof projectResources)[0]) => {
@@ -189,7 +189,7 @@ export default function GitLabTab() {
         },
       },
       {
-        name: 'View Issues',
+        name: 'Voir les tickets',
         icon: 'i-ph:list-bullets',
         permissionId: 'view_issues',
         action: async (resource: (typeof projectResources)[0]) => {
@@ -197,7 +197,7 @@ export default function GitLabTab() {
         },
       },
       {
-        name: 'View Merge Requests',
+        name: 'Voir les merge requests',
         icon: 'i-ph:git-merge',
         permissionId: 'view_mrs',
         action: async (resource: (typeof projectResources)[0]) => {
@@ -217,7 +217,7 @@ export default function GitLabTab() {
         className="flex items-center justify-between"
       >
         <div>
-          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">GitLab Integration</h2>
+          <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Intégration GitLab</h2>
         </div>
         <div className="flex items-center gap-2">
           <GitLabLogo />
@@ -225,7 +225,7 @@ export default function GitLabTab() {
       </motion.div>
 
       <p className="text-sm text-bolt-elements-textSecondary">
-        Connect your GitLab account to access projects and manage your repositories directly from bolt.diy
+        Connectez votre compte GitLab pour accéder à vos projets et gérer vos dépôts directement depuis Boitier Code
       </p>
 
       {/* Connection Card */}
@@ -250,13 +250,13 @@ export default function GitLabTab() {
         onTestConnection={handleTestConnection}
         connectionTest={connectionTest}
         tokenPlaceholder="Enter your GitLab Personal Access Token"
-        description="Generate a token from your GitLab account settings"
+        description="Générez un jeton depuis les paramètres de votre compte GitLab"
       />
 
       {/* Stats Panel */}
       {connection.user && connection.stats && (
         <ServiceStatsPanel
-          title="Statistics"
+          title="Statistiques"
           stats={stats}
           lastUpdated={connection.stats.lastUpdated}
           isExpanded={isStatsExpanded}
@@ -268,7 +268,7 @@ export default function GitLabTab() {
       {/* Projects List */}
       {connection.user && projectResources.length > 0 && (
         <ServiceResourceList
-          title="Projects"
+          title="Projets"
           resources={projectResources}
           actions={projectActions}
           isExpanded={isProjectsExpanded}
@@ -282,9 +282,9 @@ export default function GitLabTab() {
       {connection.user && (!connection.stats || projectResources.length === 0) && !isLoadingStats && (
         <div className="text-center py-12">
           <div className="i-ph:folder-open w-12 h-12 mx-auto mb-4 text-bolt-elements-textTertiary" />
-          <p className="text-bolt-elements-textSecondary">No projects found in your GitLab account</p>
+          <p className="text-bolt-elements-textSecondary">Aucun projet trouvé dans votre compte GitLab</p>
           <Button variant="secondary" onClick={handleRefreshStats} className="mt-4">
-            Refresh Stats
+            Actualiser les stats
           </Button>
         </div>
       )}

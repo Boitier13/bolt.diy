@@ -122,7 +122,7 @@ export async function searchWithRipgrep({
   caseInsensitive = false,
 }: RipgrepOptions) {
   if (signal?.aborted) {
-    throw new DOMException('Search was cancelled.', 'AbortError');
+    throw new DOMException('Recherche annulée.', 'AbortError');
   }
 
   const stdout: string[] = [];
@@ -136,7 +136,7 @@ export async function searchWithRipgrep({
   };
   const output = (bytes: Uint8Array) => {
     if (signal?.aborted) {
-      throw new DOMException('Search was cancelled.', 'AbortError');
+      throw new DOMException('Recherche annulée.', 'AbortError');
     }
 
     outputBytes += bytes.byteLength;

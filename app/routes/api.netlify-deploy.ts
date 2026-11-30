@@ -30,7 +30,7 @@ export async function action({ request }: ActionFunctionArgs) {
     const { siteId, files, token, chatId } = (await request.json()) as DeployRequestBody & { token: string };
 
     if (!token) {
-      return Response.json({ error: 'Not connected to Netlify' }, { status: 401 });
+      return Response.json({ error: 'Non connecté à Netlify' }, { status: 401 });
     }
 
     let targetSiteId = siteId;
@@ -271,6 +271,6 @@ export async function action({ request }: ActionFunctionArgs) {
     });
   } catch (error) {
     console.error('Deploy error:', error);
-    return Response.json({ error: 'Deployment failed' }, { status: 500 });
+    return Response.json({ error: 'Échec du déploiement' }, { status: 500 });
   }
 }

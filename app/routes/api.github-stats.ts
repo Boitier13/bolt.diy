@@ -18,7 +18,7 @@ async function githubStatsLoader({ request, context }: { request: Request; conte
       process.env.VITE_GITHUB_ACCESS_TOKEN;
 
     if (!githubToken) {
-      return Response.json({ error: 'GitHub token not found' }, { status: 401 });
+      return Response.json({ error: 'Jeton GitHub introuvable' }, { status: 401 });
     }
 
     // Get user info first
@@ -26,13 +26,13 @@ async function githubStatsLoader({ request, context }: { request: Request; conte
       headers: {
         Accept: 'application/vnd.github.v3+json',
         Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
     if (!userResponse.ok) {
       if (userResponse.status === 401) {
-        return Response.json({ error: 'Invalid GitHub token' }, { status: 401 });
+        return Response.json({ error: 'Jeton GitHub invalide' }, { status: 401 });
       }
 
       throw new Error(`GitHub API error: ${userResponse.status}`);
@@ -52,7 +52,7 @@ async function githubStatsLoader({ request, context }: { request: Request; conte
           headers: {
             Accept: 'application/vnd.github.v3+json',
             Authorization: `Bearer ${githubToken}`,
-            'User-Agent': 'bolt.diy-app',
+            'User-Agent': 'boitier-code-app',
           },
         },
       );
@@ -79,7 +79,7 @@ async function githubStatsLoader({ request, context }: { request: Request; conte
             headers: {
               Accept: 'application/vnd.github.v3+json',
               Authorization: `Bearer ${githubToken}`,
-              'User-Agent': 'bolt.diy-app',
+              'User-Agent': 'boitier-code-app',
             },
           });
 

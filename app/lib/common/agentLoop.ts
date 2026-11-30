@@ -275,11 +275,11 @@ export function getAgentCompletionProblems(progress: ReturnType<typeof getAgentL
   const problems: string[] = [];
 
   if (progress.status === 'inactive') {
-    problems.push('There is no active build task.');
+    problems.push('Aucune tâche de build active.');
   }
 
   if (progress.pendingProjectCalls) {
-    problems.push('Wait for pending project tool results before completing.');
+    problems.push('Attendez les résultats des outils de projet en attente avant de terminer.');
   }
 
   if (!progress.plan) {
@@ -287,16 +287,16 @@ export function getAgentCompletionProblems(progress: ReturnType<typeof getAgentL
   }
 
   if (!progress.ran) {
-    problems.push('Run the app or requested program and inspect the result.');
+    problems.push('Exécuter l’application ou le programme demandé et inspecter le résultat.');
   }
 
   if (progress.plan?.requiresPreview && !progress.previewReady) {
-    problems.push('Confirm a running preview.');
+    problems.push('Confirmez un aperçu en cours d’exécution.');
   }
 
   if (!progress.tested) {
     problems.push(
-      'Run a relevant test/check with purpose test and confirm exit code 0 after the latest edit or failure.',
+      'Exécuter un test/vérification pertinent et confirmer le code de sortie 0 après la dernière modification ou l’échec.',
     );
   }
 
@@ -309,7 +309,7 @@ export function getAgentLoopInstructions(progress: ReturnType<typeof getAgentLoo
   }
 
   if (progress.status === 'blocked') {
-    return 'Stop using tools. Explain the blocker or denied operation and list unmet completion criteria without claiming success.';
+    return 'Arrêtez d’utiliser les outils. Expliquez le blocage ou l’opération refusée et listez les critères de complétion non remplis sans prétendre au succès.';
   }
 
   if (progress.status === 'limited') {
@@ -317,7 +317,7 @@ export function getAgentLoopInstructions(progress: ReturnType<typeof getAgentLoo
   }
 
   if (progress.status === 'ready') {
-    return 'The completion gate accepted this task. Summarize the relevant changed files, passing checks, and fulfilled criteria. Do not start unrelated work.';
+    return 'La porte de complétion a accepté cette tâche. Résumez les fichiers modifiés, les vérifications réussies et les critères remplis. Ne commencez aucun travail non lié.';
   }
 
   if (!progress.plan) {
@@ -339,7 +339,7 @@ export function getAgentLoopInstructions(progress: ReturnType<typeof getAgentLoo
             : !progress.tested
               ? 'Run the smallest relevant check now with project_run_command and purpose="test". Prefer an existing project script that checks the changed source. Wait for exit code 0; repair failures before continuing.'
               : progress.plan?.requiresPreview && !progress.previewReady
-                ? 'Start or inspect the app preview now. Confirm it is running before completing.'
+                ? 'Démarrer ou inspecter l’aperçu de l’application maintenant. Confirmer qu’elle fonctionne avant de terminer.'
                 : 'Call agent_complete alone and report every recorded criterion by its exact ID. The server attaches evidence from successful project tool calls automatically; do not provide process IDs, command names, or guessed evidence IDs.';
 
   return `Follow the recorded plan. Inspect any remaining relevant files, then use targeted patches. Run the app/program with purpose run; use an existing live server for follow-up UI edits. Run the smallest relevant available checks with purpose test and wait for exit code 0. If a check fails, inspect its output, patch the cause, and rerun the check. Any edit after a passing check requires fresh verification. Call agent_complete alone and report each planned criterion by its exact ID; the server attaches evidence from successful project tool calls automatically. A plan or started process alone is not completion. If no automated test script exists, use an available typecheck, lint, focused runtime assertion, or smoke check and explain its limits; do not invent passing tests. If work cannot proceed, report outcome blocked with a concrete reason.

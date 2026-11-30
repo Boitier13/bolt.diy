@@ -21,7 +21,7 @@ async function gitlabProjectsLoader({ request }: { request: Request }) {
     const { token, gitlabUrl = 'https://gitlab.com' } = body;
 
     if (!token) {
-      return Response.json({ error: 'GitLab token is required' }, { status: 400 });
+      return Response.json({ error: 'Jeton GitLab requis' }, { status: 400 });
     }
 
     // Fetch user's projects from GitLab API
@@ -31,16 +31,16 @@ async function gitlabProjectsLoader({ request }: { request: Request }) {
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: 'application/json',
-        'User-Agent': 'bolt.diy-app',
+        'User-Agent': 'boitier-code-app',
       },
     });
 
     if (!response.ok) {
       if (response.status === 401) {
-        return Response.json({ error: 'Invalid GitLab token' }, { status: 401 });
+        return Response.json({ error: 'Jeton GitLab invalide' }, { status: 401 });
       }
 
-      const errorText = await response.text().catch(() => 'Unknown error');
+      const errorText = await response.text().catch(() => 'Erreur inconnue');
       console.error('GitLab API error:', response.status, errorText);
 
       return Response.json(
@@ -78,7 +78,7 @@ async function gitlabProjectsLoader({ request }: { request: Request }) {
       if (error.message.includes('fetch')) {
         return Response.json(
           {
-            error: 'Failed to connect to GitLab. Please check your network connection.',
+            error: 'Impossible de se connecter à GitLab. Vérifiez votre connexion réseau.',
           },
           { status: 503 },
         );
@@ -94,7 +94,7 @@ async function gitlabProjectsLoader({ request }: { request: Request }) {
 
     return Response.json(
       {
-        error: 'An unexpected error occurred while fetching projects',
+        error: 'Une erreur inattendue est survenue lors de la récupération des projets',
       },
       { status: 500 },
     );

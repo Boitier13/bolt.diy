@@ -41,7 +41,7 @@ async function searchOnMainThread(request: SearchRequest, signal?: AbortSignal) 
 
 export async function searchWithRipgrep(request: SearchRequest, signal?: AbortSignal) {
   if (signal?.aborted) {
-    throw new DOMException('Search was cancelled.', 'AbortError');
+    throw new DOMException('Recherche annulée.', 'AbortError');
   }
 
   if (workerUnavailable) {
@@ -65,7 +65,7 @@ export async function searchWithRipgrep(request: SearchRequest, signal?: AbortSi
       };
       const onAbort = () => {
         cleanup();
-        reject(new DOMException('Search was cancelled.', 'AbortError'));
+        reject(new DOMException('Recherche annulée.', 'AbortError'));
       };
 
       signal?.addEventListener('abort', onAbort, { once: true });

@@ -52,7 +52,7 @@ async function readLimited(response: Response, maximumBytes: number): Promise<Ui
   if (!response.ok) {
     throw new Error(
       response.status === 404
-        ? 'The marketplace repository has no catalog yet.'
+        ? 'Le dépôt de la place de marché n’a pas encore de catalogue.'
         : `Marketplace request failed (${response.status}).`,
     );
   }
@@ -60,14 +60,14 @@ async function readLimited(response: Response, maximumBytes: number): Promise<Ui
   const length = Number(response.headers.get('content-length'));
 
   if (Number.isFinite(length) && length > maximumBytes) {
-    throw new Error('Marketplace file exceeds the allowed size.');
+    throw new Error('Le fichier de la place de marché dépasse la taille autorisée.');
   }
 
   if (!response.body) {
     const bytes = new Uint8Array(await response.arrayBuffer());
 
     if (bytes.byteLength > maximumBytes) {
-      throw new Error('Marketplace file exceeds the allowed size.');
+      throw new Error('Le fichier de la place de marché dépasse la taille autorisée.');
     }
 
     return bytes;
@@ -89,7 +89,7 @@ async function readLimited(response: Response, maximumBytes: number): Promise<Ui
 
     if (size > maximumBytes) {
       await reader.cancel();
-      throw new Error('Marketplace file exceeds the allowed size.');
+      throw new Error('Le fichier de la place de marché dépasse la taille autorisée.');
     }
 
     chunks.push(value);
@@ -234,7 +234,7 @@ function inspectZipHeaders(bytes: Uint8Array): Map<string, ZipHeader> {
       totalExpanded += expandedBytes;
 
       if (totalExpanded > MAX_EXPANDED_BYTES) {
-        throw new Error('Expanded plugin package exceeds 20 MB.');
+        throw new Error('Le paquet de plugin décompressé dépasse 20 Mo.');
       }
 
       entries.set(name, { name, compressedBytes, expandedBytes });
@@ -265,7 +265,7 @@ async function readEntryBounded(entry: JSZip.JSZipObject, maximumBytes: number):
 
         if (size > maximumBytes) {
           stream.pause();
-          reject(new Error('Expanded plugin package exceeds 20 MB.'));
+          reject(new Error('Le paquet de plugin décompressé dépasse 20 Mo.'));
 
           return;
         }
@@ -453,7 +453,7 @@ async function validatePackage(bytes: Uint8Array, expected?: PluginManifest): Pr
     expandedSize += fileBytes.byteLength;
 
     if (expandedSize > MAX_EXPANDED_BYTES || fileBytes.byteLength !== header.expandedBytes) {
-      throw new Error('Expanded plugin package exceeds 20 MB.');
+      throw new Error('Le paquet de plugin décompressé dépasse 20 Mo.');
     }
 
     if (name === 'manifest.json') {
@@ -462,7 +462,7 @@ async function validatePackage(bytes: Uint8Array, expected?: PluginManifest): Pr
   }
 
   if (!packagedManifest || (expected && !isCanonicalManifest(packagedManifest, expected))) {
-    throw new Error('The package manifest does not match the marketplace manifest.');
+    throw new Error('Le manifeste du paquet ne correspond pas au manifeste de la place de marché.');
   }
 
   return packagedManifest;
@@ -476,7 +476,7 @@ export async function installMarketplacePlugin(
   const plugin = snapshot.plugins.find((entry) => entry.id === pluginId);
 
   if (!plugin || plugin.manifest.version !== version.version) {
-    throw new Error('The selected plugin version is not in the verified catalog snapshot.');
+    throw new Error('La version sélectionnée du plugin n’est pas dans l’instantané vérifié du catalogue.');
   }
 
   const manifestBytes = await fetchBytes(repoFileUrl(snapshot.commit, version.manifestPath), MAX_JSON_BYTES);

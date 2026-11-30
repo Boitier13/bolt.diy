@@ -6,7 +6,7 @@ import { Button } from '~/components/ui/Button';
 import { classNames } from '~/utils/classNames';
 
 type ChatData = {
-  messages?: UIMessage[]; // Standard Bolt format
+  messages?: UIMessage[]; // Format standard Boitier Code
   description?: string; // Optional description
 };
 
@@ -33,7 +33,7 @@ export function ImportButtons(importChat: ((description: string, messages: UIMes
                   // Standard format
                   if (Array.isArray(data.messages)) {
                     await importChat(data.description || 'Imported Chat', data.messages);
-                    toast.success('Chat imported successfully');
+                    toast.success('Conversation importée avec succès');
 
                     return;
                   }
@@ -50,11 +50,11 @@ export function ImportButtons(importChat: ((description: string, messages: UIMes
               reader.onerror = () => toast.error('Failed to read chat file');
               reader.readAsText(file);
             } catch (error) {
-              toast.error(error instanceof Error ? error.message : 'Failed to import chat');
+              toast.error(error instanceof Error ? error.message : 'Impossible d’importer la conversation');
             }
             e.target.value = ''; // Reset file input
           } else {
-            toast.error('Something went wrong');
+            toast.error('Une erreur est survenue');
           }
         }}
       />
@@ -77,7 +77,7 @@ export function ImportButtons(importChat: ((description: string, messages: UIMes
             )}
           >
             <span className="i-ph:upload-simple w-4 h-4" />
-            Import Chat
+            Importer une conversation
           </Button>
           <ImportFolderButton
             importChat={importChat}

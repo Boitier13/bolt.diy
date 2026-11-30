@@ -92,13 +92,13 @@ export function getProjectPatchInputHint(rawInput: string) {
   const input = parseInput(rawInput);
 
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
-    return 'Send one valid JSON object with the patch arguments.';
+    return 'Envoyez un seul objet JSON valide avec les arguments du patch.';
   }
 
   const result = patchInputSchema.safeParse(input);
 
   if (result.success) {
-    return 'Use the declared patch input schema.';
+    return 'Utilisez le schéma d’entrée de patch déclaré.';
   }
 
   const hints = result.error.issues.map((issue) => {
@@ -110,19 +110,19 @@ export function getProjectPatchInputHint(rawInput: string) {
 
     switch (issue.path[0]) {
       case 'lineRange':
-        return 'Use lineRange as an object with positive integer start and end fields.';
+        return 'Utilisez lineRange comme objet avec les champs start et end (entiers positifs).';
       case 'expectedRevision':
         return 'Copy expectedRevision from the latest numbered read.';
       case 'path':
-        return 'Supply the file path as a non-empty string.';
+        return 'Fournissez le chemin du fichier sous forme de chaîne non vide.';
       case 'newText':
-        return 'Supply newText as a string with the replacement code.';
+        return 'Fournissez newText sous forme de chaîne avec le code de remplacement.';
       case 'oldText':
-        return 'Supply a non-empty oldText string for an exact-match patch.';
+        return 'Fournissez une chaîne oldText non vide pour un patch avec correspondance exacte.';
       case 'expectedContent':
         return 'Omit expectedContent when patching a numbered range.';
       default:
-        return 'Supply exactly one of lineRange or oldText. For numbered edits, use project_replace_lines with startLine and endLine from the read.';
+        return 'Fournissez soit lineRange, soit oldText (un seul). Pour les éditions numérotées, utilisez project_replace_lines avec startLine et endLine issus de la lecture.';
     }
   });
 
@@ -133,23 +133,23 @@ export function getProjectWriteInputHint(rawInput: string) {
   const input = parseInput(rawInput);
 
   if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).length === 0) {
-    return 'Send one complete JSON object with path and content. If a long source response was cut off, split the implementation into smaller complete files.';
+    return 'Envoyez un seul objet JSON complet avec path et content. Si une longue réponse source a été tronquée, divisez l’implémentation en plusieurs fichiers complets.';
   }
 
   const result = writeInputSchema.safeParse(input);
 
   if (result.success) {
-    return 'Use the declared file write input schema.';
+    return 'Utilisez le schéma d’entrée d’écriture de fichier déclaré.';
   }
 
   const hints = result.error.issues.map((issue) => {
     switch (issue.path[0]) {
       case 'path':
-        return 'Supply the file path as a non-empty string.';
+        return 'Fournissez le chemin du fichier sous forme de chaîne non vide.';
       case 'content':
-        return 'Supply the complete file contents as a string with real line breaks.';
+        return 'Fournissez le contenu complet du fichier sous forme de chaîne avec de vrais sauts de ligne.';
       case 'overwrite':
-        return 'Supply overwrite as a boolean or omit it.';
+        return 'Fournissez overwrite sous forme de booléen ou omettez-le.';
       case 'replacementReason':
         return 'Omit replacementReason or supply a string of at most 500 characters.';
       default:
@@ -170,20 +170,20 @@ export function getProjectReplaceLinesInputHint(rawInput: string) {
   const result = replaceLinesInputSchema.safeParse(input);
 
   if (result.success) {
-    return 'Use the declared numbered edit input schema.';
+    return 'Utilisez le schéma d’entrée d’édition numérotée déclaré.';
   }
 
   const hints = result.error.issues.map((issue) => {
     switch (issue.path[0]) {
       case 'path':
-        return 'Supply the file path as a non-empty string.';
+        return 'Fournissez le chemin du fichier sous forme de chaîne non vide.';
       case 'startLine':
       case 'endLine':
-        return 'Supply startLine and endLine as positive JSON integers from the numbered read.';
+        return 'Fournissez startLine et endLine sous forme d’entiers JSON positifs issus de la lecture numérotée.';
       case 'expectedRevision':
         return 'Copy the entire revision from the latest numbered read into expectedRevision.';
       case 'newText':
-        return 'Supply newText as a string with the complete replacement lines.';
+        return 'Fournissez newText sous forme de chaîne avec les lignes de remplacement complètes.';
       default:
         return 'Remove fields outside the numbered edit schema.';
     }

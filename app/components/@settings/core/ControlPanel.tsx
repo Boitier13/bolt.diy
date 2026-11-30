@@ -43,7 +43,7 @@ const BETA_TABS = new Set<TabType>(['local-providers', 'mcp']);
 
 const BetaLabel = () => (
   <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-purple-500/10 dark:bg-purple-500/20">
-    <span className="text-[10px] font-medium text-purple-600 dark:text-purple-400">BETA</span>
+    <span className="text-[10px] font-medium text-purple-600 dark:text-purple-400">BÊTA</span>
   </div>
 );
 
@@ -51,7 +51,7 @@ const NAV_GROUPS: { label: string; tabs: TabType[] }[] = [
   { label: 'Preferences', tabs: ['settings'] },
   { label: 'Account', tabs: ['profile', 'notifications'] },
   { label: 'Workspace', tabs: ['features', 'data', 'event-logs'] },
-  { label: 'AI Providers', tabs: ['cloud-providers', 'local-providers'] },
+  { label: 'Fournisseurs d’IA', tabs: ['cloud-providers', 'local-providers'] },
   { label: 'Integrations', tabs: ['connectors', 'mcp'] },
   { label: 'Extensions', tabs: ['plugins'] },
 ];
@@ -318,10 +318,10 @@ export const ControlPanel = ({ open, onClose, initialTab }: ControlPanelProps) =
                   ) : !activeTab ? (
                     <div className="mx-auto max-w-5xl">
                       <DialogTitle className="mb-1 text-2xl font-semibold text-bolt-elements-textPrimary">
-                        Control Panel
+                        Panneau de contrôle
                       </DialogTitle>
                       <p className="mb-6 text-sm text-bolt-elements-textSecondary">
-                        Manage your account, preferences, providers, and connected services.
+                        Gérez votre compte, vos préférences, vos fournisseurs et vos services connectés.
                       </p>
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {visibleTabs.map((tab, index) => (

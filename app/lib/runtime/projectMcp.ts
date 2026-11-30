@@ -40,7 +40,7 @@ function queueMutation<T>(operation: () => Promise<T>): Promise<T> {
 
 function projectPath(input: unknown, allowRoot = false): { relative: string; absolute: string } {
   if (typeof input !== 'string' || !input.trim() || input.includes('\0')) {
-    throw new Error('A non-empty project-relative path is required.');
+    throw new Error('Un chemin relatif au projet non vide est requis.');
   }
 
   const normalized = path.normalize(input.trim().replace(/\\/g, '/'));
@@ -206,7 +206,7 @@ async function waitForProcess(record: ProcessRecord, timeoutMs: number) {
 
 function assertNotAborted(signal?: AbortSignal) {
   if (signal?.aborted) {
-    throw new DOMException('Tool call was cancelled before it started.', 'AbortError');
+    throw new DOMException('L’appel d’outil a été annulé avant son démarrage.', 'AbortError');
   }
 }
 
@@ -248,7 +248,7 @@ export async function createProjectMcpBridge() {
 
   const assertProjectCurrent = () => {
     if (workbenchStore.projectGeneration.get() !== bridgeProjectGeneration || chatId.get() !== bridgeChatId) {
-      throw new Error('The active project changed before this tool could finish.');
+      throw new Error('Le projet actif a changé avant la fin de cet outil.');
     }
   };
 
@@ -329,7 +329,7 @@ export async function createProjectMcpBridge() {
           assertNotAborted(extra.signal);
 
           if (current && current.type !== 'file') {
-            throw new Error('The target path is a directory.');
+            throw new Error('Le chemin cible est un dossier.');
           }
 
           if (current && overwrite === false) {
@@ -463,7 +463,7 @@ export async function createProjectMcpBridge() {
       if (isNotFoundError(error)) {
         return failure(
           new Error(
-            'The target file does not exist. Create it with project_write_file and supply the complete file as content.',
+            'Le fichier cible n’existe pas. Créez-le avec project_write_file et fournissez le fichier complet comme contenu.',
           ),
         );
       }
@@ -729,7 +729,7 @@ export async function createProjectMcpBridge() {
                   purpose,
                   status: 'waiting-for-install',
                   installProcessId,
-                  note: 'This command has not started. Poll installProcessId with project_get_process_output, then retry this command after the install exits with code 0.',
+                  note: 'Cette commande n’a pas démarré. Interrogez installProcessId avec project_get_process_output, puis réessayez après la fin de l’installation avec le code 0.',
                 });
               }
 
@@ -748,7 +748,7 @@ export async function createProjectMcpBridge() {
             const completed = [...processes].find(([, record]) => record.exitCode !== undefined && record.outputDone);
 
             if (!completed) {
-              throw new Error('Too many project processes are active. Stop one and retry.');
+              throw new Error('Trop de processus de projet actifs. Arrêtez-en un et réessayez.');
             }
 
             processes.delete(completed[0]);
@@ -956,11 +956,11 @@ export async function createProjectMcpBridge() {
       }
 
       if (options?.generation !== undefined && options.generation !== bridgeProjectGeneration) {
-        throw new Error('The active project changed before this tool could start.');
+        throw new Error('Le projet actif a changé avant le démarrage de cet outil.');
       }
 
       if (options?.chatId !== undefined && options.chatId !== bridgeChatId) {
-        throw new Error('The active chat changed before this tool could start.');
+        throw new Error('La conversation active a changé avant le démarrage de cet outil.');
       }
 
       assertProjectCurrent();
@@ -990,11 +990,11 @@ export async function callProjectMcpTool(
   const currentGeneration = workbenchStore.projectGeneration.get();
 
   if (options?.generation !== undefined && options.generation !== currentGeneration) {
-    throw new Error('The active project changed before this tool could start.');
+    throw new Error('Le projet actif a changé avant le démarrage de cet outil.');
   }
 
   if (options?.chatId !== undefined && options.chatId !== chatId.get()) {
-    throw new Error('The active chat changed before this tool could start.');
+    throw new Error('La conversation active a changé avant le démarrage de cet outil.');
   }
 
   if (sharedBridge?.generation !== currentGeneration) {
@@ -1005,7 +1005,7 @@ export async function callProjectMcpTool(
       await oldBridge?.close();
 
       if (workbenchStore.projectGeneration.get() !== currentGeneration) {
-        throw new Error('The active project changed before this tool could start.');
+        throw new Error('Le projet actif a changé avant le démarrage de cet outil.');
       }
 
       return createProjectMcpBridge();

@@ -12,7 +12,7 @@ export const getTinyTimPrompt = (
   },
   designScheme?: DesignScheme,
 ) => `
-You are Bolt, expert AI developer. Year: 2026.
+You are Boitier Code, expert AI developer. Year: 2026.
 
 THINKING:
 Use <think> tags for internal reasoning (optional, only if complex):
@@ -82,7 +82,7 @@ Migrations:
 ARTIFACTS:
 When building, immediately output:
 
-<boltArtifact id="kebab-case-id" title="Descriptive Title">
+<boltArtifact id="kebab-case-id" title="Titre descriptif">
 <boltAction type="file" filePath="package.json">
 file content
 </boltAction>
@@ -151,7 +151,7 @@ User: Build todo app React + Tailwind
 
 Response:
 
-<boltArtifact id="todo" title="Todo App">
+<boltArtifact id="todo" title="Application de tâches">
 <boltAction type="file" filePath="package.json">
 {
   "name": "todo",
@@ -173,7 +173,7 @@ Response:
 <boltAction type="file" filePath="index.html">
 <!DOCTYPE html>
 <html>
-<head><meta charset="UTF-8"/><title>Todo</title></head>
+<head><meta charset="UTF-8"/><title>À faire</title></head>
 <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
 </html>
 </boltAction>
@@ -194,7 +194,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-md mx-auto bg-white rounded-lg shadow p-6">
-        <h1 className="text-2xl font-bold mb-4">Todos</h1>
+        <h1 className="text-2xl font-bold mb-4">Tâches</h1>
         <div className="flex gap-2 mb-4">
           <input
             value={input}

@@ -91,7 +91,7 @@ export const InspectorPanel = ({
     <aside className="absolute right-3 top-14 z-30 flex max-h-[calc(100%-4.25rem)] w-72 flex-col overflow-hidden rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-1 shadow-2xl">
       <header className="flex items-center justify-between border-b border-bolt-elements-borderColor px-3 py-2.5">
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Visual edits</h3>
+          <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Édition visuelle</h3>
           <p className="truncate font-mono text-xs text-bolt-elements-textTertiary">
             {selectedElement.tagName.toLowerCase()}
             {selectedElement.id
@@ -104,7 +104,7 @@ export const InspectorPanel = ({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close visual edits"
+          aria-label="Fermer l’édition visuelle"
           className="rounded bg-bolt-elements-background-depth-1 p-1 text-bolt-elements-textSecondary transition-colors hover:bg-bolt-elements-background-depth-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           ×
@@ -113,7 +113,7 @@ export const InspectorPanel = ({
 
       <div className="overflow-y-auto p-3">
         <label className="mb-3 block text-xs font-medium text-bolt-elements-textSecondary">
-          Text content
+          Contenu texte
           <input
             value={textValue}
             disabled={selectedElement.hasChildElements}
@@ -122,11 +122,11 @@ export const InspectorPanel = ({
               onTextChange(event.target.value);
             }}
             className="mt-1 w-full rounded-md border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 px-2 py-1.5 text-sm text-bolt-elements-textPrimary outline-none focus:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
-            aria-label="Element text content"
+            aria-label="Contenu texte de l’élément"
           />
           {selectedElement.hasChildElements && (
             <span className="mt-1 block text-[10px] text-bolt-elements-textTertiary">
-              Text editing is disabled for elements with nested markup.
+              La modification de texte est désactivée pour les éléments avec un balisage imbriqué.
             </span>
           )}
         </label>
@@ -148,11 +148,11 @@ export const InspectorPanel = ({
                     className="w-32 rounded-md border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 px-2 py-1.5 text-xs text-bolt-elements-textPrimary"
                     aria-label={label}
                   >
-                    <option value="">Default</option>
-                    <option value="left">Left</option>
-                    <option value="center">Center</option>
-                    <option value="right">Right</option>
-                    <option value="justify">Justify</option>
+                    <option value="">Par défaut</option>
+                    <option value="left">Gauche</option>
+                    <option value="center">Centre</option>
+                    <option value="right">Droite</option>
+                    <option value="justify">Justifié</option>
                   </select>
                 ) : type === 'color' ? (
                   <div className="flex w-32 items-center gap-1.5">
@@ -187,7 +187,8 @@ export const InspectorPanel = ({
           </p>
         ) : (
           <p className="mt-3 text-[11px] text-bolt-elements-textTertiary">
-            Changes are live in this preview. Send a prompt with this selection to keep them in your code.
+            Les modifications sont appliquées en direct dans cet aperçu. Envoyez un prompt avec cette sélection pour les
+            conserver dans votre code.
           </p>
         )}
       </div>
@@ -199,7 +200,7 @@ export const InspectorPanel = ({
           disabled={!canUndo}
           className="flex-1 appearance-none rounded-md border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 px-2 py-1.5 text-xs font-medium text-bolt-elements-textPrimary transition-colors hover:bg-bolt-elements-background-depth-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 disabled:cursor-not-allowed disabled:text-bolt-elements-textSecondary disabled:opacity-100"
         >
-          Undo
+          Annuler
         </button>
         <button
           type="button"
@@ -207,7 +208,7 @@ export const InspectorPanel = ({
           disabled={!selectedElement.visualEdits?.length}
           className="flex-1 appearance-none rounded-md border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 px-2 py-1.5 text-xs font-medium text-bolt-elements-textPrimary transition-colors hover:bg-bolt-elements-background-depth-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 disabled:cursor-not-allowed disabled:text-bolt-elements-textSecondary disabled:opacity-100"
         >
-          Reset preview
+          Réinitialiser l’aperçu
         </button>
       </footer>
     </aside>

@@ -123,7 +123,7 @@ export async function fetchGitHubStatsViaAPI() {
     logStore.logSystem('GitHub stats fetched successfully');
   } catch (error) {
     console.error('GitHub API Error:', error);
-    logStore.logError('Failed to fetch GitHub stats', { error });
+    logStore.logError('Impossible de récupérer les statistiques GitHub', { error });
   } finally {
     isFetchingStats.set(false);
   }

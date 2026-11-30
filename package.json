@@ -1,14 +1,13 @@
 {
-  "name": "bolt",
-  "description": "An AI Agent",
+  "name": "boitier-code",
+  "description": "Boitier Code — Créez des applications web full-stack avec l'IA de votre choix, dans votre navigateur",
   "private": true,
   "license": "MIT",
   "sideEffects": false,
   "type": "module",
   "version": "1.0.4",
   "author": {
-    "name": "bolt.diy team",
-    "email": "maintainers@bolt.diy"
+    "name": "Boitier Code"
   },
   "scripts": {
     "deploy": "pnpm run build && wrangler deploy",
@@ -38,9 +37,9 @@
     "lint:fix": "npm run lint -- --fix && prettier app --write",
     "start": "vite preview --host :: --port 5173 --strictPort",
     "dockerstart": "vite preview --host 0.0.0.0 --port 5173 --strictPort",
-    "dockerrun": "docker run -it -d --name bolt-ai-live -p 5173:5173 --env-file .env.local bolt-ai",
-    "dockerbuild:prod": "docker build -t bolt-ai:production -t bolt-ai:latest --target bolt-ai-production .",
-    "dockerbuild": "docker build -t bolt-ai:development -t bolt-ai:latest --target development .",
+    "dockerrun": "docker run -it -d --name boitier-code-live -p 5173:5173 --env-file .env.local boitier-code",
+    "dockerbuild:prod": "docker build -t boitier-code:production -t boitier-code:latest --target boitier-code-production .",
+    "dockerbuild": "docker build -t boitier-code:development -t boitier-code:latest --target development .",
     "typecheck": "tsc",
     "update:ripgrep-wasm": "node scripts/update-ripgrep-wasm.mjs",
     "typegen": "wrangler types",

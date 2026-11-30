@@ -71,7 +71,7 @@ function ModelCard({ model, onUpdate, onDelete }: ModelCardProps) {
               ) : (
                 <>
                   <RotateCw className="w-3 h-3" />
-                  Update
+                  Mettre à jour
                 </>
               )}
             </button>
@@ -85,7 +85,7 @@ function ModelCard({ model, onUpdate, onDelete }: ModelCardProps) {
               )}
             >
               <Trash2 className="w-3 h-3" />
-              Delete
+              Supprimer
             </button>
           </div>
         </div>

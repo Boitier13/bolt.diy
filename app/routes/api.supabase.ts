@@ -19,7 +19,7 @@ export const loader = withSecurity(
     const headers = { 'Cache-Control': 'no-store' };
 
     if (!token) {
-      return Response.json({ error: 'Supabase token not found' }, { status: 401, headers });
+      return Response.json({ error: 'Jeton Supabase introuvable' }, { status: 401, headers });
     }
 
     try {
@@ -33,7 +33,7 @@ export const loader = withSecurity(
       }
 
       if (response.status === 401 || response.status === 403) {
-        return Response.json({ error: 'Invalid Supabase token' }, { status: 401, headers });
+        return Response.json({ error: 'Jeton Supabase invalide' }, { status: 401, headers });
       }
     } catch {
       // Report upstream failures without including request or credential details.
@@ -46,7 +46,7 @@ export const loader = withSecurity(
 
 export const action: ActionFunction = async ({ request }) => {
   if (request.method !== 'POST') {
-    return Response.json({ error: 'Method not allowed' }, { status: 405 });
+    return Response.json({ error: 'Méthode non autorisée' }, { status: 405 });
   }
 
   try {
@@ -63,7 +63,7 @@ export const action: ActionFunction = async ({ request }) => {
       const errorText = await projectsResponse.text();
       console.error('Projects fetch failed:', errorText);
 
-      return Response.json({ error: 'Failed to fetch projects' }, { status: 401 });
+      return Response.json({ error: 'Impossible de récupérer les projets' }, { status: 401 });
     }
 
     const projects = (await projectsResponse.json()) as SupabaseProject[];
@@ -91,7 +91,7 @@ export const action: ActionFunction = async ({ request }) => {
     console.error('Supabase API error:', error);
     return Response.json(
       {
-        error: error instanceof Error ? error.message : 'Authentication failed',
+        error: error instanceof Error ? error.message : 'Échec de l’authentification',
       },
       { status: 401 },
     );

@@ -70,7 +70,7 @@ export default function BrowserUseCloudTab() {
 
     try {
       await updateSettings({ ...settings, mcpConfig });
-      toast.success('Browser Use Cloud connected.');
+      toast.success('Browser Use Cloud connecté.');
     } catch (error) {
       toast.error(`Could not connect to Browser Use Cloud: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -82,7 +82,7 @@ export default function BrowserUseCloudTab() {
     try {
       await updateSettings({ ...settings, mcpConfig: { ...settings.mcpConfig, mcpServers } });
       setApiKey('');
-      toast.success('Browser Use Cloud disconnected.');
+      toast.success('Browser Use Cloud déconnecté.');
     } catch (error) {
       toast.error(`Could not disconnect Browser Use Cloud: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -100,7 +100,7 @@ export default function BrowserUseCloudTab() {
         toast.success(`Connected. ${Object.keys(latestStatus.tools).length} Browser Use tools are ready.`);
       } else {
         toast.error(
-          latestStatus?.status === 'unavailable' ? latestStatus.error : 'Browser Use Cloud is not configured.',
+          latestStatus?.status === 'unavailable' ? latestStatus.error : 'Browser Use Cloud n’est pas configuré.',
         );
       }
     } catch (error) {
@@ -119,14 +119,15 @@ export default function BrowserUseCloudTab() {
         <div>
           <h2 className="text-lg font-medium text-bolt-elements-textPrimary">Browser Use Cloud</h2>
           <p className="mt-1 text-sm text-bolt-elements-textSecondary">
-            Give Bolt hosted browser tools for visiting websites, interacting with pages, and reporting results.
+            Donnez à Boitier Code des outils de navigateur hébergés pour visiter des sites web, interagir avec les pages
+            et rapporter les résultats.
           </p>
         </div>
       </div>
 
       <div className="rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5 space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Connection</h3>
+          <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Connexion</h3>
           <span
             className={classNames(
               'rounded-full px-2.5 py-1 text-xs font-medium',
@@ -137,13 +138,13 @@ export default function BrowserUseCloudTab() {
                   : 'bg-bolt-elements-background-depth-3 text-bolt-elements-textSecondary',
             )}
           >
-            {connected ? 'Connected' : serverStatus?.status === 'unavailable' ? 'Needs attention' : 'Not connected'}
+            {connected ? 'Connected' : serverStatus?.status === 'unavailable' ? 'Needs attention' : 'Non connecté'}
           </span>
         </div>
 
         <div>
           <label htmlFor="browser-use-api-key" className="mb-2 block text-sm text-bolt-elements-textSecondary">
-            Browser Use API key
+            Clé d’API Browser Use
           </label>
           <input
             id="browser-use-api-key"
@@ -162,9 +163,9 @@ export default function BrowserUseCloudTab() {
               rel="noopener noreferrer"
               className="text-bolt-elements-textPrimary underline underline-offset-2"
             >
-              Browser Use settings
+              Paramètres Browser Use
             </a>
-            . The key is saved in Bolt’s MCP settings in this browser.
+            . La clé est enregistrée dans les paramètres MCP de Boitier Code dans ce navigateur.
           </p>
         </div>
 
@@ -182,7 +183,7 @@ export default function BrowserUseCloudTab() {
             disabled={!isInitialized || isUpdatingConfig || !apiKey.trim()}
             className="border border-bolt-elements-borderColor focus-visible:ring-bolt-elements-borderColorActive disabled:bg-bolt-elements-background-depth-3 disabled:text-bolt-elements-textSecondary disabled:!opacity-100"
           >
-            {isUpdatingConfig ? 'Connecting…' : connected ? 'Save and reconnect' : 'Connect'}
+            {isUpdatingConfig ? 'Connecting…' : connected ? 'Enregistrer et reconnecter' : 'Connect'}
           </Button>
           <Button
             type="button"
@@ -192,7 +193,7 @@ export default function BrowserUseCloudTab() {
             className="flex items-center gap-2"
           >
             {isChecking && <div className="i-svg-spinners:90-ring-with-bg h-3 w-3 animate-spin" />}
-            Check connection
+            Vérifier la connexion
           </Button>
           {configuredServer && (
             <Button
@@ -202,7 +203,7 @@ export default function BrowserUseCloudTab() {
               variant="outline"
               className="hover:text-bolt-elements-icon-error"
             >
-              Disconnect
+              Se déconnecter
             </Button>
           )}
         </div>
@@ -211,9 +212,10 @@ export default function BrowserUseCloudTab() {
       {connected && (
         <div className="rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
           <div className="mb-4">
-            <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Action permissions</h3>
+            <h3 className="text-sm font-semibold text-bolt-elements-textPrimary">Autorisations d’actions</h3>
             <p className="mt-1 text-xs text-bolt-elements-textSecondary">
-              Choose which Browser Use actions Bolt can access. Enabled actions still ask before each run.
+              Choisissez les actions Browser Use que Boitier Code peut utiliser. Les actions activées demandent toujours
+              confirmation avant chaque exécution.
             </p>
           </div>
           <div className="space-y-2">
@@ -244,10 +246,11 @@ export default function BrowserUseCloudTab() {
       )}
 
       <div className="rounded-xl border border-bolt-elements-borderColor bg-bolt-elements-background-depth-2 p-5">
-        <h3 className="mb-2 text-sm font-semibold text-bolt-elements-textPrimary">Using the connector</h3>
+        <h3 className="mb-2 text-sm font-semibold text-bolt-elements-textPrimary">Avec le connecteur</h3>
         <p className="text-sm text-bolt-elements-textSecondary">
-          Once connected, Browser Use tools appear with your other MCP tools in chat. Ask Bolt to use Browser Use Cloud
-          for a task; starting a hosted browser run may incur usage charges with Browser Use.
+          Une fois connecté, les outils Browser Use apparaissent avec vos autres outils MCP dans la conversation.
+          Demandez à Boitier Code d’utiliser Browser Use Cloud. for a task; starting a hosted browser run may incur
+          usage charges with Browser Use.
         </p>
       </div>
     </div>

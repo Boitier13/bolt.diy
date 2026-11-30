@@ -66,7 +66,7 @@ export function useGit() {
       const headers: {
         [x: string]: string;
       } = {
-        'User-Agent': 'bolt.diy',
+        'User-Agent': 'BoitierCode',
       };
 
       const auth = lookupSavedPassword(url);
@@ -105,7 +105,7 @@ export function useGit() {
 
             console.log('Repository requires authentication:', baseUrl);
 
-            if (confirm('This repository requires authentication. Would you like to enter your GitHub credentials?')) {
+            if (confirm('Ce dépôt requiert une authentification. Voulez-vous saisir vos identifiants GitHub ?')) {
               auth = {
                 username: prompt('Enter username') || '',
                 password: prompt('Enter password or personal access token') || '',
@@ -144,7 +144,7 @@ export function useGit() {
         const errorMessage = error instanceof Error ? error.message : String(error);
 
         // Check for common error patterns
-        if (errorMessage.includes('Authentication failed')) {
+        if (errorMessage.includes('Échec de l’authentification')) {
           toast.error(`Authentication failed. Please check your GitHub credentials and try again.`);
           throw error;
         } else if (

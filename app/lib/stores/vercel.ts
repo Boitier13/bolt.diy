@@ -67,8 +67,8 @@ export async function autoConnectVercel() {
   console.log('autoConnectVercel called, envToken exists:', !!envToken);
 
   if (!envToken) {
-    console.error('No Vercel token found in environment');
-    return { success: false, error: 'No Vercel token found in environment' };
+    console.error('Aucun jeton Vercel trouvé dans l’environnement');
+    return { success: false, error: 'Aucun jeton Vercel trouvé dans l’environnement' };
   }
 
   try {
@@ -101,7 +101,7 @@ export async function autoConnectVercel() {
       token: envToken,
     });
 
-    logStore.logInfo('Auto-connected to Vercel', {
+    logStore.logInfo('Connecté automatiquement à Vercel', {
       type: 'system',
       message: `Auto-connected to Vercel as ${userData.user?.username || userData.username}`,
     });
@@ -115,14 +115,14 @@ export async function autoConnectVercel() {
     return { success: true };
   } catch (error) {
     console.error('Failed to auto-connect to Vercel:', error);
-    logStore.logError(`Vercel auto-connection failed: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+    logStore.logError(`Vercel auto-connection failed: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
       type: 'system',
       message: 'Vercel auto-connection failed',
     });
 
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
+      error: error instanceof Error ? error.message : 'Erreur inconnue',
     };
   } finally {
     console.log('Setting isConnecting to false');

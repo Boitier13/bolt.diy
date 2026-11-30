@@ -8,7 +8,7 @@ const XML_TOOL_CALL_OPEN = '<tool_call>';
 const XML_TOOL_CALL_CLOSE = '</tool_call>';
 
 const UNSUPPORTED_TOOL_CALL_NOTICE =
-  'The selected model returned an unsupported tool call instead of a Bolt file action. Choose a model with tool-calling support or ask it to use a Bolt artifact.';
+  'Le modèle sélectionné a renvoyé un appel d’outil non pris en charge au lieu d’une action de fichier. Choisissez un modèle compatible avec les appels d’outils ou demandez-lui d’utiliser un artefact.';
 
 interface TextFileWrite {
   filePath: string;
@@ -610,7 +610,7 @@ ${content}
   private _wrapInShellAction(content: string, messageId: string): string {
     const artifactId = `artifact-${messageId}-${this._artifactCounter++}`;
 
-    return `<boltArtifact id="${artifactId}" title="Shell Command" type="shell">
+    return `<boltArtifact id="${artifactId}" title="Commande shell" type="shell">
 <boltAction type="shell">
 ${content.trim()}
 </boltAction>

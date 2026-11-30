@@ -80,7 +80,7 @@ export function createAgentLoopTools<TaskToolName extends string = never>(
         }
 
         if (progress.evidence.length === 0) {
-          problems.push('Successful project tool-call evidence is missing.');
+          problems.push('Il manque la preuve d’un appel d’outil de projet réussi.');
         }
 
         if (problems.length > 0) {

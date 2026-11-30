@@ -333,7 +333,7 @@ export async function streamText(props: {
   );
 
   /*
-   * supabaseConnection is Bolt's own option, not a v7 one. It is consumed above
+   * supabaseConnection is Boitier Code's own option, not a v7 one. It is consumed above
    * to build the system prompt, and must not be forwarded, because v7 spreads
    * unknown keys all the way into the model call where they are silently
    * ignored. messages is excluded because this module builds the prompt itself.

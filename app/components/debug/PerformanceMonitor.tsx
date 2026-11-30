@@ -58,7 +58,7 @@ export function PerformanceMonitor() {
       style={{ fontFamily: 'monospace', fontSize: '12px' }}
     >
       <div className="flex justify-between items-center mb-2">
-        <h3 className="font-bold text-bolt-elements-textPrimary">Performance Metrics</h3>
+        <h3 className="font-bold text-bolt-elements-textPrimary">Métriques de performance</h3>
         <button
           onClick={() => setVisible(false)}
           className="text-bolt-elements-textSecondary hover:text-bolt-elements-textPrimary"

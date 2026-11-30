@@ -93,7 +93,7 @@ class GitLabConnectionStore {
         }),
       );
 
-      logStore.logInfo('Connected to GitLab', {
+      logStore.logInfo('Connecté à GitLab', {
         type: 'system',
         message: `Connected to GitLab as ${user.username}`,
       });
@@ -102,14 +102,14 @@ class GitLabConnectionStore {
     } catch (error) {
       console.error('Failed to connect to GitLab:', error);
 
-      logStore.logError(`GitLab authentication failed: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      logStore.logError(`GitLab authentication failed: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         type: 'system',
         message: 'GitLab authentication failed',
       });
 
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Erreur inconnue',
       };
     }
   }
@@ -157,7 +157,7 @@ class GitLabConnectionStore {
       console.error('Error fetching GitLab stats:', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Erreur inconnue',
       };
     }
   }
@@ -179,9 +179,9 @@ class GitLabConnectionStore {
       tokenType: 'personal-access-token',
     });
 
-    logStore.logInfo('Disconnected from GitLab', {
+    logStore.logInfo('Déconnecté de GitLab', {
       type: 'system',
-      message: 'Disconnected from GitLab',
+      message: 'Déconnecté de GitLab',
     });
   }
 
@@ -258,7 +258,7 @@ class GitLabConnectionStore {
         }),
       );
 
-      logStore.logInfo('Auto-connected to GitLab', {
+      logStore.logInfo('Connecté automatiquement à GitLab', {
         type: 'system',
         message: `Auto-connected to GitLab as ${user.username}`,
       });
@@ -268,7 +268,7 @@ class GitLabConnectionStore {
       console.error('Failed to auto-connect to GitLab:', error);
 
       // Log more detailed error information
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue';
       console.error('GitLab auto-connect error details:', {
         error: errorMessage,
       });

@@ -1,13 +1,13 @@
 import React from 'react';
 
 const EXAMPLE_PROMPTS = [
-  { text: 'Build a personal portfolio' },
-  { text: 'Make a recipe finder' },
-  { text: 'Build a markdown blog' },
-  { text: 'Create a Kanban board in react' },
-  { text: 'Make a Pomodoro timer' },
-  { text: 'Make a simple landing page' },
-  { text: 'Make a slide deck about dogs' },
+  { text: 'Créer un portfolio personnel' },
+  { text: 'Créer un chercheur de recettes' },
+  { text: 'Créer un blog en markdown' },
+  { text: 'Créer un tableau Kanban en React' },
+  { text: 'Créer un minuteur Pomodoro' },
+  { text: 'Créer une landing page simple' },
+  { text: 'Créer un diaporama sur les chiens' },
 ];
 
 /**

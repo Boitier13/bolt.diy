@@ -102,7 +102,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // The theme script applies saved browser preferences before hydration.
   return (
     <html
-      lang="en"
+      lang="fr"
       suppressHydrationWarning
       data-theme={theme === 'dark' || theme.startsWith('dark-') ? 'dark' : 'light'}
       data-color-theme={theme === 'dark' ? 'dark-dracula' : theme}

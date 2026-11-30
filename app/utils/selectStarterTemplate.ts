@@ -19,12 +19,12 @@ export const selectStarterTemplate = async (options: { message: string; model?: 
   }
 
   const requestedFrameworks: [RegExp, string][] = [
-    [/\bnext\.?js\b/i, /\bshadcn\b/i.test(message) ? 'NextJS Shadcn' : 'blank'],
-    [/\bshadcn\b/i, 'Vite Shadcn'],
-    [/\bastro\b/i, 'Basic Astro'],
-    [/\bexpo\b/i, 'Expo App'],
-    [/\bremix\b/i, 'Remix Typescript'],
-    [/\bqwik\b/i, 'Qwik Typescript'],
+    [/\bnext\.?js\b/i, /\bshadcn\b/i.test(message) ? 'NextJS shadcn' : 'blank'],
+    [/\bshadcn\b/i, 'Vite shadcn'],
+    [/\bastro\b/i, 'Astro de base'],
+    [/\bexpo\b/i, 'Application Expo'],
+    [/\bremix\b/i, 'Remix TypeScript'],
+    [/\bqwik\b/i, 'Qwik TypeScript'],
     [/\bsvelte(?:kit)?\b/i, 'Sveltekit'],
     [/\bvue(?:\.js)?\b/i, 'Vue'],
     [/\bangular\b/i, 'Angular'],
@@ -42,7 +42,7 @@ export const selectStarterTemplate = async (options: { message: string; model?: 
 
   return {
     template: simpleTask ? 'blank' : 'Vite React',
-    title: message.trim().slice(0, 100) || 'Untitled Project',
+    title: message.trim().slice(0, 100) || 'Projet sans titre',
   };
 };
 
@@ -79,7 +79,7 @@ export async function getTemplates(templateName: string, title?: string, signal?
   const files = await getGitHubRepoContent(githubRepo, signal);
 
   if (!files.length) {
-    throw new Error('The starter template did not contain any files.');
+    throw new Error('Le modèle de démarrage ne contenait aucun fichier.');
   }
 
   let filteredFiles = files;
@@ -125,7 +125,7 @@ export async function getTemplates(templateName: string, title?: string, signal?
   }
 
   const assistantMessage = `
-Bolt is initializing your project with the required files using the ${template.name} template.
+Boitier Code prépare votre projet avec les fichiers requis via le modèle ${template.name}.
 <boltArtifact id="imported-files" title="${title || 'Create initial files'}" type="bundled">
 ${filesToImport.files
   .map(
@@ -141,7 +141,7 @@ ${file.content}
   const commandActions = createCommandActionsString(await detectProjectCommands(filesToImport.files));
 
   const setupMessage = commandActions
-    ? `<boltArtifact id="project-setup" title="Project Setup" type="bundled">${commandActions}\n</boltArtifact>`
+    ? `<boltArtifact id="project-setup" title="Configuration du projet" type="bundled">${commandActions}\n</boltArtifact>`
     : '';
 
   let userMessage = ``;

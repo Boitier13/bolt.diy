@@ -40,7 +40,9 @@ export function useIndexedDB() {
           setIsLoading(false);
         };
       } catch (err) {
-        setError(err instanceof Error ? err : new Error('Unknown error initializing database'));
+        setError(
+          err instanceof Error ? err : new Error('Erreur inconnue lors de l’initialisation de la base de données'),
+        );
         setIsLoading(false);
       }
     };

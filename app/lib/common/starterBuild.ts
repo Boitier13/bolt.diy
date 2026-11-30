@@ -88,7 +88,7 @@ export function getStarterBuildInstructions(progress: ReturnType<typeof getStart
   }
 
   if (progress.status === 'denied') {
-    return 'The user declined a tool operation. Respect that decision and explain any work that remains unfinished.';
+    return 'L’utilisateur a refusé une opération d’outil. Respectez cette décision et expliquez le travail resté incomplet.';
   }
 
   if (progress.status === 'limited') {

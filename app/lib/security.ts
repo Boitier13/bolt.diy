@@ -298,7 +298,7 @@ export function sanitizeErrorMessage(error: unknown, isDevelopment = false): str
   if (error instanceof Error) {
     // Check for sensitive information in error messages
     if (error.message.includes('API key') || error.message.includes('token') || error.message.includes('secret')) {
-      return 'Authentication failed';
+      return 'Échec de l’authentification';
     }
 
     if (error.message.includes('rate limit') || error.message.includes('429')) {
@@ -306,7 +306,7 @@ export function sanitizeErrorMessage(error: unknown, isDevelopment = false): str
     }
   }
 
-  return 'An unexpected error occurred';
+  return 'Une erreur inattendue est survenue';
 }
 
 /**
@@ -347,7 +347,7 @@ export function withSecurity<T extends (args: ActionFunctionArgs | LoaderFunctio
 
     // Check allowed methods
     if (options.allowedMethods && !options.allowedMethods.includes(request.method)) {
-      return new Response('Method not allowed', {
+      return new Response('Méthode non autorisée', {
         status: 405,
         headers: createSecurityHeaders(request),
       });

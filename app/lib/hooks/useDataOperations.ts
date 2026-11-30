@@ -89,19 +89,19 @@ export function useDataOperations({
 
     try {
       // Step 1: Export settings
-      showProgress('Exporting settings', 25);
+      showProgress('Export des paramètres', 25);
 
       const settingsData = await ImportExportService.exportSettings();
 
       // Step 2: Create blob
-      showProgress('Creating file', 50);
+      showProgress('Création du fichier', 50);
 
       const blob = new Blob([JSON.stringify(settingsData, null, 2)], {
         type: 'application/json',
       });
 
       // Step 3: Download file
-      showProgress('Downloading file', 75);
+      showProgress('Téléchargement du fichier', 75);
 
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -113,12 +113,12 @@ export function useDataOperations({
       URL.revokeObjectURL(url);
 
       // Step 4: Complete
-      showProgress('Completing export', 100);
+      showProgress('Finalisation de l’export', 100);
 
       // Dismiss progress toast before showing success toast
       toast.dismiss('progress-toast');
 
-      toast.success('Settings exported successfully', {
+      toast.success('Paramètres exportés avec succès', {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -131,7 +131,7 @@ export function useDataOperations({
       // Dismiss progress toast before showing error toast
       toast.dismiss('progress-toast');
 
-      toast.error(`Failed to export settings: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      toast.error(`Failed to export settings: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -170,7 +170,7 @@ export function useDataOperations({
 
       try {
         // Step 1: Export all settings
-        showProgress('Exporting settings', 20);
+        showProgress('Export des paramètres', 20);
 
         const allSettings = await ImportExportService.exportSettings();
 
@@ -189,14 +189,14 @@ export function useDataOperations({
         });
 
         // Step 3: Create blob
-        showProgress('Creating file', 60);
+        showProgress('Création du fichier', 60);
 
         const blob = new Blob([JSON.stringify(filteredSettings, null, 2)], {
           type: 'application/json',
         });
 
         // Step 4: Download file
-        showProgress('Downloading file', 80);
+        showProgress('Téléchargement du fichier', 80);
 
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -208,7 +208,7 @@ export function useDataOperations({
         URL.revokeObjectURL(url);
 
         // Step 5: Complete
-        showProgress('Completing export', 100);
+        showProgress('Finalisation de l’export', 100);
 
         // Dismiss progress toast before showing success toast
         toast.dismiss('progress-toast');
@@ -229,7 +229,7 @@ export function useDataOperations({
         // Dismiss progress toast before showing error toast
         toast.dismiss('progress-toast');
 
-        toast.error(`Failed to export settings: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+        toast.error(`Failed to export settings: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -247,7 +247,7 @@ export function useDataOperations({
    */
   const handleExportAllChats = useCallback(async () => {
     if (!db) {
-      toast.error('Database not available', {
+      toast.error('Base de données indisponible', {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -274,7 +274,7 @@ export function useDataOperations({
 
     try {
       // Step 1: Export chats
-      showProgress('Retrieving chats from database', 25);
+      showProgress('Récupération des conversations depuis la base de données', 25);
 
       console.log('Database details:', {
         name: db.name,
@@ -315,14 +315,14 @@ export function useDataOperations({
       console.log(`Preparing to export ${exportData.chats.length} chats`);
 
       // Step 2: Create blob
-      showProgress('Creating file', 50);
+      showProgress('Création du fichier', 50);
 
       const blob = new Blob([JSON.stringify(exportData, null, 2)], {
         type: 'application/json',
       });
 
       // Step 3: Download file
-      showProgress('Downloading file', 75);
+      showProgress('Téléchargement du fichier', 75);
 
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -334,7 +334,7 @@ export function useDataOperations({
       URL.revokeObjectURL(url);
 
       // Step 4: Complete
-      showProgress('Completing export', 100);
+      showProgress('Finalisation de l’export', 100);
 
       // Dismiss progress toast before showing success toast
       toast.dismiss('progress-toast');
@@ -352,7 +352,7 @@ export function useDataOperations({
       // Dismiss progress toast before showing error toast
       toast.dismiss('progress-toast');
 
-      toast.error(`Failed to export chats: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      toast.error(`Failed to export chats: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -370,7 +370,7 @@ export function useDataOperations({
   const handleExportSelectedChats = useCallback(
     async (chatIds: string[]) => {
       if (!db) {
-        toast.error('Database not available', {
+        toast.error('Base de données indisponible', {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -399,7 +399,7 @@ export function useDataOperations({
 
       try {
         // Step 1: Get chats from database
-        showProgress('Retrieving chats from database', 25);
+        showProgress('Récupération des conversations depuis la base de données', 25);
 
         const transaction = db.transaction(['chats'], 'readonly');
         const store = transaction.objectStore('chats');
@@ -426,14 +426,14 @@ export function useDataOperations({
         };
 
         // Step 2: Create blob
-        showProgress('Creating file', 50);
+        showProgress('Création du fichier', 50);
 
         const blob = new Blob([JSON.stringify(exportData, null, 2)], {
           type: 'application/json',
         });
 
         // Step 3: Download file
-        showProgress('Downloading file', 75);
+        showProgress('Téléchargement du fichier', 75);
 
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -445,7 +445,7 @@ export function useDataOperations({
         URL.revokeObjectURL(url);
 
         // Step 4: Complete
-        showProgress('Completing export', 100);
+        showProgress('Finalisation de l’export', 100);
 
         // Dismiss progress toast before showing success toast
         toast.dismiss('progress-toast');
@@ -463,7 +463,7 @@ export function useDataOperations({
         // Dismiss progress toast before showing error toast
         toast.dismiss('progress-toast');
 
-        toast.error(`Failed to export selected chats: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+        toast.error(`Failed to export selected chats: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -496,7 +496,7 @@ export function useDataOperations({
 
       try {
         // Step 1: Read file
-        showProgress('Reading file', 20);
+        showProgress('Lecture du fichier', 20);
 
         const fileContent = await file.text();
 
@@ -506,23 +506,23 @@ export function useDataOperations({
         const importedData = JSON.parse(fileContent);
 
         // Step 3: Validate data
-        showProgress('Validating settings data', 60);
+        showProgress('Validation des données de paramètres', 60);
 
         // Save current settings for potential undo
         const currentSettings = await ImportExportService.exportSettings();
         setLastOperation({ type: 'import-settings', data: { previous: currentSettings } });
 
         // Step 4: Import settings
-        showProgress('Applying settings', 80);
+        showProgress('Application des paramètres', 80);
         await ImportExportService.importSettings(importedData);
 
         // Step 5: Complete
-        showProgress('Completing import', 100);
+        showProgress('Finalisation de l’import', 100);
 
         // Dismiss progress toast before showing success toast
         toast.dismiss('progress-toast');
 
-        toast.success('Settings imported successfully', {
+        toast.success('Paramètres importés avec succès', {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -536,7 +536,7 @@ export function useDataOperations({
         // Dismiss progress toast before showing error toast
         toast.dismiss('progress-toast');
 
-        toast.error(`Failed to import settings: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+        toast.error(`Failed to import settings: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -556,7 +556,7 @@ export function useDataOperations({
   const handleImportChats = useCallback(
     async (file: File) => {
       if (!db) {
-        toast.error('Database not available', {
+        toast.error('Base de données indisponible', {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -577,7 +577,7 @@ export function useDataOperations({
 
       try {
         // Step 1: Read file
-        showProgress('Reading file', 20);
+        showProgress('Lecture du fichier', 20);
 
         const fileContent = await file.text();
 
@@ -591,7 +591,7 @@ export function useDataOperations({
         }
 
         // Step 3: Validate each chat object
-        showProgress('Validating chat data', 60);
+        showProgress('Validation des données de conversations', 60);
 
         const validatedChats = importedData.chats.map((chat: any) => {
           if (!chat.id || !Array.isArray(chat.messages)) {
@@ -667,7 +667,7 @@ export function useDataOperations({
         });
 
         // Step 6: Complete
-        showProgress('Completing import', 100);
+        showProgress('Finalisation de l’import', 100);
 
         // Dismiss progress toast before showing success toast
         toast.dismiss('progress-toast');
@@ -686,7 +686,7 @@ export function useDataOperations({
         // Dismiss progress toast before showing error toast
         toast.dismiss('progress-toast');
 
-        toast.error(`Failed to import chats: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+        toast.error(`Failed to import chats: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -719,7 +719,7 @@ export function useDataOperations({
 
       try {
         // Step 1: Read file
-        showProgress('Reading file', 20);
+        showProgress('Lecture du fichier', 20);
 
         const fileContent = await file.text();
 
@@ -729,7 +729,7 @@ export function useDataOperations({
         const importedData = JSON.parse(fileContent);
 
         // Step 3: Validate data
-        showProgress('Validating API keys data', 60);
+        showProgress('Validation des données de clés d’API', 60);
 
         // Get current API keys from cookies for potential undo
         const apiKeysStr = document.cookie.split(';').find((row) => row.trim().startsWith('apiKeys='));
@@ -737,14 +737,14 @@ export function useDataOperations({
         setLastOperation({ type: 'import-api-keys', data: { previous: currentApiKeys } });
 
         // Step 4: Import API keys
-        showProgress('Applying API keys', 80);
+        showProgress('Application des clés d’API', 80);
 
         const newKeys = ImportExportService.importAPIKeys(importedData);
         const apiKeysJson = JSON.stringify(newKeys);
         setSecureCookie('apiKeys', apiKeysJson, { expires: 365 });
 
         // Step 5: Complete
-        showProgress('Completing import', 100);
+        showProgress('Finalisation de l’import', 100);
 
         // Dismiss progress toast before showing success toast
         toast.dismiss('progress-toast');
@@ -771,7 +771,7 @@ export function useDataOperations({
         // Dismiss progress toast before showing error toast
         toast.dismiss('progress-toast');
 
-        toast.error(`Failed to import API keys: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+        toast.error(`Failed to import API keys: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -803,7 +803,7 @@ export function useDataOperations({
     try {
       if (db) {
         // Step 1: Save current settings for potential undo
-        showProgress('Backing up current settings', 25);
+        showProgress('Sauvegarde des paramètres actuels', 25);
 
         const currentSettings = await ImportExportService.exportSettings();
         setLastOperation({ type: 'reset-settings', data: { previous: currentSettings } });
@@ -813,12 +813,12 @@ export function useDataOperations({
         await ImportExportService.resetAllSettings(db);
 
         // Step 3: Complete
-        showProgress('Completing reset', 100);
+        showProgress('Finalisation de la réinitialisation', 100);
 
         // Dismiss progress toast before showing success toast
         toast.dismiss('progress-toast');
 
-        toast.success('Settings reset successfully', {
+        toast.success('Paramètres réinitialisés avec succès', {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -830,7 +830,7 @@ export function useDataOperations({
         // Dismiss progress toast before showing error toast
         toast.dismiss('progress-toast');
 
-        toast.error('Database not available', {
+        toast.error('Base de données indisponible', {
           position: 'bottom-right',
           autoClose: 3000,
         });
@@ -841,7 +841,7 @@ export function useDataOperations({
       // Dismiss progress toast before showing error toast
       toast.dismiss('progress-toast');
 
-      toast.error(`Failed to reset settings: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      toast.error(`Failed to reset settings: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -857,7 +857,7 @@ export function useDataOperations({
    */
   const handleResetChats = useCallback(async () => {
     if (!db) {
-      toast.error('Database not available', {
+      toast.error('Base de données indisponible', {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -878,7 +878,7 @@ export function useDataOperations({
 
     try {
       // Step 1: Save current chats for potential undo
-      showProgress('Backing up current chats', 25);
+      showProgress('Sauvegarde des conversations actuelles', 25);
 
       const currentChats = await ImportExportService.exportAllChats(db);
       setLastOperation({ type: 'reset-chats', data: { previous: currentChats } });
@@ -888,12 +888,12 @@ export function useDataOperations({
       await ImportExportService.deleteAllChats(db);
 
       // Step 3: Complete
-      showProgress('Completing deletion', 100);
+      showProgress('Finalisation de la suppression', 100);
 
       // Dismiss progress toast before showing success toast
       toast.dismiss('progress-toast');
 
-      toast.success('All chats deleted successfully', {
+      toast.success('Toutes les conversations ont été supprimées', {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -907,7 +907,7 @@ export function useDataOperations({
       // Dismiss progress toast before showing error toast
       toast.dismiss('progress-toast');
 
-      toast.error(`Failed to delete chats: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      toast.error(`Failed to delete chats: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -957,12 +957,12 @@ export function useDataOperations({
       URL.revokeObjectURL(url);
 
       // Step 3: Complete
-      showProgress('Completing download', 100);
+      showProgress('Finalisation du téléchargement', 100);
 
       // Dismiss progress toast before showing success toast
       toast.dismiss('progress-toast');
 
-      toast.success('Template downloaded successfully', {
+      toast.success('Modèle téléchargé avec succès', {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -972,7 +972,7 @@ export function useDataOperations({
       // Dismiss progress toast before showing error toast
       toast.dismiss('progress-toast');
 
-      toast.error(`Failed to download template: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      toast.error(`Failed to download template: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -1013,14 +1013,14 @@ export function useDataOperations({
       const apiKeys = await response.json();
 
       // Step 2: Create blob
-      showProgress('Creating file', 50);
+      showProgress('Création du fichier', 50);
 
       const blob = new Blob([JSON.stringify(apiKeys, null, 2)], {
         type: 'application/json',
       });
 
       // Step 3: Download file
-      showProgress('Downloading file', 75);
+      showProgress('Téléchargement du fichier', 75);
 
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1032,12 +1032,12 @@ export function useDataOperations({
       URL.revokeObjectURL(url);
 
       // Step 4: Complete
-      showProgress('Completing export', 100);
+      showProgress('Finalisation de l’export', 100);
 
       // Dismiss progress toast before showing success toast
       toast.dismiss('progress-toast');
 
-      toast.success('API keys exported successfully', {
+      toast.success('Clés d’API exportées avec succès', {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -1050,7 +1050,7 @@ export function useDataOperations({
       // Dismiss progress toast before showing error toast
       toast.dismiss('progress-toast');
 
-      toast.error(`Failed to export API keys: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      toast.error(`Failed to export API keys: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         position: 'bottom-right',
         autoClose: 3000,
       });
@@ -1091,7 +1091,7 @@ export function useDataOperations({
           // Dismiss progress toast before showing success toast
           toast.dismiss('progress-toast');
 
-          toast.success('Operation undone successfully', {
+          toast.success('Opération annulée avec succès', {
             position: 'bottom-right',
             autoClose: 3000,
           });
@@ -1123,7 +1123,7 @@ export function useDataOperations({
           // Dismiss progress toast before showing success toast
           toast.dismiss('progress-toast');
 
-          toast.success('Operation undone successfully', {
+          toast.success('Opération annulée avec succès', {
             position: 'bottom-right',
             autoClose: 3000,
           });
@@ -1142,7 +1142,7 @@ export function useDataOperations({
           // Dismiss progress toast before showing success toast
           toast.dismiss('progress-toast');
 
-          toast.success('Operation undone successfully', {
+          toast.success('Opération annulée avec succès', {
             position: 'bottom-right',
             autoClose: 3000,
           });
@@ -1171,7 +1171,7 @@ export function useDataOperations({
           // Dismiss progress toast before showing success toast
           toast.dismiss('progress-toast');
 
-          toast.success('Operation undone successfully', {
+          toast.success('Opération annulée avec succès', {
             position: 'bottom-right',
             autoClose: 3000,
           });
@@ -1193,7 +1193,7 @@ export function useDataOperations({
           // Dismiss progress toast before showing success toast
           toast.dismiss('progress-toast');
 
-          toast.success('Operation undone successfully', {
+          toast.success('Opération annulée avec succès', {
             position: 'bottom-right',
             autoClose: 3000,
           });
@@ -1209,7 +1209,7 @@ export function useDataOperations({
           // Dismiss progress toast before showing error toast
           toast.dismiss('progress-toast');
 
-          toast.error('Cannot undo this operation', {
+          toast.error('Impossible d’annuler cette opération', {
             position: 'bottom-right',
             autoClose: 3000,
           });
@@ -1223,7 +1223,7 @@ export function useDataOperations({
       // Dismiss progress toast before showing error toast
       toast.dismiss('progress-toast');
 
-      toast.error(`Failed to undo: ${error instanceof Error ? error.message : 'Unknown error'}`, {
+      toast.error(`Failed to undo: ${error instanceof Error ? error.message : 'Erreur inconnue'}`, {
         position: 'bottom-right',
         autoClose: 3000,
       });
