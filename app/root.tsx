@@ -122,7 +122,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
           on the first client render (keeping hydration in sync), then swaps in the
           real tree once mounted.
         */}
-        <ClientOnly fallback={<div className="w-full h-full" />}>
+        <ClientOnly
+          fallback={
+            <div
+              className="w-full h-full"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '1rem',
+                background: '#0b0d12',
+                color: '#e5e7eb',
+                fontFamily: 'Inter, system-ui, sans-serif',
+              }}
+            >
+              <img src="/logo-emblem.png" alt="Boitier Code" width={64} height={64} style={{ opacity: 0.9 }} />
+              <div style={{ fontSize: '1.25rem', fontWeight: 600 }}>Boitier Code</div>
+              <div style={{ fontSize: '0.9rem', opacity: 0.7 }}>Chargement de l’interface…</div>
+            </div>
+          }
+        >
           {() => <DndProvider backend={HTML5Backend}>{children}</DndProvider>}
         </ClientOnly>
         <ToastContainer
