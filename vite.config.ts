@@ -219,7 +219,9 @@ export default defineConfig((config) => {
        * package is CommonJS and exposes no named `Buffer` export.
        */
       browserPolyfills(),
-      config.mode !== 'test' && cloudflare({ viteEnvironment: { name: 'ssr' } }),
+      // Désactive le débogueur du Worker (port 9229 par défaut) pour libérer
+      // le port d'aperçu ; le débogage workerd reste possible en retirant ce réglage.
+      config.mode !== 'test' && cloudflare({ viteEnvironment: { name: 'ssr' }, inspectorPort: false }),
       config.mode !== 'test' && reactRouter(),
       UnoCSS(),
       chrome129IssuePlugin(),
