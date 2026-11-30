@@ -28,6 +28,8 @@ export default defineConfig((config) => {
       'process.cwd': '() => "/"',
     },
     server: {
+      // Permet l'aperçu en direct derrière un proxy (ex. hôte *.e2b.app de la prévisualisation)
+      allowedHosts: ['.e2b.app'],
       // Warm up frequently used dependencies
       warmup: {
         clientFiles: [
