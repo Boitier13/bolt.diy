@@ -45,7 +45,7 @@ export function FirstRunOnboarding() {
   const initializeMcp = useMCPStore((store) => store.initialize);
   const updateMcpSettings = useMCPStore((store) => store.updateSettings);
   const mcpInitialized = useMCPStore((store) => store.isInitialized);
-  const stepTitles = useMemo(() => ['Your profile', 'Connectez un fournisseur d’IA', 'MCP servers', 'Appearance'], []);
+  const stepTitles = useMemo(() => ['Votre profil', 'Connectez un fournisseur d’IA', 'Serveurs MCP', 'Apparence'], []);
 
   useEffect(() => {
     let active = true;
@@ -170,7 +170,7 @@ export function FirstRunOnboarding() {
         const config = JSON.parse(mcpText) as MCPConfig;
 
         if (!config || typeof config.mcpServers !== 'object' || config.mcpServers === null) {
-          throw new Error('Configuration must include an mcpServers object.');
+          throw new Error('La configuration doit inclure un objet « mcpServers ».');
         }
 
         setSaving(true);
@@ -225,7 +225,7 @@ export function FirstRunOnboarding() {
       >
         <div className="mb-5">
           <div className="mb-2 text-xs font-medium text-[#a09baa]">
-            Step {step + 1} of {stepTitles.length}
+            Étape {step + 1} sur {stepTitles.length}
           </div>
           <div className="mb-3 flex gap-1" aria-hidden="true">
             {stepTitles.map((title, index) => (
@@ -401,7 +401,7 @@ export function FirstRunOnboarding() {
                 className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa]"
               >
                 {(['light', 'dark'] as const).map((mode) => (
-                  <optgroup key={mode} label={`${mode[0].toUpperCase()}${mode.slice(1)} themes`}>
+                  <optgroup key={mode} label={mode === 'light' ? 'Thèmes clairs' : 'Thèmes sombres'}>
                     {THEMES.filter((theme) => theme.mode === mode).map((theme) => (
                       <option key={theme.id} value={theme.id}>
                         {theme.name}
@@ -490,7 +490,7 @@ export function FirstRunOnboarding() {
               onClick={() => void next()}
               className="rounded-md bg-[#8b5cf6] px-4 py-2 text-sm font-medium text-white hover:bg-[#9a6bff] disabled:opacity-60"
             >
-              {saving ? 'Saving…' : step === 3 ? 'Finish setup' : 'Continue'}
+              {saving ? 'Enregistrement…' : step === 3 ? 'Terminer la configuration' : 'Continuer'}
             </button>
           </div>
         </div>
