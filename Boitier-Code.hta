@@ -87,10 +87,11 @@ function rootDir() {
 var root = rootDir();
 var tmpDir = shell.ExpandEnvironmentStrings("%TEMP%");
 var logPath = tmpDir + "\\boitier-code-launch.log";
-var serverPid = 0;
 var finished = false;
 var startedAt = new Date().getTime();
-var DEADLINE_MS = 45 * 60 * 1000;                   // 45 minutes max (première installation)
+var tickCount = 0;
+var firstRun = !fso.FolderExists(root + "\\node_modules") || !fso.FileExists(root + "\\build\\server\\index.js");
+var GRACE_MS = firstRun ? 45 * 60 * 1000 : 30 * 1000;
 var pollTimer = null;
 
 function setStatus(html) { el("status").innerHTML = html; }
@@ -103,14 +104,6 @@ function checkAlive(cb) {
     http.Send();
     cb(http.Status >= 200 && http.Status < 500);
   } catch (e) { cb(false); }
-}
-
-function processAlive(pid) {
-  try {
-    var wmi = GetObject("winmgmts:\\\\.\\root\\cimv2");
-    var col = wmi.ExecQuery("SELECT ProcessId FROM Win32_Process WHERE ProcessId = " + pid);
-    return col.Count > 0;
-  } catch (e) { return true; }
 }
 
 function startServer() {
@@ -126,20 +119,9 @@ function startServer() {
   var cmd = "cmd /c cd /d \"" + root + "\" && " + steps.join(" && ") + " > \"" + logPath + "\" 2>&1";
 
   try {
-    var wmi = GetObject("winmgmts:\\\\.\\root\\cimv2");
-    var proc = wmi.Get("Win32_Process");
-    var inParams = proc.Methods_("Create").InParameters_;
-    inParams.CommandLine = cmd;
-    inParams.CurrentDirectory = root;
-    var outParams = proc.ExecMethod_("Create", inParams);
-    if (outParams.ReturnValue === 0) {
-      serverPid = outParams.ProcessId;
-    } else {
-      showError("Impossible de démarrer le serveur (code WMI " + outParams.ReturnValue + ").\nRéessayez, ou lancez Demarrer-Boitier-Code.bat pour voir le détail.");
-      return;
-    }
+    shell.Run(cmd, 0, false);   // 0 = fenêtre masquée, false = on n'attend pas
   } catch (e) {
-    showError("Impossible de démarrer le serveur :\n" + e.message + "\n\nLancez Demarrer-Boitier-Code.bat pour voir le détail.");
+    showError("Impossible de lancer le serveur :\n" + e.message + "\n\nLancez Demarrer-Boitier-Code.bat pour voir le détail.");
     return;
   }
   pollTimer = window.setInterval(tick, 1000);
@@ -156,16 +138,32 @@ function tailLog() {
   } catch (e) { return "(journal illisible : " + e.message + ")"; }
 }
 
+function logShowsError() {
+  try {
+    if (!fso.FileExists(logPath)) { return false; }
+    var f = fso.OpenTextFile(logPath, 1, false);
+    var txt = f.ReadAll();
+    f.Close();
+    return /npm ERR!|Cannot find|Error:/i.test(txt);
+  } catch (e) { return false; }
+}
+
 function tick() {
+  tickCount++;
   checkAlive(function (up) {
     if (up) { onReady(); return; }
-    if (serverPid && !processAlive(serverPid)) { onError("Le serveur s'est arrêté. Voici la fin du journal :\n\n" + tailLog()); return; }
-    if (new Date().getTime() - startedAt > DEADLINE_MS) { onError("Le démarrage a dépassé 45 minutes. Voici la fin du journal :\n\n" + tailLog()); }
+    if (tickCount % 10 === 0 && logShowsError()) {
+      onError("Le démarrage a échoué. Voici la fin du journal :\n\n" + tailLog());
+      return;
+    }
+    if (new Date().getTime() - startedAt > GRACE_MS) {
+      onError("Le démarrage a dépassé " + Math.round(GRACE_MS / 60000) + " minutes. Voici la fin du journal :\n\n" + tailLog());
+    }
   });
 }
 
 function openBrowser() {
-  try { shell.Run("http://localhost:5173", 1, false); } catch (e) { /* navigateur déjà ouvert */ }
+  try { shell.Run("http://localhost:5173", 1, false); } catch (e) { /* déjà ouvert */ }
 }
 
 function onReady() {
@@ -198,9 +196,10 @@ function esc(s) {
 }
 
 function quitApp() {
-  if (serverPid) {
-    try { shell.Run("taskkill /F /T /PID " + serverPid, 0, true); } catch (e) { }
-  }
+  // Coupe uniquement le processus qui écoute sur le port 5173 (Boitier Code).
+  try {
+    shell.Run("\"" + root + "\\Arreter-Boitier-Code.bat\"", 0, true);
+  } catch (e) { /* si le fichier n'existe pas, on ferme simplement */ }
   window.close();
 }
 
