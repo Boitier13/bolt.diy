@@ -22,7 +22,7 @@ if not exist "node_modules" (
   echo Premier demarrage : installation des composants de l'application.
   echo Cela peut prendre plusieurs minutes, patience...
   echo.
-  call npm install --no-audit --no-fund
+  call npm install --legacy-peer-deps --no-audit --no-fund
   if errorlevel 1 (
     echo.
     echo L'installation a echoue. Verifiez votre connexion internet.

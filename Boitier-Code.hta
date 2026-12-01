@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boitier Code</title>
+<hta:application
+  id="app"
+  applicationName="Boitier Code"
+  icon="public\favicon.ico"
+  border="dialog"
+  borderStyle="normal"
+  caption="yes"
+  contextMenu="no"
+  innerBorder="no"
+  maximizeButton="no"
+  minimizeButton="no"
+  navigable="no"
+  scroll="no"
+  selection="no"
+  showInTaskbar="yes"
+  singleInstance="yes"
+  windowState="normal" />
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(1200px 720px at 50% -12%, #2c2148 0%, #17131f 55%, #0f0c16 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #e9e4f5;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card {
+    width: 430px; padding: 34px 40px 24px; text-align: center;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(139,92,246,0.08);
+  }
+  .logo {
+    width: 88px; height: 88px; margin: 0 auto 14px; border-radius: 18px;
+    box-shadow: 0 0 46px rgba(139,92,246,0.45);
+  }
+  h1 { font-size: 25px; margin: 0 0 2px; font-weight: 650; letter-spacing: 0.4px; }
+  h1 span { color: #a78bfa; }
+  .sub { font-size: 11px; color: #8b85a0; letter-spacing: 0.4px; margin-bottom: 16px; }
+  .status { font-size: 13px; color: #c9c3da; min-height: 38px; line-height: 1.5; }
+  .bar {
+    position: relative; height: 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); overflow: hidden; margin: 14px 0 16px;
+  }
+  .bar-fill {
+    position: absolute; top: 0; bottom: 0; width: 38%; border-radius: 999px;
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    animation: slide 1.15s ease-in-out infinite alternate;
+  }
+  @keyframes slide { from { left: -38%; } to { left: 100%; } }
+  .buttons { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
+  button {
+    cursor: pointer; border: none; border-radius: 10px; padding: 10px 18px;
+    font-size: 13px; font-weight: 600; font-family: inherit;
+  }
+  .btn-primary { background: linear-gradient(180deg, #8b5cf6, #7c3aed); color: #ffffff; box-shadow: 0 8px 24px rgba(124,58,237,0.4); }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: #c9c3da; border: 1px solid rgba(255,255,255,0.1); }
+  .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .hint { font-size: 10.5px; color: #6f6a83; margin-top: 14px; }
+  .hidden { display: none !important; }
+  body.ok .bar { display: none; }
+  body.ok .status { color: #a7f3d0; }
+  body.err .status {
+    color: #fca5a5; text-align: left; white-space: pre-wrap;
+    font-family: Consolas, monospace; font-size: 11px;
+    background: #2a1218; border: 1px solid #7f1d1d; border-radius: 10px;
+    padding: 10px; max-height: 150px; overflow: auto;
+  }
+</style>
+<script language="javascript">
+var shell = new ActiveXObject("WScript.Shell");
+var fso = new ActiveXObject("Scripting.FileSystemObject");
+
+function el(id) { return document.getElementById(id); }
+
+function rootDir() {
+  var href = window.location.href;                 // file:///C:/.../Boitier-Code.hta
+  var path = decodeURIComponent(href.replace(/^file:\/\/\//i, ""));
+  path = path.replace(/\//g, "\\");
+  return path.substring(0, path.lastIndexOf("\\"));
+}
+var root = rootDir();
+var tmpDir = shell.ExpandEnvironmentStrings("%TEMP%");
+var logPath = tmpDir + "\\boitier-code-launch.log";
+var serverPid = 0;
+var finished = false;
+var startedAt = new Date().getTime();
+var DEADLINE_MS = 45 * 60 * 1000;                   // 45 minutes max (première installation)
+var pollTimer = null;
+
+function setStatus(html) { el("status").innerHTML = html; }
+
+function checkAlive(cb) {
+  try {
+    var http = new ActiveXObject("WinHttp.WinHttpRequest.5.1");
+    http.Open("GET", "http://localhost:5173/", false);
+    http.SetTimeouts(1200, 1200, 3000, 3000);
+    http.Send();
+    cb(http.Status >= 200 && http.Status < 500);
+  } catch (e) { cb(false); }
+}
+
+function processAlive(pid) {
+  try {
+    var wmi = GetObject("winmgmts:\\\\.\\root\\cimv2");
+    var col = wmi.ExecQuery("SELECT ProcessId FROM Win32_Process WHERE ProcessId = " + pid);
+    return col.Count > 0;
+  } catch (e) { return true; }
+}
+
+function startServer() {
+  var steps = [];
+  if (!fso.FolderExists(root + "\\node_modules")) {
+    steps.push("npm install --legacy-peer-deps");
+  }
+  if (!fso.FileExists(root + "\\build\\server\\index.js")) {
+    steps.push("npm run build");
+  }
+  steps.push("node scripts\\serve-node.mjs");
+
+  var cmd = "cmd /c cd /d \"" + root + "\" && " + steps.join(" && ") + " > \"" + logPath + "\" 2>&1";
+
+  try {
+    var wmi = GetObject("winmgmts:\\\\.\\root\\cimv2");
+    var proc = wmi.Get("Win32_Process");
+    var inParams = proc.Methods_("Create").InParameters_;
+    inParams.CommandLine = cmd;
+    inParams.CurrentDirectory = root;
+    var outParams = proc.ExecMethod_("Create", inParams);
+    if (outParams.ReturnValue === 0) {
+      serverPid = outParams.ProcessId;
+    } else {
+      showError("Impossible de démarrer le serveur (code WMI " + outParams.ReturnValue + ").\nRéessayez, ou lancez Demarrer-Boitier-Code.bat pour voir le détail.");
+      return;
+    }
+  } catch (e) {
+    showError("Impossible de démarrer le serveur :\n" + e.message + "\n\nLancez Demarrer-Boitier-Code.bat pour voir le détail.");
+    return;
+  }
+  pollTimer = window.setInterval(tick, 1000);
+}
+
+function tailLog() {
+  try {
+    if (!fso.FileExists(logPath)) { return "(aucun journal créé)"; }
+    var f = fso.OpenTextFile(logPath, 1, false);
+    var txt = f.ReadAll();
+    f.Close();
+    if (txt.length > 1800) { txt = txt.substring(txt.length - 1800); }
+    return txt;
+  } catch (e) { return "(journal illisible : " + e.message + ")"; }
+}
+
+function tick() {
+  checkAlive(function (up) {
+    if (up) { onReady(); return; }
+    if (serverPid && !processAlive(serverPid)) { onError("Le serveur s'est arrêté. Voici la fin du journal :\n\n" + tailLog()); return; }
+    if (new Date().getTime() - startedAt > DEADLINE_MS) { onError("Le démarrage a dépassé 45 minutes. Voici la fin du journal :\n\n" + tailLog()); }
+  });
+}
+
+function openBrowser() {
+  try { shell.Run("http://localhost:5173", 1, false); } catch (e) { /* navigateur déjà ouvert */ }
+}
+
+function onReady() {
+  if (finished) { return; }
+  finished = true;
+  if (pollTimer) { window.clearInterval(pollTimer); }
+  document.body.className = "ok";
+  setStatus("Boitier Code fonctionne sur<br><b>http://localhost:5173</b><br>Le navigateur va s'ouvrir.");
+  el("btnQuit").className = "btn-danger";
+  el("btnClose").className = "btn-ghost";
+  el("btnQuit").innerHTML = "Arrêter Boitier Code";
+  el("btnClose").innerHTML = "Fermer cette fenêtre";
+  openBrowser();
+}
+
+function onError(msg) {
+  if (finished) { return; }
+  finished = true;
+  if (pollTimer) { window.clearInterval(pollTimer); }
+  document.body.className = "err";
+  setStatus(esc(msg));
+  el("btnQuit").className = "hidden";
+  el("btnClose").className = "btn-primary";
+  el("btnClose").innerHTML = "Fermer";
+}
+function showError(msg) { onError(msg); }
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function quitApp() {
+  if (serverPid) {
+    try { shell.Run("taskkill /F /T /PID " + serverPid, 0, true); } catch (e) { }
+  }
+  window.close();
+}
+
+function boot() {
+  try { window.resizeTo(520, 500); } catch (e) { }
+  checkAlive(function (up) {
+    if (up) {
+      setStatus("Boitier Code tournait déjà.<br>Ouverture du navigateur…");
+      onReady();
+      return;
+    }
+    setStatus("Démarrage de Boitier Code…<br>La première fois peut prendre plusieurs minutes (installation + compilation).<br>Sinon, quelques secondes.");
+    startServer();
+  });
+}
+
+window.onload = boot;
+</script>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="public/logo-emblem.png" alt="Boitier Code" />
+    <h1>Boitier <span>Code</span></h1>
+    <div class="sub">LÀ OÙ LES IDÉES COMMENCENT</div>
+    <div class="bar"><div class="bar-fill"></div></div>
+    <div class="status" id="status">Chargement…</div>
+    <div class="buttons">
+      <button id="btnQuit" class="btn-ghost" onclick="quitApp()">Arrêter Boitier Code</button>
+      <button id="btnClose" class="btn-primary hidden" onclick="window.close()">Fermer</button>
+    </div>
+    <div class="hint">Fermer cette fenêtre ne coupe pas l’application.<br>Journal de démarrage : %TEMP%\boitier-code-launch.log</div>
+  </div>
+</body>
+</html>

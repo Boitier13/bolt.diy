@@ -29,7 +29,7 @@ if errorlevel 1 (
 
 echo.
 echo Installation / verification des composants...
-call npm install --no-audit --no-fund
+call npm install --legacy-peer-deps --no-audit --no-fund
 if errorlevel 1 (
   echo.
   echo L'installation a echoue. Copiez le message d'erreur et demandez de l'aide.
