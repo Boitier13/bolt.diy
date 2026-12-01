@@ -157,7 +157,11 @@ const staticFile = async (urlPath, res, isHead) => {
 const HOP_BY_HOP = new Set(['connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'host']);
 
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost');
+  // L'adresse du navigateur DOIT inclure l'en-tête Host (port compris) : l'application
+  // refuse les appels API dont l'origine ne correspond pas à son URL (« Origin not allowed »).
+  const proto = req.headers['x-forwarded-proto'] ?? 'http';
+  const host = req.headers.host ?? 'localhost:5173';
+  const url = new URL(req.url ?? '/', `${proto}://${host}`);
   const isHead = req.method === 'HEAD';
 
   // Fichiers statiques (assets pré-compilés, icônes…)
@@ -175,6 +179,13 @@ const server = createServer(async (req, res) => {
       if (!HOP_BY_HOP.has(name.toLowerCase()) && value !== undefined) {
         headers.set(name, Array.isArray(value) ? value.join(', ') : String(value));
       }
+    }
+
+    // Utilisation locale uniquement : l'IP de confiance est celle du socket de la connexion.
+    const socketIp = req.socket.remoteAddress;
+
+    if (socketIp && !headers.has('cf-connecting-ip')) {
+      headers.set('cf-connecting-ip', socketIp);
     }
 
     const hasBody = req.method !== 'GET' && !isHead;
